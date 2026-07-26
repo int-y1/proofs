@@ -93,5 +93,5 @@ theorem nonhalt : ¬halts fm c₀ := by
   apply progress_nonhalt (fm := fm)
     (P := fun q ↦ ∃ n D, q = ⟨0, 0, 2*n+3, D+n+2, 0⟩)
   · intro c ⟨n, D, hq⟩; subst hq
-    exact ⟨_, ⟨n+1, D+3*n+6, by ring_nf⟩, main_trans n D⟩
-  · exact ⟨0, 3, by ring_nf⟩
+    exact ⟨_, ⟨n+1, D+3*n+6, by ring_nf; rfl⟩, main_trans n D⟩
+  · exact ⟨0, 3, rfl⟩

@@ -145,7 +145,7 @@ theorem nonhalt : ¬halts fm c₀ := by
   apply progress_nonhalt (fm := fm)
     (P := fun q ↦ ∃ n d, q = ⟨d + n + 2, 0, 0, d, 0⟩ ∧ d ≥ 1)
   · intro c ⟨n, d, hq, hd⟩; subst hq
-    exact ⟨_, ⟨n + 1, 2 * d + 1, by ring_nf, by omega⟩, main_transition n d⟩
+    exact ⟨_, ⟨n + 1, 2 * d + 1, by ring_nf; rfl, by omega⟩, main_transition n d⟩
   · exact ⟨0, 1, rfl, by omega⟩
 
 end Sz22_2003_unofficial_1273

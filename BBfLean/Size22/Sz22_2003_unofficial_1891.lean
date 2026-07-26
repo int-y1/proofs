@@ -152,8 +152,8 @@ theorem nonhalt : ¬halts fm c₀ := by
           show 3 * 2 + 8 + (d + 1) + 5 * ((d + 1) / 4) = d + 15 + 5 * ((d + 1) / 4) from by ring] at h
       exact h
     refine ⟨⟨(a - 1) + d + 10 + (d + 1) / 4, 0, 0, d + 15 + 5 * ((d + 1) / 4), 0⟩,
-      ⟨(a - 1) + d + 8 + (d + 1) / 4, d + 10 + 5 * ((d + 1) / 4), by ring_nf, ?_⟩,
+      ⟨(a - 1) + d + 8 + (d + 1) / 4, d + 10 + 5 * ((d + 1) / 4), by ring_nf; rfl, ?_⟩,
       stepStar_stepPlus_stepPlus step1 (stepStar_stepPlus_stepPlus step2 step3)⟩
     have : (d + 1) / 4 ≤ d + 1 := Nat.div_le_self (d + 1) 4
     omega
-  · exact ⟨7, 10, by ring_nf, by omega⟩
+  · exact ⟨7, 10, rfl, by omega⟩

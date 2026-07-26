@@ -150,12 +150,12 @@ theorem nonhalt : ¬halts fm c₀ := by
       subst hd_val
       simp only [show j + 2 * m + j + 1 = 2 * j + 2 * m + 1 from by ring] at *
       exact ⟨⟨0, 0, 4 * j + 6 * m + 2, 2 * j + 4 * m + 1, 0⟩,
-             ⟨j + (j + 2 * m), 2 * j + 4 * m + 1, by ring_nf, by omega, by omega⟩,
+             ⟨j + (j + 2 * m), 2 * j + 4 * m + 1, by ring_nf; rfl, by omega, by omega⟩,
              trans_even j m⟩
     · have hd_val : d = j + 2 * m + 1 := by omega
       subst hd_val
       simp only [show j + 2 * m + 1 + j + 1 = 2 * j + 2 * m + 2 from by ring] at *
       exact ⟨⟨0, 0, 4 * j + 6 * m + 5, 2 * j + 4 * m + 3, 0⟩,
-             ⟨j + (j + 2 * m + 1), 2 * j + 4 * m + 3, by ring_nf, by omega, by omega⟩,
+             ⟨j + (j + 2 * m + 1), 2 * j + 4 * m + 3, by ring_nf; rfl, by omega, by omega⟩,
              trans_odd j m⟩
-  · exact ⟨2, 3, by ring_nf, by omega, by omega⟩
+  · exact ⟨2, 3, rfl, by omega, by omega⟩

@@ -159,8 +159,8 @@ theorem nonhalt : ¬halts fm c₀ := by
     (P := fun s ↦ ∃ p q, s = ⟨0, 0, 0, 2 * p + 2 * q + 1, 2 * p + q + 2⟩)
   · intro c ⟨p, q, hq⟩; subst hq
     exact ⟨⟨0, 0, 0, 4 * p + 4 * q + 5, 4 * p + 3 * q + 5⟩,
-      ⟨2 * p + q + 1, q + 1, by ring_nf⟩,
+      ⟨2 * p + q + 1, q + 1, by ring_nf; rfl⟩,
       main_trans p q⟩
-  · exact ⟨0, 0, by ring_nf⟩
+  · exact ⟨0, 0, rfl⟩
 
 end Sz22_2003_unofficial_761

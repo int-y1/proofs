@@ -138,5 +138,5 @@ theorem nonhalt : ¬halts fm c₀ := by
   · intro c ⟨k, hq⟩
     rcases hq with rfl | rfl
     · exact ⟨_, ⟨k, Or.inr rfl⟩, main_trans_even k⟩
-    · exact ⟨_, ⟨k + 1, Or.inl (by ring_nf)⟩, main_trans_odd k⟩
-  · exact ⟨0, Or.inl (by ring_nf)⟩
+    · exact ⟨_, ⟨k + 1, Or.inl (by ring_nf; rfl)⟩, main_trans_odd k⟩
+  · exact ⟨0, Or.inl rfl⟩

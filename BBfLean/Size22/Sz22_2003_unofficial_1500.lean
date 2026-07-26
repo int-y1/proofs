@@ -147,7 +147,7 @@ theorem nonhalt : ¬halts fm c₀ := by
       subst hj
       have haj : a ≥ j := by omega
       refine ⟨⟨a + 5 * j + 5, 0, 9 * j + 8, 0, 0⟩,
-        ⟨a + 5 * j + 4, 9 * j + 7, by ring_nf, by omega⟩, ?_⟩
+        ⟨a + 5 * j + 4, 9 * j + 7, rfl, by omega⟩, ?_⟩
       rw [show a + 1 = (a - j) + j + 1 from by omega,
           show j + j + 1 = 2 * j + 1 from by ring]
       have h := trans_c_odd (a - j) j
@@ -157,7 +157,7 @@ theorem nonhalt : ¬halts fm c₀ := by
       subst hj
       have haj : a ≥ j + 1 := by omega
       refine ⟨⟨a + 5 * j + 9, 0, 9 * j + 16, 0, 0⟩,
-        ⟨a + 5 * j + 8, 9 * j + 15, by ring_nf, by omega⟩, ?_⟩
+        ⟨a + 5 * j + 8, 9 * j + 15, rfl, by omega⟩, ?_⟩
       rw [show a + 1 = (a - j - 1) + j + 2 from by omega,
           show 2 * j + 1 + 1 = 2 * j + 2 from by ring]
       have h := trans_c_even (a - j - 1) j

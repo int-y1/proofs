@@ -108,6 +108,5 @@ theorem nonhalt : ¬halts fm c₀ := by
   apply progress_nonhalt (fm := fm)
     (P := fun q ↦ ∃ d, q = (⟨0, 0, 0, d + 2, 0⟩ : Q))
   · intro c ⟨d, hq⟩; subst hq
-    refine ⟨⟨0, 0, 0, 3 * d + 3, 0⟩, ⟨3 * d + 1, ?_⟩, main_trans d⟩
-    simp
+    exact ⟨⟨0, 0, 0, 3 * d + 3, 0⟩, ⟨3 * d + 1, rfl⟩, main_trans d⟩
   · exact ⟨0, rfl⟩

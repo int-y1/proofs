@@ -209,20 +209,20 @@ theorem nonhalt : ¬halts fm c₀ := by
     rcases Nat.even_or_odd b with ⟨m, hm⟩ | ⟨m, hm⟩
     · rcases Nat.even_or_odd m with ⟨j, hj⟩ | ⟨j, hj⟩
       · refine ⟨⟨a + 10 * j + 11, 14 * j + 19, 0, 0, 0⟩,
-                ⟨a + 10 * j + 11, 14 * j + 14, by ring_nf⟩, ?_⟩
+                ⟨a + 10 * j + 11, 14 * j + 14, rfl⟩, ?_⟩
         have := main_trans_0 j a
         rw [show b = 4 * j from by omega]; exact this
       · refine ⟨⟨a + 10 * j + 17, 14 * j + 25, 0, 0, 0⟩,
-                ⟨a + 10 * j + 17, 14 * j + 20, by ring_nf⟩, ?_⟩
+                ⟨a + 10 * j + 17, 14 * j + 20, rfl⟩, ?_⟩
         have := main_trans_2 j a
         rw [show b = 4 * j + 2 from by omega]; exact this
     · rcases Nat.even_or_odd m with ⟨j, hj⟩ | ⟨j, hj⟩
       · refine ⟨⟨a + 10 * j + 14, 14 * j + 22, 0, 0, 0⟩,
-                ⟨a + 10 * j + 14, 14 * j + 17, by ring_nf⟩, ?_⟩
+                ⟨a + 10 * j + 14, 14 * j + 17, rfl⟩, ?_⟩
         have := main_trans_1 j a
         rw [show b = 4 * j + 1 from by omega]; exact this
       · refine ⟨⟨a + 10 * j + 18, 14 * j + 30, 0, 0, 0⟩,
-                ⟨a + 10 * j + 18, 14 * j + 25, by ring_nf⟩, ?_⟩
+                ⟨a + 10 * j + 18, 14 * j + 25, rfl⟩, ?_⟩
         have := main_trans_3 j a
         rw [show b = 4 * j + 3 from by omega]; exact this
   · exact ⟨3, 3, rfl⟩

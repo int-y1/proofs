@@ -138,9 +138,7 @@ theorem main_trans (k e : ℕ) :
         show 0 + 3 * (2 * k) = 6 * k from by ring] at h
     exact h
   -- Phase 4: R5R2 tail (d=2): (0, 6k, 0, 2, e+k+1) -> (1, 6k+2, 0, 0, e+k)
-  apply stepStar_trans
-  · have h := r5r2_tail2 (6 * k) (e + k)
-    convert h using 2
+  apply stepStar_trans (r5r2_tail2 (6 * k) (e + k))
   -- Phase 5: R3 + R1R1: (1, 6k+2, 0, 0, e+k) -> (2, 6k, 0, 0, e+k+1)
   apply stepStar_trans (r3_r1r1 (6 * k) (e + k))
   -- Phase 6: R3R1R1 loop (3k times)

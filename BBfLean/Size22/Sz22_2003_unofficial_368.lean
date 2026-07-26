@@ -154,7 +154,7 @@ theorem nonhalt : ¬halts fm c₀ := by
   apply stepStar_not_halts_not_halts (c₂ := ⟨0, 0 + 2, 0, 0 + 1, 0⟩) (by execute fm 1)
   apply progress_nonhalt (fm := fm) (fun c ↦ ∃ n d, c = ⟨0, n + 2, 0, d + 1, 0⟩)
   · intro c ⟨n, d, hc⟩
-    exact ⟨⟨0, n + 3, 0, d + n + 2, 0⟩, ⟨n + 1, d + n + 1, by ring_nf⟩, hc ▸ main_trans n d⟩
+    exact ⟨⟨0, n + 3, 0, d + n + 2, 0⟩, ⟨n + 1, d + n + 1, rfl⟩, hc ▸ main_trans n d⟩
   · exact ⟨0, 0, rfl⟩
 
 end Sz22_2003_unofficial_368

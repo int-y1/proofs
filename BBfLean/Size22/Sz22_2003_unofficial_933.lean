@@ -74,10 +74,8 @@ theorem main_trans (n : ℕ) :
   -- Compose: h2 then h3 then h4
   -- Need to match the goal after step fm with h2's LHS
   -- After step fm, d is in some normal form. Let's use convert.
-  apply stepStar_trans
-  · convert h2 using 2
-  apply stepStar_trans
-  · convert h3 using 2
+  apply stepStar_trans h2
+  apply stepStar_trans h3
   convert h4 using 2; ring_nf
 
 theorem nonhalt : ¬halts fm c₀ := by

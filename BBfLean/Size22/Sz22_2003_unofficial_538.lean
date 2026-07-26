@@ -129,7 +129,7 @@ theorem nonhalt : ¬halts fm c₀ := by
   · intro c ⟨a, d, hq, hinv⟩
     subst hq
     refine ⟨⟨3 * a + 2 * d + 21, 0, 0, 2 * a + 3 * d + 22, 0⟩, ?_, main_trans hinv⟩
-    exact ⟨3 * a + 2 * d + 17, 2 * a + 3 * d + 18, by ring_nf, by omega⟩
-  · exact ⟨0, 0, by ring_nf, by omega⟩
+    exact ⟨3 * a + 2 * d + 17, 2 * a + 3 * d + 18, rfl, by omega⟩
+  · exact ⟨0, 0, rfl, by omega⟩
 
 end Sz22_2003_unofficial_538

@@ -103,7 +103,7 @@ theorem nonhalt : ¬halts fm c₀ := by
     (P := fun q ↦ ∃ n e, q = ⟨0, 0, 0, 3 * n + 2, e⟩ ∧ e ≥ n + 1 ∧ e ≥ 1)
   · intro c ⟨n, e, hq, he, he1⟩; subst hq
     exact ⟨⟨0, 0, 0, 6 * n + 5, e + 3 * n + 2⟩,
-      ⟨2 * n + 1, e + 3 * n + 2, by ring_nf, by omega, by omega⟩, main_transition he⟩
+      ⟨2 * n + 1, e + 3 * n + 2, by ring_nf; rfl, by omega, by omega⟩, main_transition he⟩
   · exact ⟨0, 1, rfl, by omega, by omega⟩
 
 end Sz22_2003_unofficial_1206

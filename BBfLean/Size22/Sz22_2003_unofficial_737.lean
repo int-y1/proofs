@@ -111,12 +111,12 @@ theorem nonhalt : ¬halts fm c₀ := by
     rcases Nat.even_or_odd n with ⟨m, hm⟩ | ⟨m, hm⟩
     · rw [show m + m = 2 * m from by ring] at hm; subst hm
       refine ⟨⟨0, 0, 0, 2 * m + 3, 4 * m + 7, g + 2 * m + 7⟩,
-        ⟨2 * m + 1, g + 2 * m + 6, by ring_nf⟩, ?_⟩
+        ⟨2 * m + 1, g + 2 * m + 6, by ring_nf; rfl⟩, ?_⟩
       convert main_even m g using 2; ring_nf
     · subst hm
       refine ⟨⟨0, 0, 0, 2 * m + 4, 4 * m + 9, g + 2 * m + 8⟩,
-        ⟨2 * m + 2, g + 2 * m + 7, by ring_nf⟩, ?_⟩
+        ⟨2 * m + 2, g + 2 * m + 7, by ring_nf; rfl⟩, ?_⟩
       convert main_odd m g using 2; ring_nf
-  · exact ⟨0, 9, by ring_nf⟩
+  · exact ⟨0, 9, rfl⟩
 
 end Sz22_2003_unofficial_737

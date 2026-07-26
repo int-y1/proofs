@@ -121,5 +121,5 @@ theorem nonhalt : ¬halts fm c₀ := by
   apply progress_nonhalt (fm := fm)
     (P := fun q ↦ ∃ a e, q = ⟨a + e + 2, 0, 0, 0, e + 1⟩)
   · intro c ⟨a, e, hq⟩; subst hq
-    exact ⟨⟨a + 2 * e + 4, 0, 0, 0, e + 2⟩, ⟨a + e + 1, e + 1, by ring_nf⟩, main_trans⟩
+    exact ⟨⟨a + 2 * e + 4, 0, 0, 0, e + 2⟩, ⟨a + e + 1, e + 1, by ring_nf; rfl⟩, main_trans⟩
   · exact ⟨0, 0, rfl⟩

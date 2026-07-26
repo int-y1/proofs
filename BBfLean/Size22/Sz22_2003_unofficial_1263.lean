@@ -182,6 +182,6 @@ theorem nonhalt : ¬halts fm c₀ := by
       stepStar_trans h_r4 (stepStar_trans h_init h_middle)
     exact ⟨⟨0, 0, 0, d' + 1, e' + 2⟩, ⟨d', e', rfl, h_inv⟩,
       step_stepStar_stepPlus h_first h_star⟩
-  · exact ⟨3, 1, by ring_nf, by omega⟩
+  · exact ⟨3, 1, rfl, by omega⟩
 
 end Sz22_2003_unofficial_1263

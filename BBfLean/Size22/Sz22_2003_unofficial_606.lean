@@ -117,7 +117,7 @@ theorem nonhalt : ¬halts fm c₀ := by
       rw [show K + K = 2 * K from by ring] at hK; subst hK
       obtain ⟨e, rfl⟩ : ∃ e, E = e + K + 2 := ⟨E - K - 2, by omega⟩
       refine ⟨⟨0, 0, 0, 2 * K + 2, e + 3 * K + 5⟩,
-        ⟨2 * K + 1, e + 3 * K + 5, by ring_nf, by omega⟩, ?_⟩
+        ⟨2 * K + 1, e + 3 * K + 5, rfl, by omega⟩, ?_⟩
       -- (0, 0, 0, 2K+1, e+K+2) ->+ (0, 0, 0, 2K+2, e+3K+5)
       rw [show 2 * K + 1 = 0 + (2 * K + 1) from by ring]
       apply stepStar_stepPlus_stepPlus (d_to_b (b := 0) (d := 0) (e := e + K + 2))
@@ -127,7 +127,7 @@ theorem nonhalt : ¬halts fm c₀ := by
       subst hK
       obtain ⟨e, rfl⟩ : ∃ e, E = e + (K + 1) + 2 := ⟨E - K - 3, by omega⟩
       refine ⟨⟨0, 0, 0, 2 * (K + 1) + 1, e + 3 * (K + 1) + 4⟩,
-        ⟨2 * (K + 1), e + 3 * (K + 1) + 4, by ring_nf, by omega⟩, ?_⟩
+        ⟨2 * (K + 1), e + 3 * (K + 1) + 4, rfl, by omega⟩, ?_⟩
       -- (0, 0, 0, 2K+2, e+(K+1)+2) ->+ (0, 0, 0, 2(K+1)+1, e+3(K+1)+4)
       rw [show 2 * K + 1 + 1 = 0 + (2 * (K + 1)) from by ring]
       apply stepStar_stepPlus_stepPlus (d_to_b (b := 0) (d := 0) (e := e + (K + 1) + 2))

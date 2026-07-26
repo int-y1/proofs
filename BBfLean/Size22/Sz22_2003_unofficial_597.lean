@@ -114,9 +114,9 @@ theorem nonhalt : ¬halts fm c₀ := by
     rcases Nat.even_or_odd (n + 1) with ⟨K, hK⟩ | ⟨K, hK⟩
     · rw [show K + K = 2 * K from by ring] at hK
       rw [show n + 1 = 2*K from hK, show n + f + 2 = 2*K + f + 1 from by omega]
-      exact ⟨⟨0, 0, 0, 2*K+1, 4*K+f+2⟩, ⟨2*K, 2*K+f, by ring_nf⟩, main_even⟩
+      exact ⟨⟨0, 0, 0, 2*K+1, 4*K+f+2⟩, ⟨2*K, 2*K+f, by ring_nf; rfl⟩, main_even⟩
     · rw [show n + 1 = 2*K+1 from hK, show n + f + 2 = 2*K + f + 2 from by omega]
-      exact ⟨⟨0, 0, 0, 2*K+2, 4*K+f+4⟩, ⟨2*K+1, 2*K+f+1, by ring_nf⟩, main_odd⟩
+      exact ⟨⟨0, 0, 0, 2*K+2, 4*K+f+4⟩, ⟨2*K+1, 2*K+f+1, by ring_nf; rfl⟩, main_odd⟩
   · exact ⟨0, 1, rfl⟩
 
 end Sz22_2003_unofficial_597

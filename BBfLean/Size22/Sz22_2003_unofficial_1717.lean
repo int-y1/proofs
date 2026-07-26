@@ -224,6 +224,6 @@ theorem nonhalt : ¬halts fm c₀ := by
       refine ⟨_, ⟨j + 1, Or.inl ?_⟩, main_trans_mod0 j⟩
       show (4*j+5, 12*j+16, 2, 1, 1) = (4*(j+1)+1, 12*(j+1)+4, 2, 1, 1)
       ring_nf
-  · exact ⟨0, Or.inl (by ring_nf)⟩
+  · exact ⟨0, Or.inl rfl⟩
 
 end Sz22_2003_unofficial_1717

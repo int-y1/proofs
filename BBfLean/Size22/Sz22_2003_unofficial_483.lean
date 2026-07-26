@@ -119,8 +119,7 @@ theorem nonhalt : ¬halts fm c₀ := by
   apply progress_nonhalt (fm := fm)
     (P := fun q ↦ ∃ c e, q = ⟨0, 0, c + 2, 0, e + 1⟩ ∧ c ≤ e + 1 ∧ e ≤ 2 * c)
   · intro q ⟨c, e, hq, hce, hec⟩
-    refine ⟨⟨0, 0, c + e + 5, 0, 2 * e + 6⟩, ⟨c + e + 3, 2 * e + 5, ?_, ?_, ?_⟩, ?_⟩
-    · ring_nf
+    refine ⟨⟨0, 0, c + e + 5, 0, 2 * e + 6⟩, ⟨c + e + 3, 2 * e + 5, rfl, ?_, ?_⟩, ?_⟩
     · omega
     · omega
     · rw [hq]; exact full_transition c e hce hec

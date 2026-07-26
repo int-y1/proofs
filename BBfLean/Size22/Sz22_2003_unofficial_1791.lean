@@ -168,8 +168,7 @@ theorem nonhalt : ¬halts fm c₀ := by
     (P := fun q ↦ ∃ D E F, q = ⟨0, 0, 0, D + 1, E, F + 1⟩ ∧ E ≤ 2 * D ∧ D ≤ 2 * E + 2)
   · intro c ⟨D, E, F, hq, hE, hD⟩; subst hq
     refine ⟨⟨0, 0, 0, D + E + 3, 2 * E + 3, F + 3 * E + 5⟩,
-      ⟨D + E + 2, 2 * E + 3, F + 3 * E + 4, ?_, ?_, ?_⟩, main_trans hE hD⟩
-    · ring_nf
+      ⟨D + E + 2, 2 * E + 3, F + 3 * E + 4, rfl, ?_, ?_⟩, main_trans hE hD⟩
     · omega
     · omega
   · exact ⟨0, 0, 0, rfl, by omega, by omega⟩

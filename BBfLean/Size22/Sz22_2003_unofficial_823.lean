@@ -104,6 +104,6 @@ theorem nonhalt : ¬halts fm c₀ := by
     (P := fun q ↦ ∃ d e f, q = ⟨0, 0, 0, d + 1, e + d + 1, f + 1⟩)
   · intro c ⟨d, e, f, hq⟩; subst hq
     exact ⟨⟨0, 0, 0, d + 2, e + 2 * d + 3, f + 2 * d + 3⟩,
-      ⟨d + 1, e + d + 1, f + 2 * d + 2, by ring_nf⟩,
+      ⟨d + 1, e + d + 1, f + 2 * d + 2, by ring_nf; rfl⟩,
       main_trans d e f⟩
-  · exact ⟨0, 1, 0, by ring_nf⟩
+  · exact ⟨0, 1, 0, rfl⟩

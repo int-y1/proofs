@@ -185,10 +185,10 @@ theorem nonhalt : ¬halts fm c₀ := by
   · intro c ⟨n, hq⟩; subst hq
     rcases Nat.even_or_odd n with ⟨k, hk⟩ | ⟨k, hk⟩
     · subst hk
-      refine ⟨⟨0, 3 * k + 6, 0, 1, 0⟩, ⟨3 * k + 2, by ring_nf⟩, ?_⟩
+      refine ⟨⟨0, 3 * k + 6, 0, 1, 0⟩, ⟨3 * k + 2, rfl⟩, ?_⟩
       rw [show k + k + 4 = 2 * k + 4 from by ring]
       exact full_even k
     · subst hk
-      refine ⟨⟨0, 3 * k + 7, 0, 1, 0⟩, ⟨3 * k + 3, by ring_nf⟩, ?_⟩
+      refine ⟨⟨0, 3 * k + 7, 0, 1, 0⟩, ⟨3 * k + 3, rfl⟩, ?_⟩
       exact full_odd k
   · exact ⟨0, rfl⟩

@@ -145,13 +145,13 @@ theorem nonhalt : ¬halts fm c₀ := by
     · rw [show M + M = 2 * M from by ring] at hM; subst hM
       obtain ⟨F, rfl⟩ : ∃ F, E = M + F := ⟨E - M, by omega⟩
       exact ⟨⟨0, 0, 0, 8 * M + 2, 9 * M + F + 4⟩,
-        ⟨8 * M + 1, 9 * M + F + 3, by ring_nf, by omega⟩,
+        ⟨8 * M + 1, 9 * M + F + 3, rfl, by omega⟩,
         main_trans_even⟩
     · subst hM
       obtain ⟨G, rfl⟩ : ∃ G, E = M + G + 1 := ⟨E - M - 1, by omega⟩
       exact ⟨⟨0, 0, 0, 8 * M + 6, 9 * M + G + 9⟩,
-        ⟨8 * M + 5, 9 * M + G + 8, by ring_nf, by omega⟩,
+        ⟨8 * M + 5, 9 * M + G + 8, rfl, by omega⟩,
         main_trans_odd⟩
-  · exact ⟨0, 1, by ring_nf, by omega⟩
+  · exact ⟨0, 1, rfl, by omega⟩
 
 end Sz22_2003_unofficial_1366

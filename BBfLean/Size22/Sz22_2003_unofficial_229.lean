@@ -113,7 +113,7 @@ theorem nonhalt : ¬halts fm c₀ := by
   apply progress_nonhalt (fm := fm)
     (P := fun q ↦ ∃ N, q = ⟨N+1, 0, N, 0, 0⟩)
   · intro c ⟨N, hq⟩; subst hq
-    exact ⟨⟨2*N+2, 0, 2*N+1, 0, 0⟩, ⟨2*N+1, by ring_nf⟩, main_cycle N⟩
+    exact ⟨⟨2*N+2, 0, 2*N+1, 0, 0⟩, ⟨2*N+1, rfl⟩, main_cycle N⟩
   · exact ⟨1, rfl⟩
 
 end Sz22_2003_unofficial_229

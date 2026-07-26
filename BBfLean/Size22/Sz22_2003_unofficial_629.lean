@@ -124,20 +124,20 @@ theorem nonhalt : ¬halts fm c₀ := by
     · -- d=0
       exact ⟨_, ⟨1, f, rfl⟩, d0_trans⟩
     · -- d=1
-      exact ⟨_, ⟨2, f+1, by ring_nf⟩, d1_trans⟩
+      exact ⟨_, ⟨2, f+1, rfl⟩, d1_trans⟩
     · -- d+2
       rcases Nat.even_or_odd d with ⟨m, hm⟩ | ⟨m, hm⟩
       · -- d even: d=m+m, so d+2=m+m+2
         subst hm
         have key := @even_trans (f := f) m
-        refine ⟨⟨0, 0, 0, 2*m+3, 4*m+7, f+2*m+3⟩, ⟨2*m+3, f+2*m+2, by ring_nf⟩, ?_⟩
+        refine ⟨⟨0, 0, 0, 2*m+3, 4*m+7, f+2*m+3⟩, ⟨2*m+3, f+2*m+2, by ring_nf; rfl⟩, ?_⟩
         rw [show m+m+1+1 = 2*m+2 from by ring,
             show 2*(2*m+2)+1 = 4*m+5 from by ring]
         exact key
       · -- d odd: d=2m+1, so d+2=2m+3
         subst hm
         have key := @odd_trans (f := f) m
-        refine ⟨⟨0, 0, 0, 2*m+4, 4*m+9, f+2*m+4⟩, ⟨2*m+4, f+2*m+3, by ring_nf⟩, ?_⟩
+        refine ⟨⟨0, 0, 0, 2*m+4, 4*m+9, f+2*m+4⟩, ⟨2*m+4, f+2*m+3, by ring_nf; rfl⟩, ?_⟩
         -- Goal: (0,0,0,2*m+3,2*(2*m+3)+1,f+1) ⊢⁺ (0,0,0,2*m+4,4*m+9,f+2*m+4)
         rw [show 2*(2*m+3)+1 = 4*m+7 from by ring]
         exact key

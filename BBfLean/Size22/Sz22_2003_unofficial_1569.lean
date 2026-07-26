@@ -121,7 +121,7 @@ theorem nonhalt : ¬halts fm c₀ := by
     (P := fun q ↦ ∃ n : ℕ, q = ⟨3 * n ^ 2 + 6 * n + 4, 6 * n + 6, 0, 0, 0⟩)
   · intro c ⟨n, hc⟩; subst hc
     exact ⟨⟨3 * n ^ 2 + 12 * n + 13, 6 * n + 12, 0, 0, 0⟩,
-      ⟨n + 1, by ring_nf⟩, main_trans n⟩
-  · exact ⟨0, by norm_num⟩
+      ⟨n + 1, by ring_nf; rfl⟩, main_trans n⟩
+  · exact ⟨0, rfl⟩
 
 end Sz22_2003_unofficial_1569

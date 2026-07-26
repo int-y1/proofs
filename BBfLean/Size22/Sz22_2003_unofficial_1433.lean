@@ -119,14 +119,14 @@ theorem nonhalt : ¬halts fm c₀ := by
       have hn : n ≥ p := by omega
       obtain ⟨k, rfl⟩ : ∃ k, n = k + p := ⟨n - p, by omega⟩
       refine ⟨⟨k + 6 * p + 2, 0, 6 * p + 6, 0, 0⟩,
-              ⟨k + 6 * p + 1, 3 * p + 3, by ring_nf, by omega⟩, ?_⟩
+              ⟨k + 6 * p + 1, 3 * p + 3, by ring_nf; rfl, by omega⟩, ?_⟩
       rw [show 2 * (p + p) = 4 * p from by ring]
       exact main_even k p
     · subst hm
       have hn : n ≥ m := by omega
       obtain ⟨k, rfl⟩ : ∃ k, n = k + m := ⟨n - m, by omega⟩
       refine ⟨⟨k + 6 * m + 4, 0, 6 * m + 6, 0, 0⟩,
-              ⟨k + 6 * m + 3, 3 * m + 3, by ring_nf, by omega⟩, ?_⟩
+              ⟨k + 6 * m + 3, 3 * m + 3, by ring_nf; rfl, by omega⟩, ?_⟩
       rw [show 2 * (2 * m + 1) = 4 * m + 2 from by ring]
       exact main_odd k m
   · exact ⟨1, 3, rfl, by omega⟩

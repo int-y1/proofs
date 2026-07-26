@@ -196,11 +196,11 @@ theorem nonhalt : ¬halts fm c₀ := by
     have hmod : a % 3 = 0 ∨ a % 3 = 1 ∨ a % 3 = 2 := by omega
     rcases hmod with h0 | h1 | h2
     · have ⟨m, hm⟩ := Nat.dvd_of_mod_eq_zero h0; subst hm
-      exact ⟨⟨5*m+7, 0, 0, 0, e+7*m+5⟩, ⟨5*m+4, e+7*m+5, by ring_nf⟩, main_trans_mod0 m e⟩
+      exact ⟨⟨5*m+7, 0, 0, 0, e+7*m+5⟩, ⟨5*m+4, e+7*m+5, rfl⟩, main_trans_mod0 m e⟩
     · have ha : a = 3 * (a / 3) + 1 := by omega
       rw [ha]; set m := a / 3
-      exact ⟨⟨5*m+8, 0, 0, 0, e+7*m+8⟩, ⟨5*m+5, e+7*m+8, by ring_nf⟩, main_trans_mod1 m e⟩
+      exact ⟨⟨5*m+8, 0, 0, 0, e+7*m+8⟩, ⟨5*m+5, e+7*m+8, rfl⟩, main_trans_mod1 m e⟩
     · have ha : a = 3 * (a / 3) + 2 := by omega
       rw [ha]; set m := a / 3
-      exact ⟨⟨5*m+9, 0, 0, 0, e+7*m+11⟩, ⟨5*m+6, e+7*m+11, by ring_nf⟩, main_trans_mod2 m e⟩
-  · exact ⟨0, 1, by ring_nf⟩
+      exact ⟨⟨5*m+9, 0, 0, 0, e+7*m+11⟩, ⟨5*m+6, e+7*m+11, rfl⟩, main_trans_mod2 m e⟩
+  · exact ⟨0, 1, rfl⟩

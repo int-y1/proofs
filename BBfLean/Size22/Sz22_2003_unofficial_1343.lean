@@ -160,7 +160,7 @@ theorem nonhalt : ¬halts fm c₀ := by
     (P := fun q ↦ ∃ d e : ℕ, q = ⟨0, 0, 0, d + 1, e + 2⟩ ∧ 2 * e ≥ d)
   · intro c ⟨d, e, hq, hge⟩
     exact ⟨⟨0, 0, 0, 3 * d + 4, d + e + 4⟩,
-      ⟨3 * d + 3, d + e + 2, by ring_nf, by omega⟩,
+      ⟨3 * d + 3, d + e + 2, rfl, by omega⟩,
       hq ▸ main_trans d e hge⟩
   · exact ⟨0, 0, rfl, by omega⟩
 

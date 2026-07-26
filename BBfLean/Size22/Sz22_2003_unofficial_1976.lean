@@ -106,12 +106,12 @@ theorem nonhalt : ¬halts fm c₀ := by
     rcases Nat.even_or_odd d with ⟨m, hm⟩ | ⟨m, hm⟩
     · rw [show m + m = 2 * m from by ring] at hm; subst hm
       refine ⟨⟨a + 4 * m + 5, 0, 0, 2 * m + 2, 0⟩, ⟨a + 2 * m + 2, 2 * m + 1, ?_⟩, ?_⟩
-      · ring_nf
+      · ring_nf; rfl
       · show ⟨a + 2 * m + 2, 0, 0, 2 * m + 1, 0⟩ [fm]⊢⁺ ⟨a + 4 * m + 5, 0, 0, 2 * m + 2, 0⟩
         exact main_trans_even m
     · rw [show 2 * m + 1 = 2 * m + 1 from rfl] at hm; subst hm
       refine ⟨⟨a + 4 * m + 7, 0, 0, 2 * m + 3, 0⟩, ⟨a + 2 * m + 3, 2 * m + 2, ?_⟩, ?_⟩
-      · ring_nf
+      · ring_nf; rfl
       · show ⟨a + 2 * m + 3, 0, 0, 2 * m + 2, 0⟩ [fm]⊢⁺ ⟨a + 4 * m + 7, 0, 0, 2 * m + 3, 0⟩
         exact main_trans_odd m
   · exact ⟨1, 0, rfl⟩

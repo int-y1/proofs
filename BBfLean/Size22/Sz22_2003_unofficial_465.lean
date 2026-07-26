@@ -146,8 +146,8 @@ theorem nonhalt : ¬halts fm c₀ := by
     (P := fun q ↦ ∃ c e, q = ⟨0, 0, c + 2, 0, e + 1⟩ ∧ c ≤ e + 1 ∧ e ≤ 2 * c)
   · intro q ⟨c, e, hq, hce, hec⟩; subst hq
     exact ⟨⟨0, 0, c + e + 5, 0, 3 * e + 6⟩,
-      ⟨c + e + 3, 3 * e + 5, by ring_nf, by omega, by omega⟩,
+      ⟨c + e + 3, 3 * e + 5, rfl, by omega, by omega⟩,
       main_trans c e hce hec⟩
-  · exact ⟨0, 0, by ring_nf, by omega, by omega⟩
+  · exact ⟨0, 0, rfl, by omega, by omega⟩
 
 end Sz22_2003_unofficial_465

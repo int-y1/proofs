@@ -148,7 +148,7 @@ theorem nonhalt : ¬halts fm c₀ := by
     (P := fun q ↦ ∃ a k, q = ⟨a+1, 0, 2*k+2, 0, 0⟩ ∧ 2*a ≥ k+1 ∧ a ≤ k)
   · intro c ⟨a, k, hq, ha, hak⟩; subst hq
     exact ⟨⟨a+k+3, 0, 6*k+8, 0, 0⟩,
-      ⟨a+k+2, 3*k+3, by ring_nf, by omega, by omega⟩,
+      ⟨a+k+2, 3*k+3, by ring_nf; rfl, by omega, by omega⟩,
       main_trans ha hak⟩
   · exact ⟨3, 3, rfl, by omega, by omega⟩
 

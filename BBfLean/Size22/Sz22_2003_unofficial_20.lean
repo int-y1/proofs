@@ -154,11 +154,11 @@ theorem nonhalt : ¬halts fm c₀ := by
   · intro q ⟨n, hq⟩; subst hq
     rcases (show n % 3 = 0 ∨ n % 3 = 1 ∨ n % 3 = 2 from by omega) with h | h | h
     · obtain ⟨m, rfl⟩ : ∃ m, n = 3 * m := ⟨n / 3, by omega⟩
-      exact ⟨⟨0, 0, 24 * m + 14, 0⟩, ⟨8 * m + 4, by ring_nf⟩, by rw [show 3 * (3 * m) + 2 = 9 * m + 2 from by ring]; exact trans_mod0 m⟩
+      exact ⟨⟨0, 0, 24 * m + 14, 0⟩, ⟨8 * m + 4, by ring_nf; rfl⟩, by rw [show 3 * (3 * m) + 2 = 9 * m + 2 from by ring]; exact trans_mod0 m⟩
     · obtain ⟨m, rfl⟩ : ∃ m, n = 3 * m + 1 := ⟨n / 3, by omega⟩
-      exact ⟨⟨0, 0, 24 * m + 17, 0⟩, ⟨8 * m + 5, by ring_nf⟩, by rw [show 3 * (3 * m + 1) + 2 = 9 * m + 5 from by ring]; exact trans_mod1 m⟩
+      exact ⟨⟨0, 0, 24 * m + 17, 0⟩, ⟨8 * m + 5, by ring_nf; rfl⟩, by rw [show 3 * (3 * m + 1) + 2 = 9 * m + 5 from by ring]; exact trans_mod1 m⟩
     · obtain ⟨m, rfl⟩ : ∃ m, n = 3 * m + 2 := ⟨n / 3, by omega⟩
-      exact ⟨⟨0, 0, 24 * m + 20, 0⟩, ⟨8 * m + 6, by ring_nf⟩, by rw [show 3 * (3 * m + 2) + 2 = 9 * m + 8 from by ring]; exact trans_mod2 m⟩
-  · exact ⟨1, by ring_nf⟩
+      exact ⟨⟨0, 0, 24 * m + 20, 0⟩, ⟨8 * m + 6, by ring_nf; rfl⟩, by rw [show 3 * (3 * m + 2) + 2 = 9 * m + 8 from by ring]; exact trans_mod2 m⟩
+  · exact ⟨1, rfl⟩
 
 end Sz22_2003_unofficial_20

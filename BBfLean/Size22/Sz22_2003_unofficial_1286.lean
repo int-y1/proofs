@@ -111,5 +111,5 @@ theorem nonhalt : ¬halts fm c₀ := by
     (P := fun q ↦ ∃ a k, q = ⟨a, 0, 0, a + (3 * k + 2)⟩)
   · intro c ⟨a, k, hq⟩; subst hq
     exact ⟨⟨3 * k + 8, 0, 0, 9 * k + 16⟩,
-      ⟨3 * k + 8, 2 * k + 2, by ring_nf⟩, main_trans a k⟩
-  · exact ⟨5, 0, by ring_nf⟩
+      ⟨3 * k + 8, 2 * k + 2, by ring_nf; rfl⟩, main_trans a k⟩
+  · exact ⟨5, 0, rfl⟩

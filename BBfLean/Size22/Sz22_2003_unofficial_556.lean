@@ -133,7 +133,7 @@ theorem nonhalt : ¬halts fm c₀ := by
     (P := fun q ↦ ∃ n, q = ⟨n+1, 0, 0, 2*n^2+n, 2*n, 0⟩ ∧ n ≥ 1)
   · intro c ⟨n, hq, hn⟩; subst hq
     exact ⟨⟨n+2, 0, 0, 2*n^2+5*n+3, 2*n+2, 0⟩,
-      ⟨n+1, by ring_nf, by omega⟩, main_trans n⟩
-  · exact ⟨1, by norm_num, by omega⟩
+      ⟨n+1, by ring_nf; rfl, by omega⟩, main_trans n⟩
+  · exact ⟨1, rfl, by omega⟩
 
 end Sz22_2003_unofficial_556

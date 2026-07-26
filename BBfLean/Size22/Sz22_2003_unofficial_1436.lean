@@ -167,31 +167,31 @@ theorem nonhalt : ¬halts fm c₀ := by
       · -- e%4=0
         obtain ⟨a', rfl⟩ : ∃ a', a = a' + k := ⟨a - k, by omega⟩
         refine ⟨⟨a' + 3, 0, 0, 3 * k + 4, 4⟩,
-          ⟨a' + 3, 3 * k + 3, 3, by ring_nf, by omega⟩, ?_⟩
+          ⟨a' + 3, 3 * k + 3, 3, rfl, by omega⟩, ?_⟩
         have he : e = 4 * k := by omega
         rw [he]; exact full_cycle_r0 a' k
       · -- e%4=1
         obtain ⟨a', rfl⟩ : ∃ a', a = a' + k := ⟨a - k, by omega⟩
         refine ⟨⟨a' + 2, 0, 0, 3 * k + 5, 2⟩,
-          ⟨a' + 2, 3 * k + 4, 1, by ring_nf, by omega⟩, ?_⟩
+          ⟨a' + 2, 3 * k + 4, 1, rfl, by omega⟩, ?_⟩
         have he : e = 4 * k + 1 := by omega
         rw [he]; exact full_cycle_r1 a' k
       · -- e%4=2
         obtain ⟨a', rfl⟩ : ∃ a', a = a' + k := ⟨a - k, by omega⟩
         refine ⟨⟨a' + 1, 0, 0, 3 * k + 6, 3⟩,
-          ⟨a' + 1, 3 * k + 5, 2, by ring_nf, by omega⟩, ?_⟩
+          ⟨a' + 1, 3 * k + 5, 2, rfl, by omega⟩, ?_⟩
         have he : e = 4 * k + 2 := by omega
         rw [he]; exact full_cycle_r2 a' k
       · -- e%4=3
         obtain ⟨a', rfl⟩ : ∃ a', a = a' + k := ⟨a - k, by omega⟩
         refine ⟨⟨a', 0, 0, 3 * k + 7, 1⟩,
-          ⟨a', 3 * k + 6, 0, by ring_nf, by omega⟩, ?_⟩
+          ⟨a', 3 * k + 6, 0, rfl, by omega⟩, ?_⟩
         have he : e = 4 * k + 3 := by omega
         rw [he]; exact full_cycle_r3 a' k
     · -- d ≥ 1: micro-step
       exact ⟨⟨a + 3, 0, 0, d + 1, e + 6⟩,
-        ⟨a + 3, d, e + 5, by ring_nf, by omega⟩,
+        ⟨a + 3, d, e + 5, rfl, by omega⟩,
         micro_step a (d + 1) e⟩
-  · exact ⟨4, 8, 2, by ring_nf, by omega⟩
+  · exact ⟨4, 8, 2, rfl, by omega⟩
 
 end Sz22_2003_unofficial_1436

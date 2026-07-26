@@ -178,12 +178,12 @@ theorem nonhalt : ¬halts fm c₀ := by
     · exact ⟨⟨15 * m + 5, 0, 1, 0, e + 6 * m + 2⟩,
         ⟨5 * m + 1, e + 6 * m + 2,
          by omega, by omega,
-         Or.inr (by ring_nf)⟩,
+         Or.inr (by ring_nf; rfl)⟩,
         trans_type1 m hm e⟩
     · exact ⟨⟨15 * m + 13, 0, 0, 0, e + 6 * m + 4⟩,
         ⟨5 * m + 4, e + 6 * m + 4,
          by omega, by omega,
-         Or.inl (by ring_nf)⟩,
+         Or.inl (by ring_nf; rfl)⟩,
         trans_type2 m e⟩
   · exact ⟨1, 2, by omega, by omega, Or.inr rfl⟩
 

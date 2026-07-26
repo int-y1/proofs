@@ -131,8 +131,8 @@ theorem nonhalt : ¬halts fm c₀ := by
     (P := fun q ↦ ∃ n f, q = (⟨0, 0, n+1, 2*n, 0, f+1⟩ : Q))
   · intro c ⟨n, f, hq⟩; subst hq
     exact ⟨⟨0, 0, n+2, 2*n+2, 0, f+4*n+6⟩,
-           ⟨n+1, f+4*n+5, by ring_nf⟩,
+           ⟨n+1, f+4*n+5, rfl⟩,
            main_trans n f⟩
-  · exact ⟨0, 1, by ring_nf⟩
+  · exact ⟨0, 1, rfl⟩
 
 end Sz22_2003_unofficial_520

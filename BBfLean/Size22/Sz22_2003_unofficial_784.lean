@@ -138,15 +138,15 @@ theorem nonhalt : ¬halts fm c₀ := by
     obtain ⟨q, rfl | rfl | rfl⟩ : ∃ q, d = 3 * q ∨ d = 3 * q + 1 ∨ d = 3 * q + 2 :=
       ⟨d / 3, by omega⟩
     · exact ⟨⟨0, 0, 0, 6 * q + 3, 6 * q + g + 6⟩,
-        ⟨6 * q + 2, g + 1, by ring_nf⟩, trans_mod0 q g⟩
+        ⟨6 * q + 2, g + 1, by ring_nf; rfl⟩, trans_mod0 q g⟩
     · refine ⟨⟨0, 0, 0, 6 * q + 5, 6 * q + g + 8⟩,
-        ⟨6 * q + 4, g + 1, by ring_nf⟩, ?_⟩
+        ⟨6 * q + 4, g + 1, by ring_nf; rfl⟩, ?_⟩
       rw [show 3 * q + 1 + 1 = 3 * q + 2 from by ring,
           show 3 * q + 1 + g + 3 = 3 * q + g + 4 from by ring]
       exact trans_mod1 q g
     · refine ⟨⟨0, 0, 0, 6 * q + 7, 6 * q + g + 10⟩,
-        ⟨6 * q + 6, g + 1, by ring_nf⟩, ?_⟩
+        ⟨6 * q + 6, g + 1, by ring_nf; rfl⟩, ?_⟩
       rw [show 3 * q + 2 + 1 = 3 * q + 3 from by ring,
           show 3 * q + 2 + g + 3 = 3 * q + g + 5 from by ring]
       exact trans_mod2 q g
-  · exact ⟨0, 0, by ring_nf⟩
+  · exact ⟨0, 0, rfl⟩

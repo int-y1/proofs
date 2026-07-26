@@ -116,8 +116,8 @@ theorem nonhalt : ¬halts fm c₀ := by
   · intro c ⟨n, r, hc⟩
     subst hc
     exact ⟨⟨0, 0, 0, n + 5, r + 4 * n + 22⟩,
-      ⟨n + 1, r + n + 3, by ring_nf⟩,
+      ⟨n + 1, r + n + 3, by ring_nf; rfl⟩,
       main_trans n r⟩
-  · exact ⟨0, 0, by ring_nf⟩
+  · exact ⟨0, 0, rfl⟩
 
 end Sz22_2003_unofficial_337

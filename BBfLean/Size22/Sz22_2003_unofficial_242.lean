@@ -129,8 +129,8 @@ theorem nonhalt : ¬halts fm c₀ := by
     (P := fun q ↦ ∃ n m, q = ⟨2*n+3, 0, m+n+2, 0, 0⟩)
   · intro c ⟨n, m, hq⟩; subst hq
     exact ⟨⟨2*n+5, 0, m+2*n+3, 0, 0⟩,
-           ⟨n+1, m+n, by ring_nf⟩,
+           ⟨n+1, m+n, by ring_nf; rfl⟩,
            main_cycle n m⟩
-  · exact ⟨0, 0, by ring_nf⟩
+  · exact ⟨0, 0, rfl⟩
 
 end Sz22_2003_unofficial_242

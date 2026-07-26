@@ -194,8 +194,8 @@ theorem nonhalt : ¬halts fm c₀ := by
   · intro c ⟨a', d, hd, hq⟩
     subst hq
     exact ⟨⟨3 * a' + 2, 0, 0, d + 3 * a' + 4, 0⟩,
-      ⟨3 * a' + 1, d + 3 * a' + 4, by omega, by ring_nf⟩,
+      ⟨3 * a' + 1, d + 3 * a' + 4, by omega, rfl⟩,
       main_trans a' d hd⟩
-  · exact ⟨0, 5, by omega, by ring_nf⟩
+  · exact ⟨0, 5, by omega, rfl⟩
 
 end Sz22_2003_unofficial_327

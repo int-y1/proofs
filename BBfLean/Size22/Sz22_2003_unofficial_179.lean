@@ -155,7 +155,7 @@ theorem nonhalt : ¬halts fm c₀ := by
       rcases Nat.even_or_odd e with ⟨n, hn⟩ | ⟨n, hn⟩
       · -- e even: e = n + n
         rw [show n + n = 2 * n from by ring] at hn; subst hn
-        exact ⟨_, Or.inr ⟨a + n, 3 * n, by ring_nf⟩, cycle_b0_even⟩
+        exact ⟨_, Or.inr ⟨a + n, 3 * n, rfl⟩, cycle_b0_even⟩
       · -- e odd: e = 2 * n + 1
         subst hn
         exact ⟨_, Or.inl ⟨a + n, 3 * n + 4, rfl⟩, cycle_b0_odd⟩
@@ -166,7 +166,7 @@ theorem nonhalt : ¬halts fm c₀ := by
         exact ⟨_, Or.inl ⟨a + m, 3 * m + 6, rfl⟩, cycle_b1_even⟩
       · -- e odd: e = 2*m+1, so e+2 = 2*m+3
         subst hm
-        exact ⟨_, Or.inr ⟨a + m + 1, 3 * m + 5, by ring_nf⟩, cycle_b1_odd⟩
+        exact ⟨_, Or.inr ⟨a + m + 1, 3 * m + 5, rfl⟩, cycle_b1_odd⟩
   · exact Or.inl ⟨0, 0, rfl⟩
 
 end Sz22_2003_unofficial_179

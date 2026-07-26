@@ -162,10 +162,10 @@ theorem nonhalt : ¬halts fm c₀ := by
     rcases Nat.even_or_odd b with ⟨k, hk⟩ | ⟨k, hk⟩
     · subst hk
       rw [show k + k + 3 = 2 * k + 3 from by ring]
-      refine ⟨⟨a + 4 * k + 5, 3 * k + 6, 0, 0, 0⟩, ⟨a + 4 * k + 5, 3 * k + 3, by ring_nf⟩, main_odd a k⟩
+      refine ⟨⟨a + 4 * k + 5, 3 * k + 6, 0, 0, 0⟩, ⟨a + 4 * k + 5, 3 * k + 3, rfl⟩, main_odd a k⟩
     · subst hk
       rw [show 2 * k + 1 + 3 = 2 * k + 4 from by ring]
-      refine ⟨⟨a + 4 * k + 6, 3 * k + 9, 0, 0, 0⟩, ⟨a + 4 * k + 6, 3 * k + 6, by ring_nf⟩, main_even a k⟩
-  · exact ⟨4, 3, by ring_nf⟩
+      refine ⟨⟨a + 4 * k + 6, 3 * k + 9, 0, 0, 0⟩, ⟨a + 4 * k + 6, 3 * k + 6, rfl⟩, main_even a k⟩
+  · exact ⟨4, 3, rfl⟩
 
 end Sz22_2003_unofficial_1497

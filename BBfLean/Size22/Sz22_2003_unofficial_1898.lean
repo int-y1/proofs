@@ -75,5 +75,5 @@ theorem nonhalt : ¬halts fm c₀ := by
     (P := fun q ↦ ∃ A K E, q = ⟨A + 1, 0, 0, E + K + 1, E, 0⟩)
   · intro c ⟨A, K, E, hq⟩; subst hq
     exact ⟨⟨A + E + 3, 0, 0, E + K + 3, E + 1, 0⟩,
-      ⟨A + E + 2, K + 1, E + 1, by ring_nf⟩, main_trans⟩
+      ⟨A + E + 2, K + 1, E + 1, by ring_nf; rfl⟩, main_trans⟩
   · exact ⟨2, 0, 1, rfl⟩

@@ -195,28 +195,28 @@ theorem nonhalt : ¬halts fm c₀ := by
     (P := fun q ↦ ∃ n c, q = ⟨n + c + 1, 0, c, 0, 0⟩)
   · rintro q ⟨n, c, rfl⟩
     rcases c with _ | c
-    · refine ⟨⟨n + 3, 0, 1, 0, 0⟩, ⟨n + 1, 1, by ring_nf⟩, ?_⟩
+    · refine ⟨⟨n + 3, 0, 1, 0, 0⟩, ⟨n + 1, 1, rfl⟩, ?_⟩
       exact trans_c0 n
     · have h3 : c % 3 = 0 ∨ c % 3 = 1 ∨ c % 3 = 2 := by omega
       rcases h3 with h0 | h1 | h2
       · obtain ⟨j, rfl⟩ : ∃ j, c = 3 * j := ⟨c / 3, by omega⟩
         refine ⟨⟨n + 6 * j + 5, 0, 6 * j + 3, 0, 0⟩,
-                ⟨n + 1, 6 * j + 3, by ring_nf⟩, ?_⟩
+                ⟨n + 1, 6 * j + 3, by ring_nf; rfl⟩, ?_⟩
         have : n + (3 * j + 1) + 1 = n + 3 * j + 2 := by ring
         rw [this]
         exact trans_mod1 j n
       · obtain ⟨j, rfl⟩ : ∃ j, c = 3 * j + 1 := ⟨c / 3, by omega⟩
         refine ⟨⟨n + 6 * j + 7, 0, 6 * j + 5, 0, 0⟩,
-                ⟨n + 1, 6 * j + 5, by ring_nf⟩, ?_⟩
+                ⟨n + 1, 6 * j + 5, by ring_nf; rfl⟩, ?_⟩
         have : n + (3 * j + 1 + 1) + 1 = n + 3 * j + 3 := by ring
         rw [this]
         exact trans_mod2 j n
       · obtain ⟨j, rfl⟩ : ∃ j, c = 3 * j + 2 := ⟨c / 3, by omega⟩
         refine ⟨⟨n + 6 * j + 9, 0, 6 * j + 7, 0, 0⟩,
-                ⟨n + 1, 6 * j + 7, by ring_nf⟩, ?_⟩
+                ⟨n + 1, 6 * j + 7, by ring_nf; rfl⟩, ?_⟩
         have : n + (3 * j + 2 + 1) + 1 = n + 3 * j + 4 := by ring
         rw [this]
         exact trans_mod0 j n
-  · exact ⟨0, 0, by simp⟩
+  · exact ⟨0, 0, rfl⟩
 
 end Sz22_2003_unofficial_1614

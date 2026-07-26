@@ -156,15 +156,15 @@ theorem nonhalt : ¬halts fm c₀ := by
       -- Result: d=2j+4 = 2(j+1)+2, odd form with j'=j+1, b''=b'+2j
       -- Check: b''+2*(j+1)+3 = b'+2j+2j+2+3 = b'+4j+5 ✓
       exact ⟨⟨0, b'+4*j+5, 0, 2*j+4, 0⟩,
-             ⟨j+1, b'+2*j, Or.inr (by ring_nf)⟩,
+             ⟨j+1, b'+2*j, Or.inr (by ring_nf; rfl)⟩,
              main_even j b'⟩
     · -- Odd case: (0, b'+2j+3, 0, 2j+2, 0) ⊢⁺ (0, b'+4j+7, 0, 2j+5, 0)
       -- Result: d=2j+5 = 2(j+2)+1, even form with j'=j+2, b''=b'+2j+1
       -- Check: b''+2*(j+2)+2 = b'+2j+1+2j+4+2 = b'+4j+7 ✓
       exact ⟨⟨0, b'+4*j+7, 0, 2*j+5, 0⟩,
-             ⟨j+2, b'+2*j+1, Or.inl (by ring_nf)⟩,
+             ⟨j+2, b'+2*j+1, Or.inl (by ring_nf; rfl)⟩,
              main_odd j b'⟩
   · -- Initial state (0,7,0,5,0): even with j=2, b'=1
-    exact ⟨2, 1, Or.inl (by ring_nf)⟩
+    exact ⟨2, 1, Or.inl rfl⟩
 
 end Sz22_2003_unofficial_108

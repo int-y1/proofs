@@ -202,8 +202,7 @@ theorem nonhalt : ¬halts fm c₀ := by
       obtain ⟨m', rfl⟩ : ∃ m', m = m' + 1 := ⟨m - 1, by omega⟩
       obtain ⟨a', rfl⟩ : ∃ a', a = a' + m' + 1 := ⟨a - m' - 1, by omega⟩
       refine ⟨⟨a' + 16 * m' + 17, 0, 0, 0, 12 * m' + 14⟩,
-        ⟨a' + 16 * m' + 16, 12 * m' + 12, ?_, ?_⟩, ?_⟩
-      · ring_nf
+        ⟨a' + 16 * m' + 16, 12 * m' + 12, rfl, ?_⟩, ?_⟩
       · omega
       · have : e = 5 * m' + 3 := by omega
         rw [show a' + m' + 1 + 1 = a' + m' + 2 from by ring,
@@ -213,32 +212,28 @@ theorem nonhalt : ¬halts fm c₀ := by
       have hm1 : m ≥ 1 := by omega
       obtain ⟨a', rfl⟩ : ∃ a', a = a' + m := ⟨a - m, by omega⟩
       refine ⟨⟨a' + 16 * m + 4, 0, 0, 0, 12 * m + 4⟩,
-        ⟨a' + 16 * m + 3, 12 * m + 2, ?_, ?_⟩, ?_⟩
-      · ring_nf
+        ⟨a' + 16 * m + 3, 12 * m + 2, rfl, ?_⟩, ?_⟩
       · omega
       · rw [show e + 2 = 5 * m + 1 from by omega]
         exact trans_r1 a' m
     · -- (e+2) % 5 = 2: e+2 = 5m+2
       obtain ⟨a', rfl⟩ : ∃ a', a = a' + m := ⟨a - m, by omega⟩
       refine ⟨⟨a' + 16 * m + 7, 0, 0, 0, 12 * m + 6⟩,
-        ⟨a' + 16 * m + 6, 12 * m + 4, ?_, ?_⟩, ?_⟩
-      · ring_nf
+        ⟨a' + 16 * m + 6, 12 * m + 4, rfl, ?_⟩, ?_⟩
       · omega
       · rw [show e + 2 = 5 * m + 2 from by omega]
         exact trans_r2 a' m
     · -- (e+2) % 5 = 3: e+2 = 5m+3
       obtain ⟨a', rfl⟩ : ∃ a', a = a' + m := ⟨a - m, by omega⟩
       refine ⟨⟨a' + 16 * m + 10, 0, 0, 0, 12 * m + 8⟩,
-        ⟨a' + 16 * m + 9, 12 * m + 6, ?_, ?_⟩, ?_⟩
-      · ring_nf
+        ⟨a' + 16 * m + 9, 12 * m + 6, rfl, ?_⟩, ?_⟩
       · omega
       · rw [show e + 2 = 5 * m + 3 from by omega]
         exact trans_r3 a' m
     · -- (e+2) % 5 = 4: e+2 = 5m+4
       obtain ⟨a', rfl⟩ : ∃ a', a = a' + m := ⟨a - m, by omega⟩
       refine ⟨⟨a' + 16 * m + 13, 0, 0, 0, 12 * m + 10⟩,
-        ⟨a' + 16 * m + 12, 12 * m + 8, ?_, ?_⟩, ?_⟩
-      · ring_nf
+        ⟨a' + 16 * m + 12, 12 * m + 8, rfl, ?_⟩, ?_⟩
       · omega
       · rw [show e + 2 = 5 * m + 4 from by omega]
         exact trans_r4 a' m

@@ -107,7 +107,7 @@ theorem nonhalt : ¬halts fm c₀ := by
   exact progress_nonhalt (fm := fm)
     (fun c ↦ ∃ d e, c = (⟨0, 0, 0, d, e + d + 2⟩ : Q))
     (fun c ⟨d, e, hc⟩ ↦ ⟨⟨0, 0, 0, d + 1, e + 2 * d + 4⟩,
-      ⟨d + 1, e + d + 1, by ring_nf⟩, hc ▸ main_trans d e⟩)
+      ⟨d + 1, e + d + 1, by ring_nf; rfl⟩, hc ▸ main_trans d e⟩)
     ⟨0, 0, rfl⟩
 
 end Sz22_2003_unofficial_335

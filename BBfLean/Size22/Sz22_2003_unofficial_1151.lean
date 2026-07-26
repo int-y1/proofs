@@ -278,7 +278,7 @@ theorem nonhalt : ¬halts fm c₀ := by
   · intro c ⟨d, e, hq, hd, he, hle⟩
     subst hq
     exact ⟨⟨0, 0, 0, 2 * d + 2 * e + 2, 6 * e + 2⟩,
-      ⟨d + e + 1, 3 * e + 1, by ring_nf, by omega, by omega, by omega⟩,
+      ⟨d + e + 1, 3 * e + 1, by ring_nf; rfl, by omega, by omega, by omega⟩,
       main_transition d e hd he hle⟩
   · exact ⟨1, 1, rfl, by omega, by omega, by omega⟩
 

@@ -134,17 +134,17 @@ theorem nonhalt : ¬halts fm c₀ := by
     · subst hj
       refine ⟨⟨0, 0, 8 * m + 5, 0, 10 * m + 2 * j + 7⟩,
         ⟨4 * m + 2, 2 * m + 2 * j + 1, ?_, ?_⟩, ?_⟩
-      · ring_nf
+      · ring_nf; rfl
       · omega
       · rw [show j + j = 2 * j from by ring]
         exact main_trans_even m j (by omega)
     · subst hj
       refine ⟨⟨0, 0, 8 * m + 5, 0, 10 * m + 2 * j + 8⟩,
         ⟨4 * m + 2, 2 * m + 2 * j + 2, ?_, ?_⟩, ?_⟩
-      · ring_nf
+      · ring_nf; rfl
       · omega
       · rw [show 2 * m + (2 * j + 1) + 2 = 2 * m + 2 * j + 3 from by ring]
         exact main_trans_odd m j (by omega)
-  · exact ⟨10, 6, by ring_nf, by omega⟩
+  · exact ⟨10, 6, rfl, by omega⟩
 
 end Sz22_2003_unofficial_1364

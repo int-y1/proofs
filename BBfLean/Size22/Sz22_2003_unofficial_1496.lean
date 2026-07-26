@@ -162,13 +162,13 @@ theorem nonhalt : ¬halts fm c₀ := by
     · subst hj
       rw [show j + j = 2 * j from by ring]
       exact ⟨⟨a + 4 * j + 2, 3 * j + 3, 0, 0, 0⟩,
-        ⟨a + 4 * j + 1, 3 * j + 2, by ring_nf⟩,
+        ⟨a + 4 * j + 1, 3 * j + 2, rfl⟩,
         main_even a j⟩
     · subst hj
       rw [show 2 * j + 1 + 1 = 2 * j + 2 from by ring]
       exact ⟨⟨a + 4 * j + 3, 3 * j + 6, 0, 0, 0⟩,
-        ⟨a + 4 * j + 2, 3 * j + 5, by ring_nf⟩,
+        ⟨a + 4 * j + 2, 3 * j + 5, rfl⟩,
         main_odd a j⟩
-  · exact ⟨3, 5, by ring_nf⟩
+  · exact ⟨3, 5, rfl⟩
 
 end Sz22_2003_unofficial_1496

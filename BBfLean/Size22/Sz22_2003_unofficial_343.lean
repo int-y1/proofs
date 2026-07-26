@@ -122,7 +122,7 @@ theorem nonhalt : ¬halts fm c₀ := by
     (P := fun q ↦ ∃ k, q = (⟨0, 2, 0, 0, 6*(k+1), 4*k+3⟩ : Q))
   · intro q ⟨k, hq⟩; subst hq
     refine ⟨⟨0, 2, 0, 0, 12*(k+1), 8*k+7⟩, ⟨2*k+1, ?_⟩, main_cycle k⟩
-    ring_nf
-  · exact ⟨0, by ring_nf⟩
+    ring_nf; rfl
+  · exact ⟨0, rfl⟩
 
 end Sz22_2003_unofficial_343

@@ -132,12 +132,12 @@ theorem nonhalt : ¬halts fm c₀ := by
     rcases Nat.even_or_odd d with ⟨n, hn⟩ | ⟨n, hn⟩
     · rw [show n + n = 2 * n from by ring] at hn; subst hn
       refine ⟨⟨0, 0, 0, 2 * n + 3, e + 10 * n + 12⟩,
-        ⟨2 * n + 1, e + 8 * n + 8, by ring_nf⟩, ?_⟩
+        ⟨2 * n + 1, e + 8 * n + 8, by ring_nf; rfl⟩, ?_⟩
       rw [show e + (2 * n) + 3 = e + 2 * n + 3 from by ring]
       exact main_even n e
     · subst hn
       refine ⟨⟨0, 0, 0, 2 * n + 4, e + 10 * n + 17⟩,
-        ⟨2 * n + 2, e + 8 * n + 12, by ring_nf⟩, ?_⟩
+        ⟨2 * n + 2, e + 8 * n + 12, by ring_nf; rfl⟩, ?_⟩
       rw [show e + (2 * n + 1) + 3 = e + 2 * n + 4 from by ring]
       exact main_odd n e
-  · exact ⟨0, 5, by ring_nf⟩
+  · exact ⟨0, 5, rfl⟩

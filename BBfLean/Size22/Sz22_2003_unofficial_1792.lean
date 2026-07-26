@@ -131,8 +131,8 @@ theorem nonhalt : ¬halts fm c₀ := by
   · intro c ⟨G, H, E, F, hq, hGH⟩
     subst hq
     exact ⟨⟨0, 0, 0, G + 3 * E + 5, 4 * E + 6, F + 6 * E + 8⟩,
-      ⟨G + E + 1, H + 2 * E + 5, 2 * E + 2, 6 * E + F + 7, by ring_nf, by omega⟩,
+      ⟨G + E + 1, H + 2 * E + 5, 2 * E + 2, 6 * E + F + 7, by ring_nf; rfl, by omega⟩,
       main_trans hGH⟩
-  · exact ⟨0, 3, 0, 1, by ring_nf, by omega⟩
+  · exact ⟨0, 3, 0, 1, rfl, by omega⟩
 
 end Sz22_2003_unofficial_1792

@@ -191,28 +191,28 @@ theorem nonhalt : ¬halts fm c₀ := by
     · -- k ≡ 0: e = 10L+2
       obtain ⟨F, rfl⟩ : ∃ F, a = F + 2 * L + 1 := ⟨a - 2 * L - 1, by omega⟩
       exact ⟨⟨F + 12 * L + 3, 0, 0, 0, 18 * L + 6⟩,
-        ⟨F + 12 * L + 3, 9 * L + 2, by ring_nf, by omega⟩,
+        ⟨F + 12 * L + 3, 9 * L + 2, by ring_nf; rfl, by omega⟩,
         by rw [show 2 * k + 2 = 10 * L + 2 from by omega]; exact trans_e2 F L⟩
     · -- k ≡ 1: e = 10L+4
       obtain ⟨F, rfl⟩ : ∃ F, a = F + 2 * L + 1 := ⟨a - 2 * L - 1, by omega⟩
       exact ⟨⟨F + 12 * L + 5, 0, 0, 0, 18 * L + 8⟩,
-        ⟨F + 12 * L + 5, 9 * L + 3, by ring_nf, by omega⟩,
+        ⟨F + 12 * L + 5, 9 * L + 3, by ring_nf; rfl, by omega⟩,
         by rw [show 2 * k + 2 = 10 * L + 4 from by omega]; exact trans_e4 F L⟩
     · -- k ≡ 2: e = 10L+6
       obtain ⟨F, rfl⟩ : ∃ F, a = F + 2 * L + 2 := ⟨a - 2 * L - 2, by omega⟩
       exact ⟨⟨F + 12 * L + 8, 0, 0, 0, 18 * L + 14⟩,
-        ⟨F + 12 * L + 8, 9 * L + 6, by ring_nf, by omega⟩,
+        ⟨F + 12 * L + 8, 9 * L + 6, by ring_nf; rfl, by omega⟩,
         by rw [show 2 * k + 2 = 10 * L + 6 from by omega]; exact trans_e6 F L⟩
     · -- k ≡ 3: e = 10L+8
       obtain ⟨F, rfl⟩ : ∃ F, a = F + 2 * L + 2 := ⟨a - 2 * L - 2, by omega⟩
       exact ⟨⟨F + 12 * L + 10, 0, 0, 0, 18 * L + 16⟩,
-        ⟨F + 12 * L + 10, 9 * L + 7, by ring_nf, by omega⟩,
+        ⟨F + 12 * L + 10, 9 * L + 7, by ring_nf; rfl, by omega⟩,
         by rw [show 2 * k + 2 = 10 * L + 8 from by omega]; exact trans_e8 F L⟩
     · -- k ≡ 4: e = 10L+10
       obtain ⟨F, rfl⟩ : ∃ F, a = F + 2 * L + 3 := ⟨a - 2 * L - 3, by omega⟩
       exact ⟨⟨F + 12 * L + 13, 0, 0, 0, 18 * L + 22⟩,
-        ⟨F + 12 * L + 13, 9 * L + 10, by ring_nf, by omega⟩,
+        ⟨F + 12 * L + 13, 9 * L + 10, by ring_nf; rfl, by omega⟩,
         by rw [show 2 * k + 2 = 10 * L + 10 from by omega]; exact trans_e0 F L⟩
-  · exact ⟨5, 3, by ring_nf, by omega⟩
+  · exact ⟨5, 3, rfl, by omega⟩
 
 end Sz22_2003_unofficial_1498

@@ -360,7 +360,7 @@ theorem nonhalt : ¬halts fm c₀ := by
   · intro q ⟨K, E, hq, hE⟩; subst hq
     obtain ⟨F, rfl⟩ : ∃ F, E = F + K + 2 := ⟨E - K - 2, by omega⟩
     refine ⟨⟨0, 0, 0, 6 * (K + 1) + 6, F + 10 * K + 14⟩,
-            ⟨K + 1, F + 10 * K + 14, by ring_nf, by omega⟩, ?_⟩
+            ⟨K + 1, F + 10 * K + 14, rfl, by omega⟩, ?_⟩
     -- Compose T1 -> T2 -> T3
     apply stepPlus_trans (trans_T1 K F)
     rw [show F + 4 * K + 5 = (F + 3 * K + 3) + K + 2 from by ring]
@@ -369,6 +369,6 @@ theorem nonhalt : ¬halts fm c₀ := by
     apply stepPlus_stepStar_stepPlus (trans_T3 K (F + 6 * K + 7))
     rw [show F + 6 * K + 7 + 4 * K + 7 = F + 10 * K + 14 from by ring,
         show 6 * K + 12 = 6 * (K + 1) + 6 from by ring]; finish
-  · exact ⟨0, 6, by ring_nf, by omega⟩
+  · exact ⟨0, 6, rfl, by omega⟩
 
 end Sz22_2003_unofficial_916

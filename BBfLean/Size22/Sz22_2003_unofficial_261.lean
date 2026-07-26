@@ -84,7 +84,7 @@ theorem nonhalt : ¬halts fm c₀ := by
   apply progress_nonhalt (fm := fm)
     (P := fun q ↦ ∃ n, q = ⟨0, 0, n+2, 0, 0⟩)
   · intro q ⟨n, hq⟩; subst hq
-    refine ⟨⟨0, 0, 3*(n+1), 0, 0⟩, ⟨3*n+1, by ring_nf⟩, ?_⟩
+    refine ⟨⟨0, 0, 3*(n+1), 0, 0⟩, ⟨3*n+1, rfl⟩, ?_⟩
     exact main_trans (n+1)
   · exact ⟨2, rfl⟩
 

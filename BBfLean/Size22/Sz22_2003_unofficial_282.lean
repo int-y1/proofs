@@ -108,7 +108,7 @@ theorem nonhalt : ¬halts fm c₀ := by
   · intro q ⟨n, hq⟩
     subst hq
     exact ⟨⟨0, 0, 3 * n + 3, 0, 0⟩,
-      ⟨3 * n + 1, by simp [Nat.add_assoc]⟩,
+      ⟨3 * n + 1, rfl⟩,
       main_trans n⟩
   · exact ⟨0, rfl⟩
 

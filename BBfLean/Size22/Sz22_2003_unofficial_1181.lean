@@ -81,9 +81,7 @@ theorem trans_epos : ⟨(0 : ℕ), 0, 0, d + e + 2, e + 1⟩ [fm]⊢⁺ ⟨0, 0,
   -- Phase 3: R3-R1-R1 chain
   rw [show 2 * e + 1 = 1 + 2 * e from by ring,
       show d + e + 1 = (d + 1) + e from by ring]
-  apply stepStar_trans
-  · have h := r3r1r1_chain e 1 1 (d + 1) 0
-    convert h using 2
+  apply stepStar_trans (r3r1r1_chain e 1 1 (d + 1) 0)
   -- After chain: (0, 1, 1+e+1, d+1, 0+e)
   -- Phase 4: R3, R1, R2
   rw [show 1 + e + 1 = (e + 1) + 1 from by omega,

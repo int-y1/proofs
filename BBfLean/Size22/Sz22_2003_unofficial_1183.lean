@@ -188,7 +188,7 @@ theorem nonhalt : ¬halts fm c₀ := by
   · intro c ⟨D, e', hq⟩
     subst hq
     exact ⟨⟨0, 0, 0, D + 3 * e' + 5, 2 * e' + 3⟩,
-      ⟨D + e' + 1, 2 * e' + 2, by ring_nf⟩, full_trans D e'⟩
-  · exact ⟨1, 0, by ring_nf⟩
+      ⟨D + e' + 1, 2 * e' + 2, by ring_nf; rfl⟩, full_trans D e'⟩
+  · exact ⟨1, 0, rfl⟩
 
 end Sz22_2003_unofficial_1183

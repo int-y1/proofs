@@ -180,20 +180,20 @@ theorem nonhalt : ¬halts fm c₀ := by
       rw [Nat.add_zero] at hk; subst hk
       obtain ⟨F, rfl⟩ : ∃ F, a = F + k := ⟨a - k, by omega⟩
       exact ⟨⟨F + 8 * k + 2, 0, 4 * k + 4, 0, 0⟩,
-        ⟨F + 8 * k + 1, 4 * k + 4, by ring_nf, by omega⟩,
+        ⟨F + 8 * k + 1, 4 * k + 4, rfl, by omega⟩,
         trans_r0 F k⟩
     · -- c ≡ 1 (mod 3)
       subst hk
       obtain ⟨F, rfl⟩ : ∃ F, a = F + k := ⟨a - k, by omega⟩
       exact ⟨⟨F + 8 * k + 4, 0, 4 * k + 4, 0, 0⟩,
-        ⟨F + 8 * k + 3, 4 * k + 4, by ring_nf, by omega⟩,
+        ⟨F + 8 * k + 3, 4 * k + 4, rfl, by omega⟩,
         trans_r1 F k⟩
     · -- c ≡ 2 (mod 3)
       subst hk
       obtain ⟨F, rfl⟩ : ∃ F, a = F + k := ⟨a - k, by omega⟩
       exact ⟨⟨F + 8 * k + 6, 0, 4 * k + 4, 0, 0⟩,
-        ⟨F + 8 * k + 5, 4 * k + 4, by ring_nf, by omega⟩,
+        ⟨F + 8 * k + 5, 4 * k + 4, rfl, by omega⟩,
         trans_r2 F k⟩
-  · exact ⟨1, 4, by ring_nf, by omega⟩
+  · exact ⟨1, 4, rfl, by omega⟩
 
 end Sz22_2003_unofficial_1480

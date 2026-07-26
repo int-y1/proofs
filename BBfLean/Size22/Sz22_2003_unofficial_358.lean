@@ -101,8 +101,8 @@ theorem nonhalt : ¬halts fm c₀ := by
     (P := fun q ↦ ∃ n r, q = ⟨0, 0, r + 3 * n + 16, n + 5, 0⟩)
   · intro q ⟨n, r, hq⟩; subst hq
     exact ⟨⟨0, 0, r + 4 * n + 22, n + 6, 0⟩,
-           ⟨n + 1, r + n + 3, by ring_nf⟩,
+           ⟨n + 1, r + n + 3, by ring_nf; rfl⟩,
            main_trans n r⟩
-  · exact ⟨0, 1, by ring_nf⟩
+  · exact ⟨0, 1, rfl⟩
 
 end Sz22_2003_unofficial_358

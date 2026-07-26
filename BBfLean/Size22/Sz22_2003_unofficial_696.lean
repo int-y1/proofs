@@ -117,4 +117,4 @@ theorem nonhalt : ¬halts fm c₀ := by
       have h3 : 4 * m - n + 1 = 2 * (2 * m + 1) - (n + 1) := by omega
       rw [h1, h2, h3]
     · omega
-  · exact ⟨2, 1, by simp, by omega⟩
+  · exact ⟨2, 1, rfl, by omega⟩

@@ -137,11 +137,11 @@ theorem nonhalt : ¬halts fm c₀ := by
   · intro c ⟨n, hq⟩; subst hq
     rcases Nat.even_or_odd n with ⟨K, hK⟩ | ⟨K, hK⟩
     · rw [show K + K = 2 * K from by ring] at hK; subst hK
-      refine ⟨⟨0, 0, 3 * K + 13, 0, 3 * K + 13⟩, ⟨3 * K + 3, by ring_nf⟩, ?_⟩
+      refine ⟨⟨0, 0, 3 * K + 13, 0, 3 * K + 13⟩, ⟨3 * K + 3, rfl⟩, ?_⟩
       show ⟨0, 0, 2 * K + 10, 0, 2 * K + 10⟩ [fm]⊢⁺ _
       exact main_even
     · subst hK
-      refine ⟨⟨0, 0, 3 * K + 15, 0, 3 * K + 15⟩, ⟨3 * K + 5, by ring_nf⟩, ?_⟩
+      refine ⟨⟨0, 0, 3 * K + 15, 0, 3 * K + 15⟩, ⟨3 * K + 5, rfl⟩, ?_⟩
       show ⟨0, 0, 2 * K + 1 + 10, 0, 2 * K + 1 + 10⟩ [fm]⊢⁺ _
       rw [show 2 * K + 1 + 10 = 2 * K + 11 from by omega]
       exact main_odd

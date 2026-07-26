@@ -107,7 +107,7 @@ theorem nonhalt : ¬halts fm c₀ := by
   · intro c hc
     rcases hc with ⟨n, m, rfl⟩ | ⟨n, m, rfl⟩
     · exact ⟨⟨n + 3 * m + 4, 0, 0, 3 * m + 4, 0⟩,
-        Or.inr ⟨n + 2 * m, m, by ring_nf⟩, trans_A_to_B⟩
+        Or.inr ⟨n + 2 * m, m, by ring_nf; rfl⟩, trans_A_to_B⟩
     · exact ⟨⟨n + 3 * m + 7, 0, 0, 3 * m + 8, 0⟩,
-        Or.inl ⟨n + 2 * m + 2, m + 2, by ring_nf⟩, trans_B_to_A⟩
-  · exact Or.inl ⟨3, 2, by ring_nf⟩
+        Or.inl ⟨n + 2 * m + 2, m + 2, by ring_nf; rfl⟩, trans_B_to_A⟩
+  · exact Or.inl ⟨3, 2, rfl⟩

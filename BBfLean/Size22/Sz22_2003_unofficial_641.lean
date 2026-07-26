@@ -142,7 +142,7 @@ theorem nonhalt : ¬halts fm c₀ := by
     · rw [show m + m = 2*m from by ring] at hm; subst hm
       rcases m with _ | m
       · -- n = 0
-        exact ⟨⟨0, 0, 0, 1, 3, f+3⟩, ⟨1, f+2, by ring_nf⟩, base0⟩
+        exact ⟨⟨0, 0, 0, 1, 3, f+3⟩, ⟨1, f+2, rfl⟩, base0⟩
       · -- n = 2*(m+1) even
         refine ⟨⟨0, 0, 0, 2*m+3, 4*m+7, f+2*m+5⟩, ⟨2*m+3, f+2*m+4, ?_⟩, ?_⟩
         · congr 1; ring_nf
@@ -155,4 +155,4 @@ theorem nonhalt : ¬halts fm c₀ := by
       · congr 1; ring_nf
       · rw [show 2*(2*m+1)+1 = 4*m+3 from by ring]
         exact trans_odd m f
-  · exact ⟨0, 0, by ring_nf⟩
+  · exact ⟨0, 0, rfl⟩

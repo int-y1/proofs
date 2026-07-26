@@ -215,13 +215,13 @@ theorem nonhalt : ¬halts fm c₀ := by
         have ha : a + 1 = 2 * m' + 2 := by omega
         rw [ha]
         exact ⟨⟨3 * m' + 6, 0, 0, 0, e + 4 * m' + 2⟩,
-          ⟨3 * m' + 5, e + 4 * m' + 2, by ring_nf⟩,
+          ⟨3 * m' + 5, e + 4 * m' + 2, rfl⟩,
           trans_even m' e⟩
     · -- a+1 = 2*m+1 (odd)
       have ha : a + 1 = 2 * m + 1 := by omega
       rw [ha]
       exact ⟨⟨3 * m + 3, 0, 0, 0, e + 4 * m + 1⟩,
-        ⟨3 * m + 2, e + 4 * m + 1, by ring_nf⟩,
+        ⟨3 * m + 2, e + 4 * m + 1, rfl⟩,
         trans_odd m e⟩
   · exact ⟨0, 0, rfl⟩
 

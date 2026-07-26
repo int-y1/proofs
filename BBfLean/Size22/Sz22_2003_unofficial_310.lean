@@ -103,5 +103,5 @@ theorem nonhalt : ¬halts fm c₀ := by
   apply progress_nonhalt (fm := fm)
     (P := fun q ↦ ∃ c, q = (⟨0, 0, c+2, 0, 0⟩ : Q))
   · intro q ⟨c, hq⟩; subst hq
-    exact ⟨⟨0, 0, 3*c+3, 0, 0⟩, ⟨3*c+1, by ring_nf⟩, full_cycle c⟩
-  · exact ⟨0, by rfl⟩
+    exact ⟨⟨0, 0, 3*c+3, 0, 0⟩, ⟨3*c+1, rfl⟩, full_cycle c⟩
+  · exact ⟨0, rfl⟩

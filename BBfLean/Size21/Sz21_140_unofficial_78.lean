@@ -160,5 +160,5 @@ theorem nonhalt : ¬halts fm c₀ := by
     (P := fun q ↦ ∃ j e, q = ⟨0, 0, 0, 3*j+2, e⟩ ∧ e ≥ j + 1)
   · intro c ⟨j, e, hq, he⟩; subst hq
     refine ⟨_, ⟨2*j+1, e+3*j+2, ?_, by omega⟩, main_trans j e he⟩
-    ring_nf
+    ring_nf; rfl
   · exact ⟨0, 1, rfl, by omega⟩

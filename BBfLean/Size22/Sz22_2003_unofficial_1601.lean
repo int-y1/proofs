@@ -181,18 +181,18 @@ theorem nonhalt : ¬halts fm c₀ := by
     · obtain ⟨j, rfl⟩ := Nat.dvd_of_mod_eq_zero (by omega : n % 3 = 0)
       clear hdiv hmod
       refine ⟨⟨3 * j + 3, 0, 6 * j + 4, 0, 0⟩, ⟨3 * j + 1, ?_⟩, ?_⟩
-      · ring_nf
+      · ring_nf; rfl
       · convert main_trans_mod0 j using 2; ring_nf
     · have ⟨j, hj⟩ : ∃ j, n = 3 * j + 1 := ⟨n / 3, by omega⟩
       subst hj; clear hdiv hmod
       refine ⟨⟨3 * j + 4, 0, 6 * j + 6, 0, 0⟩, ⟨3 * j + 2, ?_⟩, ?_⟩
-      · ring_nf
+      · ring_nf; rfl
       · convert main_trans_mod1 j using 2; ring_nf
     · have ⟨j, hj⟩ : ∃ j, n = 3 * j + 2 := ⟨n / 3, by omega⟩
       subst hj; clear hdiv hmod
       refine ⟨⟨3 * j + 5, 0, 6 * j + 8, 0, 0⟩, ⟨3 * j + 3, ?_⟩, ?_⟩
-      · ring_nf
+      · ring_nf; rfl
       · convert main_trans_mod2 j using 2; ring_nf
-  · exact ⟨0, by simp⟩
+  · exact ⟨0, rfl⟩
 
 end Sz22_2003_unofficial_1601

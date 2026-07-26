@@ -210,18 +210,18 @@ theorem nonhalt : ¬halts fm c₀ := by
     rcases hm with rfl | rfl | rfl
     · -- a = 3m: A = 3m+2, use case2
       exact ⟨⟨4 * m + 4, 0, 0, 0, e + 12 * m + 6⟩,
-        ⟨4 * m + 2, e + 12 * m + 6, by ring_nf⟩, case2 m e⟩
+        ⟨4 * m + 2, e + 12 * m + 6, rfl⟩, case2 m e⟩
     · -- a = 3m+1: A = 3m+3 = 3(m+1), use case3
       refine ⟨⟨4 * m + 6, 0, 0, 0, e + 12 * m + 9⟩,
-        ⟨4 * m + 4, e + 12 * m + 9, by ring_nf⟩, ?_⟩
+        ⟨4 * m + 4, e + 12 * m + 9, rfl⟩, ?_⟩
       rw [show 3 * m + 1 + 2 = 3 * (m + 1) from by ring]
       exact case3 m e
     · -- a = 3m+2: A = 3m+4 = 3(m+1)+1, use case1(m+1)
       refine ⟨⟨4 * m + 6, 0, 0, 0, e + 12 * m + 15⟩,
-        ⟨4 * m + 4, e + 12 * m + 15, by ring_nf⟩, ?_⟩
+        ⟨4 * m + 4, e + 12 * m + 15, rfl⟩, ?_⟩
       rw [show 3 * m + 2 + 2 = 3 * (m + 1) + 1 from by ring,
           show e + 12 * m + 15 = e + 12 * (m + 1) + 3 from by ring]
       exact case1 (m + 1) e
-  · exact ⟨0, 3, by ring_nf⟩
+  · exact ⟨0, 3, rfl⟩
 
 end Sz22_2003_unofficial_915

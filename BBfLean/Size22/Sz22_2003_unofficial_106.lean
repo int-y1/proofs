@@ -90,8 +90,8 @@ theorem nonhalt : ¬halts fm c₀ := by
     (P := fun q ↦ ∃ a e, q = ⟨a + 1, 0, 0, 0, e + 3⟩)
   · intro q ⟨a, e, hq⟩; subst hq
     exact ⟨⟨a + e + 2, 0, 0, 0, e + 6⟩,
-           ⟨a + e + 1, e + 3, by ring_nf⟩,
+           ⟨a + e + 1, e + 3, rfl⟩,
            main_trans a e⟩
-  · exact ⟨1, 0, by ring_nf⟩
+  · exact ⟨1, 0, rfl⟩
 
 end Sz22_2003_unofficial_106

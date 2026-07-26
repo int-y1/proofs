@@ -96,5 +96,5 @@ theorem nonhalt : ¬halts fm c₀ := by
   apply progress_nonhalt (fm := fm)
     (P := fun q ↦ ∃ k, q = ⟨0, 1, 0, 1, 0, 2*(k+1)⟩)
   · intro c ⟨k, hq⟩; subst hq
-    exact ⟨⟨0, 1, 0, 1, 0, 4*(k+1)⟩, ⟨2*k+1, by ring_nf⟩, cycle⟩
-  · exact ⟨0, by ring_nf⟩
+    exact ⟨⟨0, 1, 0, 1, 0, 4*(k+1)⟩, ⟨2*k+1, by ring_nf; rfl⟩, cycle⟩
+  · exact ⟨0, rfl⟩

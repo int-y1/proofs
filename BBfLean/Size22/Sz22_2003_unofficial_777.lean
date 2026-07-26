@@ -112,9 +112,7 @@ theorem nonhalt : ¬halts fm c₀ := by
     (P := fun q ↦ ∃ c e, q = ⟨0, 0, c + 1, 0, e + 1⟩ ∧ 3 * e ≥ c + 1)
   · intro q ⟨c, e, hq, hce⟩; subst hq
     refine ⟨⟨0, 0, 4 * (c + 1), 0, e + c + 3⟩, ?_, main_transition hce⟩
-    refine ⟨4 * c + 3, e + c + 2, ?_, ?_⟩
-    · ring_nf
-    · omega
+    exact ⟨4 * c + 3, e + c + 2, rfl, by omega⟩
   · exact ⟨3, 2, rfl, by omega⟩
 
 end Sz22_2003_unofficial_777

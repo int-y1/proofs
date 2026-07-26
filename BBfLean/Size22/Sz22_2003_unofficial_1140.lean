@@ -111,7 +111,7 @@ theorem nonhalt : ¬halts fm c₀ := by
     (P := fun q ↦ ∃ k m, q = ⟨0, 2 * k, 0, 2 * k + 3 + m, 0⟩)
   · intro c ⟨k, m, hq⟩; subst hq
     exact ⟨⟨0, 4 * k + 4, 0, 4 * k + 8 + m, 0⟩,
-      ⟨2 * k + 2, m + 1, by ring_nf⟩, main_trans k m⟩
-  · exact ⟨2, 0, by ring_nf⟩
+      ⟨2 * k + 2, m + 1, by ring_nf; rfl⟩, main_trans k m⟩
+  · exact ⟨2, 0, rfl⟩
 
 end Sz22_2003_unofficial_1140

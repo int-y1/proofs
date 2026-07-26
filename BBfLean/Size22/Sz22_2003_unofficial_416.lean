@@ -241,10 +241,10 @@ theorem nonhalt : ¬halts fm c₀ := by
       rcases Nat.even_or_odd c₁ with ⟨j, hj⟩ | ⟨j, hj⟩
       · -- c₁ = j + j, so c₁ + 1 = 2j + 1
         subst hj; rw [show j + j + 1 = 2 * j + 1 from by ring]
-        exact ⟨_, Or.inl ⟨m+j, 3*j+6, by ring_nf⟩, cycle_b0_odd⟩
+        exact ⟨_, Or.inl ⟨m+j, 3*j+6, rfl⟩, cycle_b0_odd⟩
       · -- c₁ = 2j + 1, so c₁ + 1 = 2*(j+1)
         subst hj; rw [show 2 * j + 1 + 1 = 2 * (j + 1) from by ring]
-        exact ⟨_, Or.inr ⟨m+j+1, 3*j+6, by constructor <;> [ring_nf; omega]⟩, cycle_b0_even⟩
+        exact ⟨_, Or.inr ⟨m+j+1, 3*j+6, by constructor <;> [rfl; omega]⟩, cycle_b0_even⟩
     · -- Case r=1: (m+1, 1, c₁, 0, 0) with m + c₁ >= 1
       rcases c₁ with _ | c₁
       · have hm : m ≥ 1 := by omega
@@ -252,9 +252,9 @@ theorem nonhalt : ¬halts fm c₀ := by
         exact ⟨_, Or.inl ⟨m-1, 6, by rw [hm1]⟩, cycle_b1_zero⟩
       rcases Nat.even_or_odd c₁ with ⟨j, hj⟩ | ⟨j, hj⟩
       · subst hj; rw [show j + j + 1 = 2 * j + 1 from by ring]
-        exact ⟨_, Or.inr ⟨m+j, 3*j+6, by constructor <;> [ring_nf; omega]⟩, cycle_b1_odd⟩
+        exact ⟨_, Or.inr ⟨m+j, 3*j+6, by constructor <;> [rfl; omega]⟩, cycle_b1_odd⟩
       · subst hj; rw [show 2 * j + 1 + 1 = 2 * (j + 1) from by ring]
-        exact ⟨_, Or.inl ⟨m+j, 3*j+9, by ring_nf⟩, cycle_b1_even⟩
+        exact ⟨_, Or.inl ⟨m+j, 3*j+9, rfl⟩, cycle_b1_even⟩
   · exact Or.inl ⟨0, 0, rfl⟩
 
 end Sz22_2003_unofficial_416

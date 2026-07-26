@@ -118,8 +118,8 @@ theorem nonhalt : ¬halts fm c₀ := by
     (P := fun q ↦ ∃ d p, q = ⟨d + p + 2, 0, 0, 0, d + 2 * p + 2⟩)
   · intro c ⟨d, p, hq⟩; subst hq
     exact ⟨⟨2 * d + 3 * p + 5, 0, 0, 0, 2 * d + 4 * p + 6⟩,
-      ⟨2 * d + 2 * p + 2, p + 1, by ring_nf⟩,
+      ⟨2 * d + 2 * p + 2, p + 1, by ring_nf; rfl⟩,
       main_transition d p⟩
-  · exact ⟨0, 0, by ring_nf⟩
+  · exact ⟨0, 0, rfl⟩
 
 end Sz22_2003_unofficial_1142

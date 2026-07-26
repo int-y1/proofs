@@ -183,7 +183,7 @@ theorem nonhalt : ¬halts fm c₀ := by
     · -- Odd case
       subst hq
       rcases Nat.eq_or_lt_of_le hK with rfl | hK2
-      · exact ⟨_, ⟨A + 2, 2, Or.inr ⟨by ring_nf, by omega, by omega⟩⟩, main_odd_1 hA⟩
+      · exact ⟨_, ⟨A + 2, 2, Or.inr ⟨rfl, by omega, by omega⟩⟩, main_odd_1 hA⟩
       · rcases Nat.even_or_odd K with ⟨M, hM⟩ | ⟨M, hM⟩
         · subst hM  -- K = M + M, even
           refine ⟨_, ⟨A + 2*(M+M), 3*M, Or.inl ⟨?_, by omega, by omega⟩⟩,

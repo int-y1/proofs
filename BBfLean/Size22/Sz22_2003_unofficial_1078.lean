@@ -65,8 +65,8 @@ private theorem r1r1r2_chain : ∀ k, ∀ c d,
     rw [show 2 * k + 1 + (c + 1) = (2 * k + c + 1) + 1 from by ring]
     step fm; step fm
     rw [show 2 * k + c + 1 = 2 * k + (c + 1) from by ring]
-    have h := ih (c + 1) (d + 2)
-    convert stepStar_trans h _ using 1; ring_nf; finish
+    apply stepStar_trans (ih (c + 1) (d + 2))
+    ring_nf; finish
 
 private theorem process_phase (a : ℕ) :
     ⟨(2 : ℕ), 2 * a, 0, 2, 2 * a⟩ [fm]⊢* ⟨2 * a + 2, 0, 0, 4 * a + 2, 0⟩ := by

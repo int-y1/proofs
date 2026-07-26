@@ -193,17 +193,17 @@ theorem nonhalt : ¬halts fm c₀ := by
       refine ⟨⟨a + 9 * k + 10, 0, 0, 6 * k + 8, 0⟩, ?_, main_trans_mod0 k a⟩
       rcases Nat.even_or_odd k with ⟨m, hm⟩ | ⟨m, hm⟩
       · -- k = 2m: 6k+8 = 12m+8 = 4(3m+1)+4
-        exact ⟨3 * m + 1, a + 15 * m + 7, Or.inl (by subst hm; ring_nf)⟩
+        exact ⟨3 * m + 1, a + 15 * m + 7, Or.inl (by subst hm; ring_nf; rfl)⟩
       · -- k = 2m+1: 6k+8 = 12m+14 = 4(3m+2)+6
-        exact ⟨3 * m + 2, a + 15 * m + 15, Or.inr (by subst hm; ring_nf)⟩
+        exact ⟨3 * m + 2, a + 15 * m + 15, Or.inr (by subst hm; ring_nf; rfl)⟩
     · -- Case d = 4k + 6 (d ≡ 2 mod 4)
       subst hq
       refine ⟨⟨a + 9 * k + 14, 0, 0, 6 * k + 10, 0⟩, ?_, main_trans_mod2 k a⟩
       rcases Nat.even_or_odd k with ⟨m, hm⟩ | ⟨m, hm⟩
       · -- k = 2m: 6k+10 = 12m+10 = 4(3m+1)+6
-        exact ⟨3 * m + 1, a + 15 * m + 11, Or.inr (by subst hm; ring_nf)⟩
+        exact ⟨3 * m + 1, a + 15 * m + 11, Or.inr (by subst hm; ring_nf; rfl)⟩
       · -- k = 2m+1: 6k+10 = 12m+16 = 4(3m+3)+4
-        exact ⟨3 * m + 3, a + 15 * m + 18, Or.inl (by subst hm; ring_nf)⟩
+        exact ⟨3 * m + 3, a + 15 * m + 18, Or.inl (by subst hm; ring_nf; rfl)⟩
   · -- Initial: (5, 0, 0, 4, 0) = (3+0+2, 0, 0, 4*0+4, 0)
     exact ⟨0, 3, Or.inl rfl⟩
 

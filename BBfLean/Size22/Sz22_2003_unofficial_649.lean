@@ -145,17 +145,17 @@ theorem nonhalt : ¬halts fm c₀ := by
     · obtain ⟨q, rfl⟩ : ∃ q, d = 3 * q := ⟨d / 3, by omega⟩
       obtain ⟨q', rfl⟩ : ∃ q', q = q' + 1 := ⟨q - 1, by omega⟩
       refine ⟨⟨0, 0, 0, 6*q'+7, 6*q'+g+8, 12*q'+15⟩,
-             ⟨6*q'+7, g+1, by ring_nf, by omega⟩, ?_⟩
+             ⟨6*q'+7, g+1, by ring_nf; rfl, by omega⟩, ?_⟩
       have := main_trans_mod0 q' g
       convert this using 2; ring_nf
     · obtain ⟨q, rfl⟩ : ∃ q, d = 3 * q + 1 := ⟨d / 3, by omega⟩
       refine ⟨⟨0, 0, 0, 6*q+3, 6*q+g+4, 12*q+7⟩,
-             ⟨6*q+3, g+1, by ring_nf, by omega⟩, ?_⟩
+             ⟨6*q+3, g+1, by ring_nf; rfl, by omega⟩, ?_⟩
       have := main_trans_mod1 q g
       convert this using 2; ring_nf
     · obtain ⟨q, rfl⟩ : ∃ q, d = 3 * q + 2 := ⟨d / 3, by omega⟩
       refine ⟨⟨0, 0, 0, 6*q+5, 6*q+g+6, 12*q+11⟩,
-             ⟨6*q+5, g+1, by ring_nf, by omega⟩, ?_⟩
+             ⟨6*q+5, g+1, by ring_nf; rfl, by omega⟩, ?_⟩
       have := main_trans_mod2 q g
       convert this using 2; ring_nf
   · exact ⟨1, 2, rfl, by omega⟩

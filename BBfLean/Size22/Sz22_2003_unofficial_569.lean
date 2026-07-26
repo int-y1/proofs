@@ -99,9 +99,7 @@ theorem nonhalt : ¬halts fm c₀ := by
   apply progress_nonhalt (fm := fm)
     (P := fun q ↦ ∃ d, q = ⟨d+2, 0, 0, d+1, 0⟩)
   · intro c ⟨d, hq⟩; subst hq
-    refine ⟨⟨2*d+4, 0, 0, 2*d+3, 0⟩, ⟨2*d+2, ?_⟩, main_trans d⟩
-    simp only [show 2 * d + 2 + 2 = 2 * d + 4 from by omega,
-               show 2 * d + 2 + 1 = 2 * d + 3 from by omega]
+    exact ⟨⟨2*d+4, 0, 0, 2*d+3, 0⟩, ⟨2*d+2, rfl⟩, main_trans d⟩
   · exact ⟨0, rfl⟩
 
 end Sz22_2003_unofficial_569

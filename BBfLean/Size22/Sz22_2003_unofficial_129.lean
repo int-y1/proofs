@@ -198,20 +198,20 @@ theorem nonhalt : ¬halts fm c₀ := by
     rcases Nat.even_or_odd C with ⟨k, hk⟩ | ⟨k, hk⟩
     · rcases Nat.even_or_odd k with ⟨q, hq⟩ | ⟨q, hq⟩
       · -- C = 4q, C+2 = 4q+2
-        refine ⟨⟨0, 0, 6*q+3, 0, E+8*q+6⟩, ⟨6*q+1, E+8*q+5, by ring_nf⟩, ?_⟩
+        refine ⟨⟨0, 0, 6*q+3, 0, E+8*q+6⟩, ⟨6*q+1, E+8*q+5, rfl⟩, ?_⟩
         have hC : C + 2 = 4 * q + 2 := by omega
         rw [hC]; exact main_trans_r2 q E
       · -- C = 4q+2, C+2 = 4(q+1)
-        refine ⟨⟨0, 0, 6*q+7, 0, E+8*q+14⟩, ⟨6*q+5, E+8*q+13, by ring_nf⟩, ?_⟩
+        refine ⟨⟨0, 0, 6*q+7, 0, E+8*q+14⟩, ⟨6*q+5, E+8*q+13, rfl⟩, ?_⟩
         have hC : C + 2 = 4 * (q + 1) := by omega
         rw [hC]; exact main_trans_r0 q E
     · rcases Nat.even_or_odd k with ⟨q, hq⟩ | ⟨q, hq⟩
       · -- C = 4q+1, C+2 = 4q+3
-        refine ⟨⟨0, 0, 6*q+4, 0, E+8*q+6⟩, ⟨6*q+2, E+8*q+5, by ring_nf⟩, ?_⟩
+        refine ⟨⟨0, 0, 6*q+4, 0, E+8*q+6⟩, ⟨6*q+2, E+8*q+5, rfl⟩, ?_⟩
         have hC : C + 2 = 4 * q + 3 := by omega
         rw [hC]; exact main_trans_r3 q E
       · -- C = 4q+3, C+2 = 4(q+1)+1
-        refine ⟨⟨0, 0, 6*q+7, 0, E+8*q+10⟩, ⟨6*q+5, E+8*q+9, by ring_nf⟩, ?_⟩
+        refine ⟨⟨0, 0, 6*q+7, 0, E+8*q+10⟩, ⟨6*q+5, E+8*q+9, rfl⟩, ?_⟩
         have hC : C + 2 = 4 * (q + 1) + 1 := by omega
         rw [hC]; exact main_trans_r1 q E
   · exact ⟨0, 0, rfl⟩

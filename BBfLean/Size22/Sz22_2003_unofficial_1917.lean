@@ -167,8 +167,8 @@ theorem nonhalt : ¬halts fm c₀ := by
     rcases Nat.even_or_odd b with ⟨K, hK⟩ | ⟨K, hK⟩
     · rw [show K + K = 2 * K from by ring] at hK; subst hK
       exact ⟨⟨2, 3 * K + 18, 0, 0, 0⟩,
-        ⟨3 * K + 6, by ring_nf⟩, even_trans K⟩
+        ⟨3 * K + 6, rfl⟩, even_trans K⟩
     · subst hK
       exact ⟨⟨2, 3 * K + 19, 0, 0, 0⟩,
-        ⟨3 * K + 7, by ring_nf⟩, odd_trans K⟩
+        ⟨3 * K + 7, rfl⟩, odd_trans K⟩
   · exact ⟨0, rfl⟩

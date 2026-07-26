@@ -80,5 +80,5 @@ theorem nonhalt : ¬halts fm c₀ := by
   apply progress_nonhalt (fm := fm)
     (P := fun q ↦ ∃ D, q = ⟨0, 2, 0, D+1, 0⟩)
   · intro c ⟨D, hq⟩; subst hq
-    exact ⟨⟨0, 2, 0, 2*(D+1), 0⟩, ⟨2*D+1, by ring_nf⟩, cycle D⟩
+    exact ⟨⟨0, 2, 0, 2*(D+1), 0⟩, ⟨2*D+1, rfl⟩, cycle D⟩
   · exact ⟨1, rfl⟩

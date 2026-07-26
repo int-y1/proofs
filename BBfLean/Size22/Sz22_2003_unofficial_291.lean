@@ -113,7 +113,7 @@ theorem nonhalt : ¬halts fm c₀ := by
   · intro q ⟨D, hq⟩
     subst hq
     exact ⟨⟨0, 0, 4*D+6, 2*D+1, 0⟩,
-           ⟨2*D+1, by ring_nf⟩,
+           ⟨2*D+1, by ring_nf; rfl⟩,
            main_trans D⟩
   · exact ⟨0, rfl⟩
 

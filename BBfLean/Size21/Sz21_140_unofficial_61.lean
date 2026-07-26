@@ -179,6 +179,7 @@ theorem nonhalt : ¬halts fm c₀ := by
     obtain ⟨A, E', hA, hE', htrans⟩ := main_trans a e
     refine ⟨⟨A, 0, 0, 0, E'⟩, ⟨A - 2, E' - 1, ?_⟩, htrans⟩
     simp only [show A - 2 + 2 = A by omega, show E' - 1 + 1 = E' by omega]
+    rfl
   · exact ⟨0, 0, rfl⟩
 
 end Sz21_140_unofficial_61

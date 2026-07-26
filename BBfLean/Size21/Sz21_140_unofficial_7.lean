@@ -173,13 +173,13 @@ theorem nonhalt : ¬halts fm c₀ := by
   · intro c ⟨n, hn⟩
     rcases hn with h | h
     · rcases Nat.even_or_odd n with ⟨m, hm⟩ | ⟨m, hm⟩
-      · exact ⟨⟨0, 0, 14*n+9, 0⟩, ⟨7*m+1, Or.inr (by subst h hm; ring_nf)⟩,
+      · exact ⟨⟨0, 0, 14*n+9, 0⟩, ⟨7*m+1, Or.inr (by subst h hm; ring_nf; rfl)⟩,
                h ▸ trans_mod3 n⟩
-      · exact ⟨⟨0, 0, 14*n+9, 0⟩, ⟨7*m+5, Or.inl (by subst h hm; ring_nf)⟩,
+      · exact ⟨⟨0, 0, 14*n+9, 0⟩, ⟨7*m+5, Or.inl (by subst h hm; ring_nf; rfl)⟩,
                h ▸ trans_mod3 n⟩
     · rcases Nat.even_or_odd n with ⟨m, hm⟩ | ⟨m, hm⟩
-      · exact ⟨⟨0, 0, 14*n+21, 0⟩, ⟨7*m+4, Or.inr (by subst h hm; ring_nf)⟩,
+      · exact ⟨⟨0, 0, 14*n+21, 0⟩, ⟨7*m+4, Or.inr (by subst h hm; ring_nf; rfl)⟩,
                h ▸ trans_mod1 n⟩
-      · exact ⟨⟨0, 0, 14*n+21, 0⟩, ⟨7*m+8, Or.inl (by subst h hm; ring_nf)⟩,
+      · exact ⟨⟨0, 0, 14*n+21, 0⟩, ⟨7*m+8, Or.inl (by subst h hm; ring_nf; rfl)⟩,
                h ▸ trans_mod1 n⟩
   · exact ⟨0, Or.inl rfl⟩

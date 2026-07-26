@@ -176,7 +176,7 @@ theorem nonhalt : ¬halts fm c₀ := by
     (P := fun q ↦ ∃ k, q = ⟨0, 0, 0, 0, 4*k+1, 4*k^2+k+1⟩)
   · intro c ⟨k, hk⟩
     refine ⟨⟨0, 0, 0, 0, 4*k+5, 4*k^2+9*k+6⟩, ⟨k+1, ?_⟩, hk ▸ main_trans k⟩
-    ring_nf
-  · exact ⟨0, by simp⟩
+    ring_nf; rfl
+  · exact ⟨0, rfl⟩
 
 end Sz22_2003_unofficial_67

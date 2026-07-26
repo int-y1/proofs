@@ -112,8 +112,8 @@ theorem nonhalt : ¬halts fm c₀ := by
     (P := fun q ↦ ∃ m e, q = ⟨0, 0, 0, m + e + 2, e + 1⟩ ∧ m ≤ e + 1)
   · intro c ⟨m, e, hq, hm⟩; subst hq
     exact ⟨⟨0, 0, 0, m + 3 * e + 5, 2 * e + 3⟩,
-      ⟨m + e + 1, 2 * e + 2, by ring_nf, by omega⟩,
+      ⟨m + e + 1, 2 * e + 2, by ring_nf; rfl, by omega⟩,
       main_trans hm⟩
-  · exact ⟨1, 0, by ring_nf, by omega⟩
+  · exact ⟨1, 0, rfl, by omega⟩
 
 end Sz22_2003_unofficial_1139

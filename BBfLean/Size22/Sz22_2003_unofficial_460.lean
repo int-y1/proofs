@@ -119,5 +119,5 @@ theorem nonhalt : ¬halts fm c₀ := by
   apply progress_nonhalt (fm := fm)
     (P := fun q ↦ ∃ a, q = ⟨a+1, 0, 0, 0⟩)
   · intro c ⟨a, hq⟩; subst hq
-    exact ⟨⟨4*a+2, 0, 0, 0⟩, ⟨4*a+1, by ring_nf⟩, main_trans a⟩
+    exact ⟨⟨4*a+2, 0, 0, 0⟩, ⟨4*a+1, rfl⟩, main_trans a⟩
   · exact ⟨0, rfl⟩

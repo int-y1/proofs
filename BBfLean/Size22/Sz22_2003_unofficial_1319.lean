@@ -121,18 +121,14 @@ theorem nonhalt : ¬halts fm c₀ := by
           ⟨1, E + 1, f + 1, rfl, by omega⟩,
           trans_d0⟩
       · obtain ⟨E', rfl⟩ : ∃ E', E = E' + k + 2 := ⟨E - k - 2, by omega⟩
-        rw [show E' + k + 2 + 1 = E' + k + 3 from by ring]
-        refine ⟨⟨0, 0, 0, 2 * k + 3, E' + 3 * k + 6, f + 6 * k + 8⟩,
-          ⟨2 * k + 3, E' + 3 * k + 5, f + 6 * k + 7, ?_, by omega⟩,
+        exact ⟨⟨0, 0, 0, 2 * k + 3, E' + 3 * k + 6, f + 6 * k + 8⟩,
+          ⟨2 * k + 3, E' + 3 * k + 5, f + 6 * k + 7, rfl, by omega⟩,
           trans_even k⟩
-        ring_nf
     · subst hK
       obtain ⟨E', rfl⟩ : ∃ E', E = E' + K + 1 := ⟨E - K - 1, by omega⟩
-      rw [show E' + K + 1 + 1 = E' + K + 2 from by ring]
-      refine ⟨⟨0, 0, 0, 2 * K + 2, E' + 3 * K + 4, f + 6 * K + 5⟩,
-        ⟨2 * K + 2, E' + 3 * K + 3, f + 6 * K + 4, ?_, by omega⟩,
+      exact ⟨⟨0, 0, 0, 2 * K + 2, E' + 3 * K + 4, f + 6 * K + 5⟩,
+        ⟨2 * K + 2, E' + 3 * K + 3, f + 6 * K + 4, rfl, by omega⟩,
         trans_odd K⟩
-      ring_nf
-  · exact ⟨2, 3, 5, by ring_nf, by omega⟩
+  · exact ⟨2, 3, 5, rfl, by omega⟩
 
 end Sz22_2003_unofficial_1319

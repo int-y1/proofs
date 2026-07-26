@@ -201,16 +201,16 @@ theorem nonhalt : ¬halts fm c₀ := by
     rcases hq with ⟨K, F, rfl⟩ | ⟨K, G, rfl⟩ | ⟨K, H, rfl⟩
     · -- P1 -> P2
       refine ⟨⟨0, F + 6 * K + 5, 0, 0, 4 * K + 4⟩,
-        Or.inr (Or.inl ⟨K, F + 3 * K + 1, by ring_nf⟩), ?_⟩
+        Or.inr (Or.inl ⟨K, F + 3 * K + 1, by ring_nf; rfl⟩), ?_⟩
       exact trans_A K F
     · -- P2 -> P3
       refine ⟨⟨0, G + 6 * K + 9, 0, 0, 4 * K + 7⟩,
-        Or.inr (Or.inr ⟨K, G + 3 * K + 1, by ring_nf⟩), ?_⟩
+        Or.inr (Or.inr ⟨K, G + 3 * K + 1, by ring_nf; rfl⟩), ?_⟩
       exact trans_B K G
     · -- P3 -> P1
       refine ⟨⟨0, H + 6 * K + 18, 0, 0, 4 * K + 13⟩,
-        Or.inl ⟨K + 3, H + 3 * K + 7, by ring_nf⟩, ?_⟩
+        Or.inl ⟨K + 3, H + 3 * K + 7, by ring_nf; rfl⟩, ?_⟩
       exact trans_C K H
-  · exact Or.inr (Or.inl ⟨0, 0, by ring_nf⟩)
+  · exact Or.inr (Or.inl ⟨0, 0, rfl⟩)
 
 end Sz22_2003_unofficial_1542

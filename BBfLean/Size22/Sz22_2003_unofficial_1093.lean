@@ -116,7 +116,7 @@ theorem nonhalt : ¬halts fm c₀ := by
     (P := fun q ↦ ∃ k d, q = ⟨2 * k + 5, 0, 0, d, 0⟩ ∧ d ≥ k + 3)
   · intro c ⟨k, d, hq, hd⟩; subst hq
     exact ⟨⟨2 * k + 7, 0, 0, d + k + 3, 0⟩,
-      ⟨k + 1, d + k + 3, by ring_nf, by omega⟩,
+      ⟨k + 1, d + k + 3, rfl, by omega⟩,
       main_transition hd⟩
   · exact ⟨0, 3, rfl, by omega⟩
 

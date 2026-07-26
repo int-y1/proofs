@@ -114,6 +114,6 @@ theorem nonhalt : ¬halts fm c₀ := by
     (P := fun q ↦ ∃ a e, q = ⟨a + 1, 0, 0, 0, e⟩ ∧ 2 * a ≥ e ∧ a ≤ 2 * e)
   · intro c ⟨a, e, hq, ha, hae⟩; subst hq
     exact ⟨⟨a + 4 * e + 2, 0, 0, 0, 4 * e + 1⟩,
-      ⟨a + 4 * e + 1, 4 * e + 1, by ring_nf, by omega, by omega⟩,
+      ⟨a + 4 * e + 1, 4 * e + 1, rfl, by omega, by omega⟩,
       main_trans ha hae⟩
   · exact ⟨0, 0, rfl, by omega, by omega⟩

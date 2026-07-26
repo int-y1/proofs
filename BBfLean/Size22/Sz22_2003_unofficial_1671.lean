@@ -199,7 +199,7 @@ theorem nonhalt : ¬halts fm c₀ := by
     · rw [hq]
       exact ⟨⟨4 * K + 7, 0, 0, 0, 2 * K + 3⟩, ⟨K, Or.inr rfl⟩, main_trans_even K⟩
     · rw [hq]
-      exact ⟨⟨4 * K + 9, 0, 0, 0, 2 * K + 4⟩, ⟨K + 1, Or.inl (by ring_nf)⟩, main_trans_odd K⟩
+      exact ⟨⟨4 * K + 9, 0, 0, 0, 2 * K + 4⟩, ⟨K + 1, Or.inl rfl⟩, main_trans_odd K⟩
   · exact ⟨0, Or.inl rfl⟩
 
 end Sz22_2003_unofficial_1671

@@ -184,7 +184,7 @@ theorem nonhalt : ¬halts fm c₀ := by
       clear hdiv hmod
       refine ⟨⟨9 * m * m + 9 * m + 3, 0, 0, 0, 3 * m + 2, G + 6 * m + 3⟩,
         ⟨3 * m + 1, G + 3 * m + 1, ?_⟩, ?_⟩
-      · ring_nf
+      · ring_nf; rfl
       · show ⟨3 * m * (3 * m) + 3 * m + 1, 0, 0, 0, 3 * m + 1, G + 3 * m + 1⟩ [fm]⊢⁺
              ⟨9 * m * m + 9 * m + 3, 0, 0, 0, 3 * m + 2, G + 6 * m + 3⟩
         rw [show 3 * m * (3 * m) = 9 * m * m from by ring]
@@ -193,7 +193,7 @@ theorem nonhalt : ¬halts fm c₀ := by
       subst hm; clear hdiv hmod
       refine ⟨⟨9 * m * m + 15 * m + 7, 0, 0, 0, 3 * m + 3, G + 6 * m + 5⟩,
         ⟨3 * m + 2, G + 3 * m + 2, ?_⟩, ?_⟩
-      · ring_nf
+      · ring_nf; rfl
       · show ⟨(3 * m + 1) * (3 * m + 1) + (3 * m + 1) + 1, 0, 0, 0, 3 * m + 1 + 1,
               G + (3 * m + 1) + 1⟩ [fm]⊢⁺
              ⟨9 * m * m + 15 * m + 7, 0, 0, 0, 3 * m + 3, G + 6 * m + 5⟩
@@ -205,7 +205,7 @@ theorem nonhalt : ¬halts fm c₀ := by
       subst hm; clear hdiv hmod
       refine ⟨⟨9 * m * m + 21 * m + 13, 0, 0, 0, 3 * m + 4, G + 6 * m + 7⟩,
         ⟨3 * m + 3, G + 3 * m + 3, ?_⟩, ?_⟩
-      · ring_nf
+      · ring_nf; rfl
       · show ⟨(3 * m + 2) * (3 * m + 2) + (3 * m + 2) + 1, 0, 0, 0, 3 * m + 2 + 1,
               G + (3 * m + 2) + 1⟩ [fm]⊢⁺
              ⟨9 * m * m + 21 * m + 13, 0, 0, 0, 3 * m + 4, G + 6 * m + 7⟩
@@ -213,6 +213,6 @@ theorem nonhalt : ¬halts fm c₀ := by
             show 3 * m + 2 + 1 = 3 * m + 3 from by ring,
             show G + (3 * m + 2) + 1 = G + 3 * m + 3 from by ring]
         exact trans_mod2 m G
-  · exact ⟨0, 0, by simp⟩
+  · exact ⟨0, 0, rfl⟩
 
 end Sz22_2003_unofficial_1628

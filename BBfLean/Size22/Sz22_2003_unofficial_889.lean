@@ -158,7 +158,7 @@ theorem nonhalt : ¬halts fm c₀ := by
     · -- B = m + m (even)
       subst hm
       refine ⟨⟨0, 0, 2 * A + 6 * m + 4, 0, 3 * A + 12 * m + 4⟩,
-        ⟨A + 1, A + 6 * m + 1, by ring_nf⟩, ?_⟩
+        ⟨A + 1, A + 6 * m + 1, by ring_nf; rfl⟩, ?_⟩
       have : A + (m + m) + 2 = A + 2 * m + 2 := by ring
       have : A + 2 * (m + m) + 1 = A + 4 * m + 1 := by ring
       rw [show (0, 0, A + (m + m) + 2, 0, A + 2 * (m + m) + 1) =
@@ -167,10 +167,10 @@ theorem nonhalt : ¬halts fm c₀ := by
     · -- B = 2*m+1 (odd)
       subst hm
       refine ⟨⟨0, 0, 2 * A + 6 * m + 7, 0, 3 * A + 12 * m + 10⟩,
-        ⟨A + 1, A + 6 * m + 4, by ring_nf⟩, ?_⟩
+        ⟨A + 1, A + 6 * m + 4, by ring_nf; rfl⟩, ?_⟩
       rw [show (0, 0, A + (2 * m + 1) + 2, 0, A + 2 * (2 * m + 1) + 1) =
             (0, 0, A + 2 * m + 3, 0, A + 4 * m + 3) from by simp [Prod.mk.injEq]; omega]
       exact main_trans_odd A m
-  · exact ⟨0, 0, by ring_nf⟩
+  · exact ⟨0, 0, rfl⟩
 
 end Sz22_2003_unofficial_889

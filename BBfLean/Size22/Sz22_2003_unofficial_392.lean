@@ -94,6 +94,6 @@ theorem nonhalt : ¬halts fm c₀ := by
   refine progress_nonhalt (fm := fm)
     (P := fun q ↦ ∃ n f, q = (⟨0, 0, 2*(n+1), 0, n, f+1⟩ : Q)) ?_ ⟨0, 0, rfl⟩
   intro q ⟨n, f, hq⟩; subst hq
-  exact ⟨⟨0, 0, 2*(n+2), 0, n+1, f+n+1⟩, ⟨n+1, f+n, by ring_nf⟩, main_trans n f⟩
+  exact ⟨⟨0, 0, 2*(n+2), 0, n+1, f+n+1⟩, ⟨n+1, f+n, rfl⟩, main_trans n f⟩
 
 end Sz22_2003_unofficial_392

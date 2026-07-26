@@ -112,9 +112,7 @@ theorem nonhalt : ¬halts fm c₀ := by
   · intro c ⟨m, n, hq, hm⟩; subst hq
     refine ⟨⟨0, 0, 4 * m + 6, 0, 4 * m + n + 9, 4 * m - (3 * n + 1)⟩,
             ⟨2 * m + 2, n + 1, ?_, ?_⟩, main_transition m n hm⟩
-    · have h1 : 4 * m + 6 = 2 * (2 * m + 2 + 1) := by ring
-      have h2 : 4 * m + n + 9 = 2 * (2 * m + 2) + (n + 1) + 4 := by ring
-      have h3 : 4 * m - (3 * n + 1) = 2 * (2 * m + 2) - (3 * (n + 1) + 2) := by omega
-      simp [h1, h2, h3]
+    · rw [(by omega : 4 * m - (3 * n + 1) = 2 * (2 * m + 2) - (3 * (n + 1) + 2))]
+      ring_nf; rfl
     · omega
   · exact ⟨1, 0, rfl, by omega⟩

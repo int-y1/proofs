@@ -106,9 +106,9 @@ theorem nonhalt : ¬halts fm c₀ := by
     (P := fun q ↦ ∃ n f, q = ⟨0, 0, 0, n, 2*n+1, f+1⟩)
   · intro c ⟨n, f, hq⟩; subst hq
     rcases n with _ | n
-    · exact ⟨⟨0, 0, 0, 1, 3, f+3⟩, ⟨1, f+2, by ring_nf⟩, trans_zero f⟩
+    · exact ⟨⟨0, 0, 0, 1, 3, f+3⟩, ⟨1, f+2, rfl⟩, trans_zero f⟩
     · exact ⟨⟨0, 0, 0, n+2, 2*(n+2)+1, f+n+4⟩,
-        ⟨n+2, f+n+3, by ring_nf⟩, trans_succ n f⟩
+        ⟨n+2, f+n+3, rfl⟩, trans_succ n f⟩
   · exact ⟨0, 0, rfl⟩
 
 end Sz22_2003_unofficial_630

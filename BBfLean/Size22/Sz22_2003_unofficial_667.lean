@@ -106,8 +106,8 @@ theorem nonhalt : ¬halts fm c₀ := by
     (P := fun q ↦ ∃ n e', q = ⟨0, 0, 0, 2 * n + 2, e' + 2 * n + 5⟩)
   · intro c ⟨n, e', hq⟩; subst hq
     exact ⟨⟨0, 0, 0, 4 * n + 6, e' + 4 * n + 12⟩,
-      ⟨2 * n + 2, e' + 3, by ring_nf⟩,
+      ⟨2 * n + 2, e' + 3, by ring_nf; rfl⟩,
       main_trans n e'⟩
-  · exact ⟨0, 2, by ring_nf⟩
+  · exact ⟨0, 2, rfl⟩
 
 end Sz22_2003_unofficial_667

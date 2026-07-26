@@ -178,13 +178,13 @@ theorem nonhalt : ¬halts fm c₀ := by
       subst hb
       exact ⟨⟨0, 3 * d + 6 * m + 3, 0, 2 * d + 2 * m + 4, 0⟩,
         ⟨3 * d + 6 * m + 3, 2 * d + 2 * m + 2,
-         by ring_nf, by omega, by omega, by omega⟩,
+         rfl, by omega, by omega, by omega⟩,
         main_even d m hd hbd⟩
     · have hb : b = d + 2 * m + 1 := by omega
       subst hb
       exact ⟨⟨0, 3 * d + 6 * m + 6, 0, 2 * d + 2 * m + 5, 0⟩,
         ⟨3 * d + 6 * m + 6, 2 * d + 2 * m + 3,
-         by ring_nf, by omega, by omega, by omega⟩,
+         rfl, by omega, by omega, by omega⟩,
         main_odd d m hd hbd⟩
   · exact ⟨3, 2, rfl, by omega, by omega, by omega⟩
 

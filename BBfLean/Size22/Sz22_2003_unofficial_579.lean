@@ -135,10 +135,8 @@ theorem nonhalt : ¬halts fm c₀ := by
     rcases n with _ | _ | n'
     · exact ⟨⟨0, 0, 0, 2, 5⟩, ⟨1, rfl⟩, by execute fm 8⟩
     · exact ⟨⟨0, 0, 0, 3, 7⟩, ⟨2, rfl⟩, by execute fm 12⟩
-    · rw [show 2 * (n' + 2 + 1) + 1 = 2 * n' + 7 from by ring,
-          show n' + 2 + 1 = n' + 3 from by ring]
-      exact ⟨⟨0, 0, 0, n'+4, 2*n'+9⟩,
-             ⟨n'+3, by ring_nf⟩,
+    · exact ⟨⟨0, 0, 0, n'+4, 2*n'+9⟩,
+             ⟨n'+3, rfl⟩,
              general_trans⟩
   · exact ⟨0, rfl⟩
 

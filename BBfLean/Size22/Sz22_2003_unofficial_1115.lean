@@ -160,12 +160,12 @@ theorem nonhalt : ¬halts fm c₀ := by
     obtain ⟨m, rfl | rfl | rfl⟩ : ∃ m, a = 3 * m ∨ a = 3 * m + 1 ∨ a = 3 * m + 2 :=
       ⟨a / 3, by omega⟩
     · exact ⟨⟨4 * m + 2, 0, 0, 0, e + 5 * m + 1⟩,
-        ⟨4 * m + 1, e + 5 * m + 1, by ring_nf⟩,
+        ⟨4 * m + 1, e + 5 * m + 1, rfl⟩,
         trans_mod1 m⟩
     · exact ⟨⟨4 * m + 4, 0, 0, 0, e + 5 * m + 2⟩,
-        ⟨4 * m + 3, e + 5 * m + 2, by ring_nf⟩,
+        ⟨4 * m + 3, e + 5 * m + 2, rfl⟩,
         trans_mod2 m⟩
     · exact ⟨⟨4 * m + 6, 0, 0, 0, e + 5 * m + 3⟩,
-        ⟨4 * m + 5, e + 5 * m + 3, by ring_nf⟩,
+        ⟨4 * m + 5, e + 5 * m + 3, rfl⟩,
         trans_mod0 m⟩
   · exact ⟨0, 0, rfl⟩

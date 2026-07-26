@@ -117,14 +117,14 @@ theorem nonhalt : ¬halts fm c₀ := by
     rcases Nat.even_or_odd n with ⟨k, hk⟩ | ⟨k, hk⟩
     · rw [show k + k = 2 * k from by ring] at hk; subst hk
       refine ⟨⟨0, 0, 0, 2 * k + 2, 4 * k + 5, f + 2 * k + 5⟩,
-        ⟨2 * k + 1, f + 2 * k + 4, by ring_nf⟩, ?_⟩
+        ⟨2 * k + 1, f + 2 * k + 4, by ring_nf; rfl⟩, ?_⟩
       have key := main_even k f
       convert key using 2; ring_nf
     · subst hk
       refine ⟨⟨0, 0, 0, 2 * k + 3, 4 * k + 7, f + 2 * k + 6⟩,
-        ⟨2 * k + 2, f + 2 * k + 5, by ring_nf⟩, ?_⟩
+        ⟨2 * k + 2, f + 2 * k + 5, by ring_nf; rfl⟩, ?_⟩
       have key := main_odd k f
       convert key using 2; ring_nf
-  · exact ⟨0, 3, by ring_nf⟩
+  · exact ⟨0, 3, rfl⟩
 
 end Sz22_2003_unofficial_726

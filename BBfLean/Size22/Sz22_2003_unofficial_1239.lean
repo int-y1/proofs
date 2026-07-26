@@ -163,8 +163,7 @@ theorem nonhalt : ¬halts fm c₀ := by
   apply progress_nonhalt (fm := fm)
     (P := fun q ↦ ∃ d e, q = ⟨0, 0, 0, d + 1, e + 2⟩ ∧ 3 * (e + 2) ≥ d + 3)
   · intro q ⟨d, e, hq, hconst⟩; subst hq
-    refine ⟨⟨0, 0, 0, 4 * d + 5, d + e + 4⟩, ⟨4 * d + 4, d + e + 2, ?_, ?_⟩, ?_⟩
-    · ring_nf
+    refine ⟨⟨0, 0, 0, 4 * d + 5, d + e + 4⟩, ⟨4 * d + 4, d + e + 2, rfl, ?_⟩, ?_⟩
     · omega
     · exact main_transition d e hconst
   · exact ⟨4, 1, rfl, by omega⟩

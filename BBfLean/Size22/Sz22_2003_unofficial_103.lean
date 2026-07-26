@@ -111,7 +111,7 @@ theorem nonhalt : ¬halts fm c₀ := by
   apply progress_nonhalt (fm := fm)
     (P := fun q ↦ ∃ k c, q = ⟨2*k+3, 0, c+(k+1), 0, 0⟩)
   · intro q ⟨k, c, hq⟩; subst hq
-    refine ⟨⟨2*k+5, 0, c+6*k+13, 0, 0⟩, ⟨k+1, c+5*k+11, by ring_nf⟩, ?_⟩
+    refine ⟨⟨2*k+5, 0, c+6*k+13, 0, 0⟩, ⟨k+1, c+5*k+11, by ring_nf; rfl⟩, ?_⟩
     rw [show c + (k + 1) = c + k + 1 from by ring]
     exact main_trans k c
-  · exact ⟨0, 6, by ring_nf⟩
+  · exact ⟨0, 6, rfl⟩

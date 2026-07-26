@@ -189,6 +189,6 @@ theorem nonhalt : ¬halts fm c₀ := by
                       show (4*k^2+3*k)+8*k+8 = 4*(k+1)^2+3*(k+1)+1 from by ring]
     conv at h => rw [show 4*k+7 = 4*(k+1)+3 from by ring]
     exact h
-  · exact ⟨0, by ring_nf⟩
+  · exact ⟨0, rfl⟩
 
 end Sz22_2003_unofficial_348

@@ -88,7 +88,7 @@ theorem nonhalt : ¬halts fm c₀ := by
   apply progress_nonhalt (fm := fm)
     (P := fun q ↦ ∃ n, q = ⟨0, 0, 0, 2*(n+1)⟩)
   · intro c ⟨n, hq⟩; subst hq
-    exact ⟨⟨0, 0, 0, 12*n+6⟩, ⟨6*n+2, by ring_nf⟩, full_cycle n⟩
-  · exact ⟨0, by ring_nf⟩
+    exact ⟨⟨0, 0, 0, 12*n+6⟩, ⟨6*n+2, by ring_nf; rfl⟩, full_cycle n⟩
+  · exact ⟨0, rfl⟩
 
 end Sz22_2003_unofficial_394

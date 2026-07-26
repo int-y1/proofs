@@ -123,12 +123,12 @@ theorem nonhalt : ¬halts fm c₀ := by
     · rw [show k + k = 2 * k from by ring] at hk; subst hk
       have hk1 : k ≥ 1 := by omega
       exact ⟨⟨a + k + 3, 0, 0, 6 * k + 1, 0⟩,
-        ⟨a + k + 2, 6 * k + 1, by ring_nf, by omega⟩,
+        ⟨a + k + 2, 6 * k + 1, rfl, by omega⟩,
         main_even a k hk1⟩
     · subst hk
       exact ⟨⟨a + k + 1, 0, 0, 6 * k + 8, 0⟩,
-        ⟨a + k, 6 * k + 8, by ring_nf, by omega⟩,
+        ⟨a + k, 6 * k + 8, rfl, by omega⟩,
         main_odd a k⟩
-  · exact ⟨2, 8, by ring_nf, by omega⟩
+  · exact ⟨2, 8, rfl, by omega⟩
 
 end Sz22_2003_unofficial_1447

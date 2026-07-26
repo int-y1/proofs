@@ -277,9 +277,7 @@ theorem nonhalt : ¬halts fm c₀ := by
       have hd_ge : d ≥ m₀ := by omega
       obtain ⟨D, rfl⟩ : ∃ D, d = m₀ + D := ⟨d - m₀, by omega⟩
       refine ⟨⟨0, 0, 0, D + 3 * m₀ + 4, 6 * m₀ + 5⟩,
-              ⟨D + 3 * m₀ + 3, 6 * m₀ + 4, ?_, ?_⟩, ?_⟩
-      · simp [show D + 3 * m₀ + 3 + 1 = D + 3 * m₀ + 4 from by ring,
-              show 6 * m₀ + 4 + 1 = 6 * m₀ + 5 from by ring]
+              ⟨D + 3 * m₀ + 3, 6 * m₀ + 4, rfl, ?_⟩, ?_⟩
       · omega
       · have he : e + 1 = 2 * m₀ + 2 := by omega
         rw [show m₀ + D + 1 = D + m₀ + 1 from by ring,
@@ -289,8 +287,7 @@ theorem nonhalt : ¬halts fm c₀ := by
       match m with
       | 0 =>
         -- e = 0. State: (0,0,0,d+1,1)
-        refine ⟨⟨0, 0, 0, d + 3, 2⟩, ⟨d + 2, 1, ?_, ?_⟩, ?_⟩
-        · simp [show d + 2 + 1 = d + 3 from by ring]
+        refine ⟨⟨0, 0, 0, d + 3, 2⟩, ⟨d + 2, 1, rfl, ?_⟩, ?_⟩
         · omega
         · have he : e = 0 := by omega
           rw [show e + 1 = 1 from by omega]
@@ -301,14 +298,12 @@ theorem nonhalt : ¬halts fm c₀ := by
         have hd_ge : d ≥ m₀ + 1 := by omega
         obtain ⟨D, rfl⟩ : ∃ D, d = (m₀ + 1) + D := ⟨d - (m₀ + 1), by omega⟩
         refine ⟨⟨0, 0, 0, D + 3 * m₀ + 6, 6 * m₀ + 8⟩,
-                ⟨D + 3 * m₀ + 5, 6 * m₀ + 7, ?_, ?_⟩, ?_⟩
-        · simp [show D + 3 * m₀ + 5 + 1 = D + 3 * m₀ + 6 from by ring,
-                show 6 * m₀ + 7 + 1 = 6 * m₀ + 8 from by ring]
+                ⟨D + 3 * m₀ + 5, 6 * m₀ + 7, rfl, ?_⟩, ?_⟩
         · omega
         · have he : e + 1 = 2 * m₀ + 3 := by omega
           rw [show m₀ + 1 + D + 1 = D + m₀ + 2 from by ring,
               show e + 1 = 2 * m₀ + 3 from he]
           exact transition_odd D m₀
-  · exact ⟨4, 4, by simp [show 4 + 1 = 5 from rfl], by omega⟩
+  · exact ⟨4, 4, rfl, by omega⟩
 
 end Sz22_2003_unofficial_1271

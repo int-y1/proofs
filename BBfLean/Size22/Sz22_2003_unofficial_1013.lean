@@ -108,7 +108,7 @@ theorem nonhalt : ¬halts fm c₀ := by
     (P := fun q ↦ ∃ k d, q = ⟨2 * k + 1, 0, 0, d, 0⟩ ∧ d ≥ k + 1)
   · intro q ⟨k, d, hq, hd⟩
     exact ⟨⟨4 * k + 3, 0, 0, d + 3 * k + 1, 0⟩,
-      ⟨2 * k + 1, d + 3 * k + 1, by ring_nf, by omega⟩,
+      ⟨2 * k + 1, d + 3 * k + 1, by ring_nf; rfl, by omega⟩,
       hq ▸ main_trans k d hd⟩
   · exact ⟨3, 5, rfl, by omega⟩
 

@@ -169,6 +169,6 @@ theorem nonhalt : ¬halts fm c₀ := by
               ((m + 1) + (3 * k + 3) + 2, 0, 2 * (3 * k + 3) + 1, 0, 0)
         ring_nf
       · exact main_trans_even m k
-  · exact ⟨0, 0, Or.inl (by ring_nf)⟩
+  · exact ⟨0, 0, Or.inl rfl⟩
 
 end Sz22_2003_unofficial_1714

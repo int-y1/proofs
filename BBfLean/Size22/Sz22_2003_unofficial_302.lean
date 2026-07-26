@@ -93,6 +93,5 @@ theorem nonhalt : ¬halts fm c₀ := by
   apply progress_nonhalt (fm := fm)
     (P := fun q ↦ ∃ D E, q = ⟨0, 0, 0, D + 2, E + 1⟩)
   · intro c ⟨D, E, hq⟩; subst hq
-    refine ⟨⟨0, 0, 0, 4 * D + 4, E + 2⟩, ⟨4 * D + 2, E + 1, ?_⟩, main_trans⟩
-    simp
+    exact ⟨⟨0, 0, 0, 4 * D + 4, E + 2⟩, ⟨4 * D + 2, E + 1, rfl⟩, main_trans⟩
   · exact ⟨0, 0, rfl⟩

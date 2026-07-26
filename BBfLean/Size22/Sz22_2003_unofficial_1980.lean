@@ -118,12 +118,12 @@ theorem nonhalt : ¬halts fm c₀ := by
     rcases Nat.even_or_odd d with ⟨k, hk⟩ | ⟨k, hk⟩
     · rw [show k + k = 2 * k from by ring] at hk; subst hk
       refine ⟨⟨a + 6 * k + 4, 0, 0, 2 * k + 2, 0, 4 * k + G + 3⟩,
-        ⟨a + 6 * k + 3, 2 * k + 1, 2 * k + G + 1, by ring_nf⟩, ?_⟩
+        ⟨a + 6 * k + 3, 2 * k + 1, 2 * k + G + 1, by ring_nf; rfl⟩, ?_⟩
       rw [show 2 * k + G + 1 = 2 * k + G + 1 from rfl]
       exact main_trans_odd k
     · subst hk
       refine ⟨⟨a + 6 * k + 7, 0, 0, 2 * k + 3, 0, 4 * k + G + 5⟩,
-        ⟨a + 6 * k + 6, 2 * k + 2, 2 * k + G + 2, by ring_nf⟩, ?_⟩
+        ⟨a + 6 * k + 6, 2 * k + 2, 2 * k + G + 2, by ring_nf; rfl⟩, ?_⟩
       rw [show 2 * k + 1 + G + 1 = 2 * k + G + 2 from by ring]
       exact main_trans_even k
   · exact ⟨0, 0, 0, rfl⟩

@@ -109,7 +109,7 @@ theorem nonhalt : ¬halts fm c₀ := by
     rcases Nat.even_or_odd E with ⟨K, hK⟩ | ⟨K, hK⟩
     · rw [show K + K = 2 * K from by ring] at hK; subst hK
       refine ⟨⟨a + 10 * K + 7, 0, 0, 0, 8 * K + 5⟩,
-        ⟨a + 2 * K + 1, 8 * K + 4, by ring_nf⟩, ?_⟩
+        ⟨a + 2 * K + 1, 8 * K + 4, by ring_nf; rfl⟩, ?_⟩
       show (⟨a + 2 * K + 2, 0, 0, 0, 2 * K + 1⟩ : Q) [fm]⊢⁺
         ⟨a + 10 * K + 7, 0, 0, 0, 8 * K + 5⟩
       rw [show a + 2 * K + 2 = (a + K) + K + 2 from by ring,
@@ -117,11 +117,11 @@ theorem nonhalt : ¬halts fm c₀ := by
       exact main_trans_even K
     · subst hK
       refine ⟨⟨a + 10 * K + 12, 0, 0, 0, 8 * K + 9⟩,
-        ⟨a + 2 * K + 2, 8 * K + 8, by ring_nf⟩, ?_⟩
+        ⟨a + 2 * K + 2, 8 * K + 8, by ring_nf; rfl⟩, ?_⟩
       show (⟨a + (2 * K + 1) + 2, 0, 0, 0, (2 * K + 1) + 1⟩ : Q) [fm]⊢⁺
         ⟨a + 10 * K + 12, 0, 0, 0, 8 * K + 9⟩
       rw [show a + (2 * K + 1) + 2 = (a + K + 1) + K + 2 from by ring,
           show (2 * K + 1) + 1 = 2 * K + 2 from by ring,
           show a + 10 * K + 12 = (a + K + 1) + 9 * K + 11 from by ring]
       exact main_trans_odd K
-  · exact ⟨0, 0, by ring_nf⟩
+  · exact ⟨0, 0, rfl⟩

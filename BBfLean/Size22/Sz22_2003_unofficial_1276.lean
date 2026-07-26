@@ -143,7 +143,7 @@ theorem nonhalt : ¬halts fm c₀ := by
   · intro c ⟨a, d, hq, hle⟩
     subst hq
     exact ⟨⟨3 * a + 2, 0, 0, d + 3 * a + 4, 0⟩,
-           ⟨3 * a + 1, d + 3 * a + 3, by ring_nf, by omega⟩,
+           ⟨3 * a + 1, d + 3 * a + 3, rfl, by omega⟩,
            main_trans hle⟩
   · exact ⟨0, 2, rfl, by omega⟩
 

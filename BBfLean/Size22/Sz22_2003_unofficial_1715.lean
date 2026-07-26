@@ -137,9 +137,8 @@ theorem nonhalt : ¬halts fm c₀ := by
       refine ⟨⟨0, 4 * m + 6, 2 * m + 2, 0, 0⟩, ⟨m, Or.inr rfl⟩, ?_⟩
       exact main_trans_even m
     · subst hq
-      refine ⟨⟨0, 4 * m + 8, 2 * m + 3, 0, 0⟩, ⟨m + 1, Or.inl ?_⟩, ?_⟩
-      · ring_nf
-      · exact main_trans_odd m
-  · exact ⟨0, Or.inl (by ring_nf)⟩
+      refine ⟨⟨0, 4 * m + 8, 2 * m + 3, 0, 0⟩, ⟨m + 1, Or.inl rfl⟩, ?_⟩
+      exact main_trans_odd m
+  · exact ⟨0, Or.inl rfl⟩
 
 end Sz22_2003_unofficial_1715

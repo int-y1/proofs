@@ -212,14 +212,14 @@ theorem nonhalt : ¬halts fm c₀ := by
       obtain ⟨k', rfl⟩ := Nat.exists_eq_add_of_le hk1
       rw [show a + 1 = 2 * (k' + 1) from by omega]
       exact ⟨⟨3 * k' + 6, 0, 0, 0, e + 4 * k' + 2⟩,
-        ⟨3 * k' + 5, e + 4 * k' + 2, by ring_nf⟩, trans_even k' e⟩
+        ⟨3 * k' + 5, e + 4 * k' + 2, rfl⟩, trans_even k' e⟩
     · -- odd case: a+1 = 2k+1
       rcases k with _ | k
       · -- k=0: a+1=1
         rw [show a + 1 = 1 from by omega]
-        exact ⟨⟨3, 0, 0, 0, e + 1⟩, ⟨2, e + 1, by ring_nf⟩, trans_odd_0 e⟩
+        exact ⟨⟨3, 0, 0, 0, e + 1⟩, ⟨2, e + 1, rfl⟩, trans_odd_0 e⟩
       · -- k >= 1: a+1 = 2(k+1)+1 = 2k+3
         rw [show a + 1 = 2 * k + 3 from by omega]
         exact ⟨⟨3 * k + 6, 0, 0, 0, e + 4 * k + 5⟩,
-          ⟨3 * k + 5, e + 4 * k + 5, by ring_nf⟩, trans_odd_kge1 k e⟩
+          ⟨3 * k + 5, e + 4 * k + 5, rfl⟩, trans_odd_kge1 k e⟩
   · exact ⟨0, 0, rfl⟩

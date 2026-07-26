@@ -126,4 +126,4 @@ theorem nonhalt : ¬halts fm c₀ := by
     (P := fun q ↦ ∃ n, q = ⟨0, 0, 0, 2 + 3 * (2^n - 1), 2^n + 1 + (2^n - 1), 0⟩)
   · intro c ⟨n, hq⟩; subst hq
     exact ⟨_, ⟨n + 1, rfl⟩, main_trans n⟩
-  · exact ⟨0, by simp⟩
+  · exact ⟨0, rfl⟩

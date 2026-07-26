@@ -168,18 +168,18 @@ theorem nonhalt : ¬halts fm c₀ := by
     rcases h : a % 3 with _ | _ | _ | n
     · -- a % 3 = 0: a = 3*(a/3), a+3 = 3*(a/3)+3
       refine ⟨⟨5 * (a / 3) + 7, 0, 0, 0, e + 7 * (a / 3) + 5⟩,
-              ⟨5 * (a / 3) + 4, e + 7 * (a / 3) + 5, by ring_nf⟩, ?_⟩
+              ⟨5 * (a / 3) + 4, e + 7 * (a / 3) + 5, rfl⟩, ?_⟩
       have ha : a + 3 = 3 * (a / 3) + 3 := by omega
       rw [ha]; exact main_mod0 (a / 3) e
     · -- a % 3 = 1: a = 3*(a/3)+1, a+3 = 3*(a/3)+4
       refine ⟨⟨5 * (a / 3) + 8, 0, 0, 0, e + 7 * (a / 3) + 8⟩,
-              ⟨5 * (a / 3) + 5, e + 7 * (a / 3) + 8, by ring_nf⟩, ?_⟩
+              ⟨5 * (a / 3) + 5, e + 7 * (a / 3) + 8, rfl⟩, ?_⟩
       have ha : a + 3 = 3 * (a / 3) + 4 := by omega
       rw [ha]; exact main_mod1 (a / 3) e
     · -- a % 3 = 2: a = 3*(a/3)+2, a+3 = 3*(a/3)+5
       refine ⟨⟨5 * (a / 3) + 9, 0, 0, 0, e + 7 * (a / 3) + 11⟩,
-              ⟨5 * (a / 3) + 6, e + 7 * (a / 3) + 11, by ring_nf⟩, ?_⟩
+              ⟨5 * (a / 3) + 6, e + 7 * (a / 3) + 11, rfl⟩, ?_⟩
       have ha : a + 3 = 3 * (a / 3) + 5 := by omega
       rw [ha]; exact main_mod2 (a / 3) e
     · omega
-  · exact ⟨0, 1, by ring_nf⟩
+  · exact ⟨0, 1, rfl⟩

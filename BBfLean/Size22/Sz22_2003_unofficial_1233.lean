@@ -140,7 +140,7 @@ theorem nonhalt : ¬halts fm c₀ := by
     (P := fun q ↦ ∃ a d, q = ⟨a + 2, 0, 0, d, 0⟩ ∧ 2 * d > a)
   · intro c ⟨a, d, hq, hd⟩; subst hq
     exact ⟨⟨3 * a + 5, 0, 0, d + a + 3, 0⟩,
-      ⟨3 * a + 3, d + a + 3, by ring_nf, by omega⟩,
+      ⟨3 * a + 3, d + a + 3, rfl, by omega⟩,
       main_transition a d hd⟩
   · exact ⟨0, 2, rfl, by omega⟩
 

@@ -130,9 +130,9 @@ theorem nonhalt : ¬halts fm c₀ := by
     obtain ⟨m, rfl | rfl | rfl⟩ : ∃ m, d = 3 * m ∨ d = 3 * m + 1 ∨ d = 3 * m + 2 :=
       ⟨d / 3, by omega⟩
     · exact ⟨⟨0, 0, 0, 9 * m + 3, e + 12 * m + 6⟩,
-        ⟨9 * m + 2, e + 3 * m + 3, by ring_nf⟩, transition m e⟩
+        ⟨9 * m + 2, e + 3 * m + 3, by ring_nf; rfl⟩, transition m e⟩
     · exact ⟨⟨0, 0, 0, 9 * m + 6, e + 12 * m + 10⟩,
-        ⟨9 * m + 5, e + 3 * m + 4, by ring_nf⟩, transition1 m e⟩
+        ⟨9 * m + 5, e + 3 * m + 4, by ring_nf; rfl⟩, transition1 m e⟩
     · exact ⟨⟨0, 0, 0, 9 * m + 9, e + 12 * m + 14⟩,
-        ⟨9 * m + 8, e + 3 * m + 5, by ring_nf⟩, transition2 m e⟩
-  · exact ⟨0, 1, by ring_nf⟩
+        ⟨9 * m + 8, e + 3 * m + 5, by ring_nf; rfl⟩, transition2 m e⟩
+  · exact ⟨0, 1, rfl⟩

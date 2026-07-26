@@ -148,14 +148,14 @@ theorem nonhalt : ¬halts fm c₀ := by
     · rw [show m + m = 2 * m from by ring] at hm; subst hm
       exact ⟨⟨0, 0, 0, 2 * m + 1, e + 2 * m + 2, f' + 6 * m + 4⟩,
         ⟨2 * m + 1, e + 2 * m + 2, f' + 6 * m + 3,
-          by ring_nf, by omega, by omega⟩,
+          rfl, by omega, by omega⟩,
         main_even m e f' (by omega) (by omega)⟩
     · subst hm
       rcases m with _ | m
       · omega
       · exact ⟨⟨0, 0, 0, 2 * (m + 1) + 2, e + 2 * (m + 1) + 3, f' + 6 * (m + 1) + 7⟩,
           ⟨2 * (m + 1) + 2, e + 2 * (m + 1) + 3, f' + 6 * (m + 1) + 6,
-            by ring_nf, by omega, by omega⟩,
+            rfl, by omega, by omega⟩,
           main_odd (m + 1) e f' (by omega) (by omega)⟩
   · exact ⟨2, 6, 9, rfl, by omega, by omega⟩
 

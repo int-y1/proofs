@@ -95,6 +95,6 @@ theorem nonhalt : ¬halts fm c₀ := by
     (P := fun q ↦ ∃ n e, q = ⟨0, 0, 0, 3 * n + 3, e + 3 * n + 5⟩)
   · intro c ⟨n, e, hq⟩; subst hq
     exact ⟨⟨0, 0, 0, 9 * n + 12, e + 12 * n + 18⟩,
-      ⟨3 * n + 3, e + 3 * n + 4, by ring_nf⟩,
+      ⟨3 * n + 3, e + 3 * n + 4, by ring_nf; rfl⟩,
       transition n e⟩
-  · exact ⟨1, 1, by ring_nf⟩
+  · exact ⟨1, 1, rfl⟩

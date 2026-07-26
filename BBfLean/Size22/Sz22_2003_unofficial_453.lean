@@ -246,11 +246,11 @@ theorem nonhalt : ¬halts fm c₀ := by
     have hr : r < 3 := Nat.mod_lt n (by omega)
     interval_cases r
     · rw [show 2 * n + 2 = 6 * q + 2 from by omega]
-      exact ⟨⟨0, 0, 18*q+4, 0⟩, ⟨9*q+1, by ring_nf⟩, trans_mod0 q⟩
+      exact ⟨⟨0, 0, 18*q+4, 0⟩, ⟨9*q+1, by ring_nf; rfl⟩, trans_mod0 q⟩
     · rw [show 2 * n + 2 = 6 * q + 4 from by omega]
-      exact ⟨⟨0, 0, 18*q+10, 0⟩, ⟨9*q+4, by ring_nf⟩, trans_mod1 q⟩
+      exact ⟨⟨0, 0, 18*q+10, 0⟩, ⟨9*q+4, by ring_nf; rfl⟩, trans_mod1 q⟩
     · rw [show 2 * n + 2 = 6 * q + 6 from by omega]
-      exact ⟨⟨0, 0, 18*q+16, 0⟩, ⟨9*q+7, by ring_nf⟩, trans_mod2 q⟩
+      exact ⟨⟨0, 0, 18*q+16, 0⟩, ⟨9*q+7, by ring_nf; rfl⟩, trans_mod2 q⟩
   · exact ⟨0, rfl⟩
 
 end Sz22_2003_unofficial_453

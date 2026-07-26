@@ -212,33 +212,33 @@ theorem nonhalt : ¬halts fm c₀ := by
       obtain ⟨k', rfl⟩ : ∃ k', k = k' + 1 := ⟨k - 1, by omega⟩
       obtain ⟨F, rfl⟩ : ∃ F, a = F + k' + 1 := ⟨a - k' - 1, by omega⟩
       exact ⟨⟨F + 16 * k' + 17, 0, 12 * k' + 14, 0, 0⟩,
-        ⟨F + 16 * k' + 16, 12 * k' + 14, by ring_nf, by omega, by omega⟩,
+        ⟨F + 16 * k' + 16, 12 * k' + 14, rfl, by omega, by omega⟩,
         trans_r0 F k'⟩
     · -- c ≡ 1 (mod 5): c = 5*k+1, k ≥ 1
       subst hk
       obtain ⟨k', rfl⟩ : ∃ k', k = k' + 1 := ⟨k - 1, by omega⟩
       obtain ⟨F, rfl⟩ : ∃ F, a = F + k' + 1 := ⟨a - k' - 1, by omega⟩
       exact ⟨⟨F + 16 * k' + 20, 0, 12 * k' + 16, 0, 0⟩,
-        ⟨F + 16 * k' + 19, 12 * k' + 16, by ring_nf, by omega, by omega⟩,
+        ⟨F + 16 * k' + 19, 12 * k' + 16, rfl, by omega, by omega⟩,
         trans_r1 F k'⟩
     · -- c ≡ 2 (mod 5): c = 5*k+2
       subst hk
       obtain ⟨F, rfl⟩ : ∃ F, a = F + k := ⟨a - k, by omega⟩
       exact ⟨⟨F + 16 * k + 7, 0, 12 * k + 6, 0, 0⟩,
-        ⟨F + 16 * k + 6, 12 * k + 6, by ring_nf, by omega, by omega⟩,
+        ⟨F + 16 * k + 6, 12 * k + 6, rfl, by omega, by omega⟩,
         trans_r2 F k⟩
     · -- c ≡ 3 (mod 5): c = 5*k+3
       subst hk
       obtain ⟨F, rfl⟩ : ∃ F, a = F + k := ⟨a - k, by omega⟩
       exact ⟨⟨F + 16 * k + 10, 0, 12 * k + 8, 0, 0⟩,
-        ⟨F + 16 * k + 9, 12 * k + 8, by ring_nf, by omega, by omega⟩,
+        ⟨F + 16 * k + 9, 12 * k + 8, rfl, by omega, by omega⟩,
         trans_r3 F k⟩
     · -- c ≡ 4 (mod 5): c = 5*k+4
       subst hk
       obtain ⟨F, rfl⟩ : ∃ F, a = F + k := ⟨a - k, by omega⟩
       exact ⟨⟨F + 16 * k + 13, 0, 12 * k + 10, 0, 0⟩,
-        ⟨F + 16 * k + 12, 12 * k + 10, by ring_nf, by omega, by omega⟩,
+        ⟨F + 16 * k + 12, 12 * k + 10, rfl, by omega, by omega⟩,
         trans_r4 F k⟩
-  · exact ⟨0, 2, by ring_nf, by omega, by omega⟩
+  · exact ⟨0, 2, rfl, by omega, by omega⟩
 
 end Sz22_2003_unofficial_1490

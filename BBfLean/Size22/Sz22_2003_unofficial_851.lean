@@ -80,5 +80,5 @@ theorem nonhalt : ¬halts fm c₀ := by
     (P := fun q ↦ ∃ D e f, q = ⟨0, 0, 0, D + e + 1, e, f + 1⟩)
   · intro c ⟨D, e, f, hq⟩; subst hq
     exact ⟨⟨0, 0, 0, D + 2 * e + 4, 2 * e + 2, f + e + 2⟩,
-      ⟨D + 1, 2 * e + 2, f + e + 1, by ring_nf⟩, full_cycle D e f⟩
-  · exact ⟨1, 0, 0, by ring_nf⟩
+      ⟨D + 1, 2 * e + 2, f + e + 1, by ring_nf; rfl⟩, full_cycle D e f⟩
+  · exact ⟨1, 0, 0, rfl⟩

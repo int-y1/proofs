@@ -124,5 +124,5 @@ theorem nonhalt : ¬halts fm c₀ := by
     (P := fun q ↦ ∃ D f, q = ⟨0, 0, 0, D + 1, D + f + 2⟩)
   · intro c ⟨D, f, hq⟩; subst hq
     exact ⟨⟨0, 0, 0, 3 * D + 2, 3 * D + f + 4⟩,
-      ⟨3 * D + 1, f + 1, by ring_nf⟩, main_trans D f⟩
-  · exact ⟨0, 0, by ring_nf⟩
+      ⟨3 * D + 1, f + 1, by ring_nf; rfl⟩, main_trans D f⟩
+  · exact ⟨0, 0, rfl⟩

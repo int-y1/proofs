@@ -110,7 +110,7 @@ theorem nonhalt : ¬halts fm c₀ := by
   apply progress_nonhalt (fm := fm)
     (P := fun q ↦ ∃ a D, q = ⟨2 * a + 2, 0, 0, D + 2 * a + 2, 0⟩)
   · intro c ⟨a, D, hq⟩; subst hq
-    exact ⟨_, ⟨2 * a + 1, D + 4, by ring_nf⟩, main_transition a D⟩
+    exact ⟨_, ⟨2 * a + 1, D + 4, by ring_nf; rfl⟩, main_transition a D⟩
   · exact ⟨0, 3, rfl⟩
 
 end Sz22_2003_unofficial_1270

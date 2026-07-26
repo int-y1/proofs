@@ -168,16 +168,16 @@ theorem nonhalt : ¬halts fm c₀ := by
     interval_cases (c % 4)
     · rw [show c = 4 * M from by omega]
       exact ⟨⟨0, 0, 6 * M + 7, d + 6 * M + 11, 0⟩,
-        ⟨6 * M + 3, d + 6 * M + 10, by ring_nf⟩, trans_mod0 M d⟩
+        ⟨6 * M + 3, d + 6 * M + 10, rfl⟩, trans_mod0 M d⟩
     · rw [show c = 4 * M + 1 from by omega]
       exact ⟨⟨0, 0, 6 * M + 7, d + 6 * M + 8, 0⟩,
-        ⟨6 * M + 3, d + 6 * M + 7, by ring_nf⟩, trans_mod1 M d⟩
+        ⟨6 * M + 3, d + 6 * M + 7, rfl⟩, trans_mod1 M d⟩
     · rw [show c = 4 * M + 2 from by omega]
       exact ⟨⟨0, 0, 6 * M + 9, d + 6 * M + 11, 0⟩,
-        ⟨6 * M + 5, d + 6 * M + 10, by ring_nf⟩, trans_mod2 M d⟩
+        ⟨6 * M + 5, d + 6 * M + 10, rfl⟩, trans_mod2 M d⟩
     · rw [show c = 4 * M + 3 from by omega]
       exact ⟨⟨0, 0, 6 * M + 10, d + 6 * M + 11, 0⟩,
-        ⟨6 * M + 6, d + 6 * M + 10, by ring_nf⟩, trans_mod3 M d⟩
-  · exact ⟨0, 8, by ring_nf⟩
+        ⟨6 * M + 6, d + 6 * M + 10, rfl⟩, trans_mod3 M d⟩
+  · exact ⟨0, 8, rfl⟩
 
 end Sz22_2003_unofficial_1565

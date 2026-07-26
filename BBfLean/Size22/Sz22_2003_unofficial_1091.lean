@@ -142,8 +142,8 @@ theorem nonhalt : ¬halts fm c₀ := by
         Or.inr ⟨k, d + 2 * k + 3, rfl, by omega⟩,
         trans_A k hd⟩
     · exact ⟨⟨6 * k + 11, 0, 0, d + 2 * k + 5, 0⟩,
-        Or.inl ⟨k + 1, d + 2 * k + 5, by ring_nf, by omega⟩,
+        Or.inl ⟨k + 1, d + 2 * k + 5, rfl, by omega⟩,
         trans_B k hd⟩
-  · exact Or.inl ⟨0, 3, by simp, by omega⟩
+  · exact Or.inl ⟨0, 3, rfl, by omega⟩
 
 end Sz22_2003_unofficial_1091

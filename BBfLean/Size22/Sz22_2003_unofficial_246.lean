@@ -294,7 +294,7 @@ theorem nonhalt : ¬halts fm c₀ := by
              ⟨2 * A + 3 * m + 3, m, Or.inr rfl⟩,
              cycle_case1 A m⟩
     · exact ⟨⟨2 * A + 3 * m + 3, 3 * m + 7, 0, 0, 0⟩,
-             ⟨2 * A + 3 * m + 3, m + 1, Or.inl (by ring_nf)⟩,
+             ⟨2 * A + 3 * m + 3, m + 1, Or.inl rfl⟩,
              cycle_case2 A m⟩
   · exact ⟨2, 0, Or.inl rfl⟩
 

@@ -98,6 +98,6 @@ theorem nonhalt : ¬halts fm c₀ := by
     (P := fun q ↦ ∃ c N, q = ⟨0, 0, c+N+1, 2*N+3, 0⟩)
   · intro q ⟨c, N, hq⟩; subst hq
     exact ⟨⟨0, 0, c+8*N+18, 2*N+5, 0⟩,
-           ⟨c+7*N+16, N+1, by ring_nf⟩,
+           ⟨c+7*N+16, N+1, by ring_nf; rfl⟩,
            main_trans c N⟩
-  · exact ⟨9, 0, by ring_nf⟩
+  · exact ⟨9, 0, rfl⟩

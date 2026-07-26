@@ -43,7 +43,7 @@ theorem fm_final : c₀ [fm]⊢^{746} ⟨0, 0, 0, 42, 0⟩ := by
   rfl
 
 theorem fm_haltsIn_746 : haltsIn fm c₀ 746 := by
-  simp only [haltsIn, fm_final, Option.some.injEq, exists_eq_left']
-  rfl
+  simp only [haltsIn, fm_final]
+  exists ⟨0, 0, 0, 42, 0⟩
 
 theorem fm_halts : halts fm c₀ := ⟨_, fm_haltsIn_746⟩

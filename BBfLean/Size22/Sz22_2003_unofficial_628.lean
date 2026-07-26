@@ -163,12 +163,12 @@ theorem nonhalt : ¬halts fm c₀ := by
     rcases Nat.even_or_odd n with ⟨m, hm⟩ | ⟨m, hm⟩
     · subst hm
       refine ⟨⟨0, 0, 0, 2*m+2, 2*m+3, g+2*m+6⟩,
-        ⟨2*m+1, g+2*m+3, by ring_nf⟩, ?_⟩
+        ⟨2*m+1, g+2*m+3, rfl⟩, ?_⟩
       have := main_trans_even m g
       convert this using 2; all_goals ring_nf
     · subst hm
       refine ⟨⟨0, 0, 0, 2*m+3, 2*m+4, g+2*m+7⟩,
-        ⟨2*m+2, g+2*m+4, by ring_nf⟩, ?_⟩
+        ⟨2*m+2, g+2*m+4, rfl⟩, ?_⟩
       have := main_trans_odd m g
       convert this using 2
   · exact ⟨0, 0, rfl⟩

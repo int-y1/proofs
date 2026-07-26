@@ -184,26 +184,26 @@ theorem nonhalt : ¬halts fm c₀ := by
       obtain ⟨k', rfl⟩ : ∃ k', k = k' + 1 := ⟨k - 1, by omega⟩
       obtain ⟨F, rfl⟩ : ∃ F, a = F + 2 * k' + 3 := ⟨a - 2 * k' - 3, by omega⟩
       exact ⟨⟨F + 12 * k' + 16, 0, 0, 0, 18 * k' + 25⟩,
-        ⟨F + 12 * k' + 16, 18 * k' + 25, by ring_nf, by omega, by omega⟩,
+        ⟨F + 12 * k' + 16, 18 * k' + 25, rfl, by omega, by omega⟩,
         trans_e0 F k'⟩
     · -- e ≡ 1 (mod 4): e = 4*k+1
       subst hk
       obtain ⟨F, rfl⟩ : ∃ F, a = F + 2 * k + 1 := ⟨a - 2 * k - 1, by omega⟩
       exact ⟨⟨F + 12 * k + 5, 0, 0, 0, 18 * k + 8⟩,
-        ⟨F + 12 * k + 5, 18 * k + 8, by ring_nf, by omega, by omega⟩,
+        ⟨F + 12 * k + 5, 18 * k + 8, rfl, by omega, by omega⟩,
         trans_e1 F k⟩
     · -- e ≡ 2 (mod 4): e = 4*k+2
       subst hk
       obtain ⟨F, rfl⟩ : ∃ F, a = F + 2 * k + 2 := ⟨a - 2 * k - 2, by omega⟩
       exact ⟨⟨F + 12 * k + 10, 0, 0, 0, 18 * k + 16⟩,
-        ⟨F + 12 * k + 10, 18 * k + 16, by ring_nf, by omega, by omega⟩,
+        ⟨F + 12 * k + 10, 18 * k + 16, rfl, by omega, by omega⟩,
         trans_e2 F k⟩
     · -- e ≡ 3 (mod 4): e = 4*k+3
       subst hk
       obtain ⟨F, rfl⟩ : ∃ F, a = F + 2 * k + 2 := ⟨a - 2 * k - 2, by omega⟩
       exact ⟨⟨F + 12 * k + 11, 0, 0, 0, 18 * k + 17⟩,
-        ⟨F + 12 * k + 11, 18 * k + 17, by ring_nf, by omega, by omega⟩,
+        ⟨F + 12 * k + 11, 18 * k + 17, rfl, by omega, by omega⟩,
         trans_e3 F k⟩
-  · exact ⟨4, 7, by ring_nf, by omega, by omega⟩
+  · exact ⟨4, 7, rfl, by omega, by omega⟩
 
 end Sz22_2003_unofficial_1499

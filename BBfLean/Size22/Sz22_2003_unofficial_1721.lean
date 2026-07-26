@@ -135,8 +135,8 @@ theorem nonhalt : ¬halts fm c₀ := by
     (P := fun q ↦ ∃ a d, q = (⟨a + 1, 0, 0, d, 0⟩ : Q) ∧ d ≤ 2 * a)
   · intro q ⟨a, d, hq, hle⟩; subst hq
     exact ⟨⟨2 * a + d + 3, 0, 0, 2 * a + 3 * d, 0⟩,
-           ⟨2 * a + d + 2, 2 * a + 3 * d, by ring_nf, by omega⟩,
+           ⟨2 * a + d + 2, 2 * a + 3 * d, rfl, by omega⟩,
            main_trans a d hle⟩
-  · exact ⟨0, 0, by simp [c₀], by omega⟩
+  · exact ⟨0, 0, rfl, by omega⟩
 
 end Sz22_2003_unofficial_1721

@@ -93,8 +93,8 @@ theorem nonhalt : ¬halts fm c₀ := by
     (P := fun q ↦ ∃ e, q = ⟨0, 1, 0, 1, 2 * (e + 1), 0⟩)
   · intro c ⟨e, hq⟩; subst hq
     exact ⟨⟨0, 1, 0, 1, 4 * (e + 1), 0⟩,
-           ⟨2 * e + 1, by ring_nf⟩,
+           ⟨2 * e + 1, by ring_nf; rfl⟩,
            main_cycle e⟩
-  · exact ⟨0, by ring_nf⟩
+  · exact ⟨0, rfl⟩
 
 end Sz22_2003_unofficial_296

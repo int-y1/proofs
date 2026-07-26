@@ -166,13 +166,13 @@ theorem nonhalt : ¬halts fm c₀ := by
       subst hm
       rcases m with _ | m
       · -- d = 0
-        refine ⟨⟨0, 0, 0, 1, f + 4⟩, ⟨1, f + 1, by ring_nf⟩, ?_⟩
+        refine ⟨⟨0, 0, 0, 1, f + 4⟩, ⟨1, f + 1, by ring_nf; rfl⟩, ?_⟩
         have := trans_d0 f
         rwa [show 0 = 0 + 0 from by omega,
              show f + 2 = 0 + 0 + 2 + f from by omega] at this
       · -- d = 2(m+1) = 2m+2
         refine ⟨⟨0, 0, 0, 4 * m + 5, 4 * m + 8 + f⟩,
-          ⟨4 * m + 5, f + 1, by ring_nf⟩, ?_⟩
+          ⟨4 * m + 5, f + 1, by ring_nf; rfl⟩, ?_⟩
         have := main_even m f
         rwa [show 2 * m + 2 = (m + 1) + (m + 1) from by omega,
              show 2 * m + 4 + f = (m + 1) + (m + 1) + 2 + f from by omega] at this
@@ -180,14 +180,14 @@ theorem nonhalt : ¬halts fm c₀ := by
       subst hm
       rcases m with _ | m
       · -- d = 1
-        refine ⟨⟨0, 0, 0, 3, f + 6⟩, ⟨3, f + 1, by ring_nf⟩, ?_⟩
+        refine ⟨⟨0, 0, 0, 3, f + 6⟩, ⟨3, f + 1, by ring_nf; rfl⟩, ?_⟩
         have := main_odd_0 f
         rwa [show 1 = 2 * 0 + 1 from by omega,
              show f + 3 = 2 * 0 + 1 + 2 + f from by omega] at this
       · -- d = 2(m+1) + 1 = 2m + 3
         refine ⟨⟨0, 0, 0, 4 * m + 7, 4 * m + 10 + f⟩,
-          ⟨4 * m + 7, f + 1, by ring_nf⟩, ?_⟩
+          ⟨4 * m + 7, f + 1, by ring_nf; rfl⟩, ?_⟩
         have := main_odd_succ m f
         rwa [show 2 * m + 3 = 2 * (m + 1) + 1 from by omega,
              show 2 * m + 5 + f = 2 * (m + 1) + 1 + 2 + f from by omega] at this
-  · exact ⟨0, 0, by ring_nf⟩
+  · exact ⟨0, 0, rfl⟩

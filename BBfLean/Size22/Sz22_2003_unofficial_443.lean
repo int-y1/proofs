@@ -157,7 +157,7 @@ theorem nonhalt : ¬halts fm c₀ := by
     refine ⟨⟨a + 2 * d + 2 * g + 3, 0, 0, 2 * d + g + 3, 0, 3 * d + 3 * g + 4⟩,
       ⟨a + 2 * d + 2 * g + 2, 2 * d + g + 2, d + 2 * g + 1, ?_, ?_⟩,
       hc ▸ main_trans a d g hg⟩
-    · ring_nf
+    · ring_nf; rfl
     · omega
   · exact ⟨0, 0, 0, rfl, by omega⟩
 

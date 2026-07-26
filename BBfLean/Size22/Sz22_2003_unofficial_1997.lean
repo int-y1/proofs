@@ -130,7 +130,7 @@ theorem nonhalt : ¬halts fm c₀ := by
   · intro c ⟨a, d, hq, hle⟩; subst hq
     rcases Nat.lt_or_ge a (d + 2) with h | h
     · exact ⟨⟨3 * a + 5, 0, 0, a + d + 5, 0⟩,
-        ⟨3 * a + 3, a + d + 3, by ring_nf, by omega⟩, main_trans_le (by omega)⟩
+        ⟨3 * a + 3, a + d + 3, rfl, by omega⟩, main_trans_le (by omega)⟩
     · exact ⟨⟨3 * a + 5, 0, 0, a + d + 5, 0⟩,
-        ⟨3 * a + 3, a + d + 3, by ring_nf, by omega⟩, main_trans_gt h hle⟩
+        ⟨3 * a + 3, a + d + 3, rfl, by omega⟩, main_trans_gt h hle⟩
   · exact ⟨0, 0, rfl, by omega⟩

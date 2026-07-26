@@ -107,6 +107,6 @@ theorem nonhalt : ¬halts fm c₀ := by
     show (0, 0, 9 * (m + 1), 0, e + 4 * m + 5) =
          (0, 0, 3 * (3 * m + 2 + 1), 0, e + m + 2 + (3 * m + 2) + 1)
     ring_nf
-  · exact ⟨0, 2, by norm_num⟩
+  · exact ⟨0, 2, rfl⟩
 
 end Sz22_2003_unofficial_782

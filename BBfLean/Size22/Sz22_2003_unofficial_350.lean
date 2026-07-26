@@ -73,16 +73,16 @@ theorem main_cycle (c : ℕ) : ⟨1, 0, c, 0, 0⟩ [fm]⊢⁺ ⟨1, 0, 3*c+1, 0,
   -- Rule3: (1, 0, c, 0, 0) → (0, 1, c, 2, 1)
   step fm
   -- r1r3_chain: (0, 1, c, 2, 1) →* (0, 1, 0, 2+2c, 1+c)
-  apply stepStar_trans (cast_step (by ring_nf) (r1r3_chain (c := 0) (k := c) (d := 2) (e := 1)))
+  apply stepStar_trans (cast_step (by ring_nf; rfl) (r1r3_chain (c := 0) (k := c) (d := 2) (e := 1)))
   -- Rule2: (0, 1, 0, 2+2c, 1+c) → (0, 0, 0, 2+2c, 1+c)
   step fm
   -- r4_chain: (0, 0, 0, 2+2c, 1+c) →* (0, 0, 4+4c, 0, 1+c)
-  apply stepStar_trans (cast_step (by ring_nf) (r4_chain (c := 0) (k := 2 + 2 * c) (d := 0) (e := 1 + c)))
+  apply stepStar_trans (cast_step (by ring_nf; rfl) (r4_chain (c := 0) (k := 2 + 2 * c) (d := 0) (e := 1 + c)))
   -- r5_chain: (0, 0, 4+4c, 0, 1+c) →* (0, 0, 3+3c, 0, 0)
-  apply stepStar_trans (cast_step (by ring_nf) (r5_chain (c := 3 + 3 * c) (k := 1 + c) (e := 0)))
+  apply stepStar_trans (cast_step (by ring_nf; rfl) (r5_chain (c := 3 + 3 * c) (k := 1 + c) (e := 0)))
   -- r6_r1: (0, 0, 3+3c, 0, 0) →⁺ (1, 0, 1+3c, 0, 0)
   apply stepPlus_stepStar
-  exact cast_plus' (by ring_nf) (cast_plus (by ring_nf) (r6_r1 (1 + 3 * c)))
+  exact cast_plus' (by ring_nf; rfl) (cast_plus (by ring_nf; rfl) (r6_r1 (1 + 3 * c)))
 
 theorem nonhalt : ¬halts fm c₀ := by
   apply progress_nonhalt_simple (fm := fm) (C := fun n ↦ ⟨1, 0, n, 0, 0⟩) (i₀ := 0)

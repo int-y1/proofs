@@ -111,7 +111,7 @@ theorem main_trans {a d : ℕ} (ha : a ≥ d + 2) (hd : d ≥ 1) (heven : (a + d
     apply stepStar_trans (r3r2r2_chain d E' (a + d))
     have hgoal1 : E' + 3 * d + 4 = 3 * a + 2 * d + 1 := by omega
     have hgoal2 : a + d + d + 1 = a + 2 * d + 1 := by omega
-    refine ⟨0, ?_⟩; simp only [stepNat, Nat.repeat, Option.some.injEq]
+    refine ⟨0, ?_⟩; simp only [stepNat, Nat.repeat]
     rw [hgoal1, hgoal2]
   have combined : ⟨a, 0, 0, d, 0⟩ [fm]⊢* ⟨3 * a + 2 * d + 1, 0, 0, a + 2 * d + 1, 0⟩ :=
     stepStar_trans p1 (stepStar_trans p2 (stepStar_trans p3 (stepStar_trans p4 p5)))

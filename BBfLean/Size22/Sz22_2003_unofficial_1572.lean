@@ -173,13 +173,13 @@ theorem nonhalt : ¬halts fm c₀ := by
   · intro c ⟨F, q', hq⟩
     rcases hq with rfl | rfl | rfl
     · exact ⟨⟨F + 2 * q' + 2, 4 * q' + 5, 0, 0, 0⟩,
-        ⟨F + q', q' + 1, Or.inr (Or.inl (by ring_nf))⟩,
+        ⟨F + q', q' + 1, Or.inr (Or.inl (by ring_nf; rfl))⟩,
         trans_typeB F q'⟩
     · exact ⟨⟨F + 2 * q' + 2, 4 * q' + 7, 0, 0, 0⟩,
-        ⟨F + q', q' + 1, Or.inr (Or.inr (by ring_nf))⟩,
+        ⟨F + q', q' + 1, Or.inr (Or.inr (by ring_nf; rfl))⟩,
         trans_typeA F q'⟩
     · exact ⟨⟨F + 2 * q' + 2, 4 * q' + 6, 0, 0, 0⟩,
-        ⟨F + q', q' + 1, Or.inl (by ring_nf)⟩,
+        ⟨F + q', q' + 1, Or.inl (by ring_nf; rfl)⟩,
         trans_typeC F q'⟩
   · exact ⟨0, 1, Or.inl rfl⟩
 

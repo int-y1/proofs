@@ -156,11 +156,11 @@ theorem nonhalt : ¬halts fm c₀ := by
        q = (⟨a + k + 1, 0, 0, 0, 2 * k + 1⟩ : Q)))
   · intro c ⟨a, k, hk, hq⟩
     rcases hq with hq | hq <;> subst hq
-    · exact ⟨_, ⟨a + k, k + 1, by omega, Or.inr (by ring_nf)⟩, cycle_even a k⟩
+    · exact ⟨_, ⟨a + k, k + 1, by omega, Or.inr (by ring_nf; rfl)⟩, cycle_even a k⟩
     · have hk1 : a + k ≥ 1 := by omega
       refine ⟨_, ⟨a + k - 1, k + 2, by omega, Or.inl ?_⟩, cycle_odd a k⟩
       show _ = (a + k - 1 + (k + 2) + 1, 0, 0, 0, 2 * (k + 2))
       congr 1; omega
-  · exact ⟨0, 3, by omega, Or.inl (by ring_nf)⟩
+  · exact ⟨0, 3, by omega, Or.inl rfl⟩
 
 end Sz22_2003_unofficial_324

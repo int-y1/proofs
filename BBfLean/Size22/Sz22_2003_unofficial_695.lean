@@ -110,7 +110,7 @@ theorem nonhalt : ¬halts fm c₀ := by
     (P := fun q ↦ ∃ m e f, q = ⟨0, 0, 0, 2 * m + 1, e, f⟩ ∧ e + f = 4 * m + 3 ∧ f ≥ 1 ∧ f ≤ 2 * m + 1)
   · intro c ⟨m, e, f, hq, hsum, hf1, hf2⟩; subst hq
     refine ⟨⟨0, 0, 0, 4 * m + 3, e + 2 * m + 3, f + 2 * m + 1⟩,
-      ⟨2 * m + 1, e + 2 * m + 3, f + 2 * m + 1, by ring_nf, by omega, by omega, by omega⟩,
+      ⟨2 * m + 1, e + 2 * m + 3, f + 2 * m + 1, by ring_nf; rfl, by omega, by omega, by omega⟩,
       main_trans m e f hsum hf1 hf2⟩
   · exact ⟨0, 2, 1, rfl, by omega, by omega, by omega⟩
 

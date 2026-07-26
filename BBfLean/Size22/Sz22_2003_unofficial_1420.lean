@@ -175,14 +175,14 @@ theorem nonhalt : ¬halts fm c₀ := by
     rcases Nat.even_or_odd d with ⟨k, hk⟩ | ⟨k, hk⟩
     · subst hk
       refine ⟨⟨a + k + 7, 0, 0, 3 * k + 7, 0⟩,
-             ⟨a + k + 6, 3 * k + 1, by ring_nf⟩, ?_⟩
+             ⟨a + k + 6, 3 * k + 1, rfl⟩, ?_⟩
       have h := main_even a k
       convert h using 2; ring_nf
     · subst hk
       refine ⟨⟨a + k + 4, 0, 0, 3 * k + 15, 0⟩,
-             ⟨a + k + 3, 3 * k + 9, by ring_nf⟩, ?_⟩
+             ⟨a + k + 3, 3 * k + 9, rfl⟩, ?_⟩
       have h := main_odd a k
       convert h using 2
-  · exact ⟨1, 0, by ring_nf⟩
+  · exact ⟨1, 0, rfl⟩
 
 end Sz22_2003_unofficial_1420

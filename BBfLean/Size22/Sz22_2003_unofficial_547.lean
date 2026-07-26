@@ -102,8 +102,8 @@ theorem nonhalt : ¬halts fm c₀ := by
     (P := fun q ↦ ∃ D, q = ⟨0, 0, 0, D, 2*D+2⟩)
   · intro c ⟨D, hq⟩; subst hq
     rcases D with _ | D
-    · exact ⟨⟨0, 0, 0, 2, 6⟩, ⟨2, by ring_nf⟩, main_trans_zero⟩
-    · exact ⟨⟨0, 0, 0, 2*D+4, 4*D+10⟩, ⟨2*D+4, by ring_nf⟩, main_trans_pos⟩
-  · exact ⟨0, by ring_nf⟩
+    · exact ⟨⟨0, 0, 0, 2, 6⟩, ⟨2, rfl⟩, main_trans_zero⟩
+    · exact ⟨⟨0, 0, 0, 2*D+4, 4*D+10⟩, ⟨2*D+4, by ring_nf; rfl⟩, main_trans_pos⟩
+  · exact ⟨0, rfl⟩
 
 end Sz22_2003_unofficial_547

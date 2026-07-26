@@ -90,7 +90,7 @@ theorem nonhalt : ¬halts fm c₀ := by
   apply progress_nonhalt (fm := fm)
     (P := fun q ↦ ∃ n e, q = ⟨n+1, 0, 0, 0, e⟩)
   · intro c ⟨n, e, hq⟩; subst hq
-    exact ⟨⟨n+2, 0, 0, 0, 2*e+8⟩, ⟨n+1, 2*e+8, by ring_nf⟩, main_transition⟩
+    exact ⟨⟨n+2, 0, 0, 0, 2*e+8⟩, ⟨n+1, 2*e+8, rfl⟩, main_transition⟩
   · exact ⟨0, 0, rfl⟩
 
 end Sz22_2003_unofficial_148

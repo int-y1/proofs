@@ -94,6 +94,6 @@ theorem nonhalt : ¬halts fm c₀ := by
     (P := fun q ↦ ∃ m d, q = (⟨m + d + 2, 0, 0, d + 1, 0⟩ : Q)) ?_ ⟨1, 1, rfl⟩
   intro q ⟨m, d, hq⟩; subst hq
   exact ⟨⟨m + 2 * d + 6, 0, 0, 2 * d + 4, 0⟩,
-    ⟨m + 1, 2 * d + 3, by ring_nf⟩, main_trans m d⟩
+    ⟨m + 1, 2 * d + 3, by ring_nf; rfl⟩, main_trans m d⟩
 
 end Sz22_2003_unofficial_417

@@ -183,5 +183,5 @@ theorem nonhalt : ¬halts fm c₀ := by
     (P := fun q ↦ ∃ n e, q = ⟨3 * n + 2, 0, 1, 0, e⟩)
   · intro c ⟨n, e, hq⟩; subst hq
     exact ⟨⟨6 * n + 5, 0, 1, 0, e + 3 * n + 2⟩,
-      ⟨2 * n + 1, e + 3 * n + 2, by ring_nf⟩, main_trans n e⟩
+      ⟨2 * n + 1, e + 3 * n + 2, by ring_nf; rfl⟩, main_trans n e⟩
   · exact ⟨0, 1, rfl⟩

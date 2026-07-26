@@ -181,11 +181,11 @@ theorem nonhalt : ¬halts fm c₀ := by
     · subst hj
       rw [show 2 * (j + j) + 3 = 4 * j + 3 from by ring]
       refine ⟨⟨6 * j + 5, 0, 0, 0, 0⟩, ⟨3 * j + 1, ?_⟩, main_odd j⟩
-      ring_nf
+      ring_nf; rfl
     · subst hj
       rw [show 2 * (2 * j + 1) + 3 = 4 * j + 5 from by ring]
       refine ⟨⟨6 * j + 9, 0, 0, 0, 0⟩, ⟨3 * j + 3, ?_⟩, main_even j⟩
-      ring_nf
-  · exact ⟨0, by ring_nf⟩
+      ring_nf; rfl
+  · exact ⟨0, rfl⟩
 
 end Sz22_2003_unofficial_1492

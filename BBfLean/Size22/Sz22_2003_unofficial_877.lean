@@ -128,7 +128,7 @@ theorem nonhalt : ¬halts fm c₀ := by
   · intro c ⟨A, E, hq, hA⟩; subst hq
     obtain ⟨A', rfl⟩ : ∃ A', A = A' + 1 := ⟨A - 1, by omega⟩
     refine ⟨⟨E + 3, 0, 0, 0, 3 * (A' + 1) + E + 2⟩,
-           ⟨E + 2, 3 * A' + 2, by ring_nf, by omega⟩,
+           ⟨E + 2, 3 * A' + 2, by ring_nf; rfl, by omega⟩,
            main_trans (A' + 1) E⟩
   · exact ⟨1, 2, rfl, by omega⟩
 

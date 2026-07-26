@@ -170,12 +170,12 @@ theorem nonhalt : ¬halts fm c₀ := by
     · obtain ⟨m, rfl⟩ : ∃ m, K = m + 1 := ⟨K - 1, by omega⟩
       rw [show (m + 1) + (m + 1) = 2 * m + 2 from by ring] at hK; subst hK
       exact ⟨⟨4*m+n+5, 0, 0, 4*m+2*n+6, 0⟩,
-        ⟨4*m+n+5, n+1, by ring_nf, by omega⟩,
+        ⟨4*m+n+5, n+1, by ring_nf; rfl, by omega⟩,
         main_even m n (by omega)⟩
     · obtain ⟨m, rfl⟩ : ∃ m, K = m + 1 := ⟨K - 1, by omega⟩
       rw [show 2 * (m + 1) + 1 = 2 * m + 3 from by ring] at hK; subst hK
       exact ⟨⟨4*m+n+7, 0, 0, 4*m+2*n+8, 0⟩,
-        ⟨4*m+n+7, n+1, by ring_nf, by omega⟩,
+        ⟨4*m+n+7, n+1, by ring_nf; rfl, by omega⟩,
         main_odd m n (by omega)⟩
   · exact ⟨2, 0, rfl, by omega⟩
 

@@ -162,14 +162,14 @@ theorem nonhalt : ¬halts fm c₀ := by
     rcases hq with ⟨a, d, rfl⟩ | ⟨a, d, rfl⟩
     · rcases Nat.even_or_odd d with ⟨k, hk⟩ | ⟨k, hk⟩
       · subst hk; rw [show k + k = 2 * k from by ring]
-        exact ⟨_, Or.inr ⟨a + k, 3 * k + 5, by ring_nf⟩, trans_0e a k⟩
+        exact ⟨_, Or.inr ⟨a + k, 3 * k + 5, rfl⟩, trans_0e a k⟩
       · subst hk
-        exact ⟨_, Or.inl ⟨a + k, 3 * k + 9, by ring_nf⟩, trans_0o a k⟩
+        exact ⟨_, Or.inl ⟨a + k, 3 * k + 9, rfl⟩, trans_0o a k⟩
     · rcases Nat.even_or_odd d with ⟨k, hk⟩ | ⟨k, hk⟩
       · subst hk; rw [show k + k + 1 = 2 * k + 1 from by ring]
-        exact ⟨_, Or.inr ⟨a + k + 1, 3 * k + 5, by ring_nf⟩, trans_1e a k⟩
+        exact ⟨_, Or.inr ⟨a + k + 1, 3 * k + 5, rfl⟩, trans_1e a k⟩
       · subst hk; rw [show 2 * k + 1 + 1 = 2 * k + 2 from by ring]
-        exact ⟨_, Or.inl ⟨a + k + 1, 3 * k + 9, by ring_nf⟩, trans_1o a k⟩
+        exact ⟨_, Or.inl ⟨a + k + 1, 3 * k + 9, rfl⟩, trans_1o a k⟩
   · exact Or.inl ⟨0, 0, rfl⟩
 
 end Sz22_2003_unofficial_1439

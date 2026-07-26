@@ -208,11 +208,11 @@ theorem nonhalt : ¬halts fm c₀ := by
       ⟨a / 3, a % 3, Nat.mod_lt _ (by omega), by omega⟩
     rcases (show r = 0 ∨ r = 1 ∨ r = 2 from by omega) with rfl | rfl | rfl
     · exact ⟨⟨4 * m + 4, 0, 0, 0, e + 5 * m + 3⟩,
-        ⟨4 * m + 2, e + 5 * m + 2, by ring_nf⟩, trans_mod0 m e⟩
+        ⟨4 * m + 2, e + 5 * m + 2, rfl⟩, trans_mod0 m e⟩
     · exact ⟨⟨4 * m + 6, 0, 0, 0, e + 5 * m + 4⟩,
-        ⟨4 * m + 4, e + 5 * m + 3, by ring_nf⟩, trans_mod1 m e⟩
+        ⟨4 * m + 4, e + 5 * m + 3, rfl⟩, trans_mod1 m e⟩
     · exact ⟨⟨4 * m + 6, 0, 0, 0, e + 5 * m + 7⟩,
-        ⟨4 * m + 4, e + 5 * m + 6, by ring_nf⟩, trans_mod2 m e⟩
+        ⟨4 * m + 4, e + 5 * m + 6, rfl⟩, trans_mod2 m e⟩
   · exact ⟨0, 0, rfl⟩
 
 end Sz22_2003_unofficial_911

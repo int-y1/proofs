@@ -80,11 +80,8 @@ private theorem main_trans_zero (e : ℕ) :
   rw [show e + 2 = (e + 1) + 1 from by ring]
   apply step_stepStar_stepPlus
   · show fm ⟨(0 : ℕ), 0, 0, 0, (e + 1) + 1⟩ = some ⟨1, 0, 1, 0, e + 1⟩; rfl
-  apply stepStar_trans
-  · have h := interleave 0 0 0 0 e
-    convert h using 2
-  have h := r3_drain 3 2 e
-  convert h using 2
+  apply stepStar_trans (interleave 0 0 0 0 e)
+  exact r3_drain 3 2 e
 
 private theorem main_trans_succ (d e : ℕ) :
     ⟨(0 : ℕ), 0, 0, d + 1, e + d + 3⟩ [fm]⊢⁺ ⟨0, 0, 0, 2 * d + 4, e + 2 * d + 8⟩ := by

@@ -148,10 +148,10 @@ theorem nonhalt : ¬halts fm c₀ := by
       obtain ⟨k, rfl⟩ : ∃ k', k = k' + 1 := ⟨k - 1, by omega⟩
       subst hk
       refine ⟨⟨0, 0, 0, 2 * k + 3, (2 * k + 3) ^ 2 + 4 * (2 * k + 3) + 2, 2 * k + 4⟩,
-        ⟨2 * k + 3, by omega, by ring_nf⟩, ?_⟩
+        ⟨2 * k + 3, by omega, rfl⟩, ?_⟩
       convert trans_even k using 1; ring_nf
     · subst hk
       refine ⟨⟨0, 0, 0, 2 * k + 2, (2 * k + 2) ^ 2 + 4 * (2 * k + 2) + 2, 2 * k + 3⟩,
-        ⟨2 * k + 2, by omega, by ring_nf⟩, ?_⟩
+        ⟨2 * k + 2, by omega, rfl⟩, ?_⟩
       convert trans_odd k using 1; ring_nf
-  · exact ⟨1, by omega, by ring_nf⟩
+  · exact ⟨1, by omega, rfl⟩

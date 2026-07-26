@@ -186,14 +186,14 @@ theorem nonhalt : ¬halts fm c₀ := by
         -- m = A+6i+7-(5i+6)-1 = A+i
         left; subst hi
         refine ⟨A + i, 5 * i + 6, by omega, ?_⟩
-        ring_nf
+        ring_nf; rfl
       · -- j=2i+1: k=2i+2, B'=5(2i+2)+8=10i+18, even.
         -- B'=2*(5i+9), k'=5i+8
         -- State: (A+6i+10, 10i+18, 0, 0, 0) = (m+k'+2, 2*(k'+1), 0, 0, 0)
         -- m = A+6i+10-(5i+8)-2 = A+i
         right; subst hi
         refine ⟨A + i, 5 * i + 8, ?_⟩
-        ring_nf
+        ring_nf; rfl
     · -- Even case: (A+k+2, 2*(k+1)) ⊢⁺ (A+3k+7, 5k+12)
       refine ⟨⟨A + 3 * k + 7, 5 * k + 12, 0, 0, 0⟩, ?_, even_trans A k⟩
       rcases Nat.even_or_odd k with ⟨i, hi⟩ | ⟨i, hi⟩
@@ -202,13 +202,13 @@ theorem nonhalt : ¬halts fm c₀ := by
         -- m = A+6i+7-(5i+5)-2 = A+i
         right; subst hi
         refine ⟨A + i, 5 * i + 5, ?_⟩
-        ring_nf
+        ring_nf; rfl
       · -- k=2i+1: B'=10i+17, odd. B'=2*(5i+8)+1, k'=5i+8≥1
         -- State: (A+6i+10, 10i+17, 0, 0, 0) = (m+k'+1, 2k'+1, 0, 0, 0)
         -- m = A+6i+10-(5i+8)-1 = A+i+1
         left; subst hi
         refine ⟨A + i + 1, 5 * i + 8, by omega, ?_⟩
-        ring_nf
-  · left; exact ⟨0, 3, by omega, by ring_nf⟩
+        ring_nf; rfl
+  · left; exact ⟨0, 3, by omega, rfl⟩
 
 end Sz22_2003_unofficial_177

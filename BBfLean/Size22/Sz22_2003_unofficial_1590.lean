@@ -121,8 +121,8 @@ theorem nonhalt : ¬halts fm c₀ := by
     (P := fun q ↦ ∃ d e, q = ⟨0, 0, 0, d + 1, e + d + 1⟩ ∧ e ≤ 2 * d + 2)
   · intro c ⟨d, e, hq, he⟩
     exact ⟨⟨0, 0, 0, 2 * d + e + 3, 4 * d + 4 * e + 5⟩,
-      ⟨2 * d + e + 2, 2 * d + 3 * e + 2, by ring_nf, by omega⟩,
+      ⟨2 * d + e + 2, 2 * d + 3 * e + 2, by ring_nf; rfl, by omega⟩,
       hq ▸ full_transition d e he⟩
-  · exact ⟨0, 0, by ring_nf, by omega⟩
+  · exact ⟨0, 0, rfl, by omega⟩
 
 end Sz22_2003_unofficial_1590

@@ -134,6 +134,6 @@ theorem nonhalt : ¬halts fm c₀ := by
     subst hq
     refine ⟨⟨(n+1)^2 + 3*(n+1) + 3, 0, 0, 4*(n+1) + 4, 0⟩,
             ⟨n+1, rfl⟩, main_trans n⟩
-  · exact ⟨0, by ring_nf⟩
+  · exact ⟨0, rfl⟩
 
 end Sz22_2003_unofficial_150

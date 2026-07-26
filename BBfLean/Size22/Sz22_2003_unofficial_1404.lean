@@ -121,25 +121,25 @@ theorem nonhalt : ¬halts fm c₀ := by
       · -- c = m+m: c+3 = 2(m+1)+1, odd
         subst hm; rw [show m + m + 2 = 2 * m + 2 from by ring]
         exact ⟨⟨a + 2 * m + 3, 0, 2 * m + 3, 0, 2 * m + 3, 0⟩,
-          ⟨a + m + 1, 2 * m + 1, m + 1, Or.inr (by ring_nf)⟩,
+          ⟨a + m + 1, 2 * m + 1, m + 1, Or.inr (by ring_nf; rfl)⟩,
           trans_even a (2 * m + 2) h⟩
       · -- c = 2m+1: c+3 = 2(m+2), even
         subst hm; rw [show 2 * m + 1 + 2 = 2 * m + 3 from by ring]
         exact ⟨⟨a + 2 * m + 4, 0, 2 * m + 4, 0, 2 * m + 4, 0⟩,
-          ⟨a + m + 1, 2 * m + 2, m + 2, Or.inl (by ring_nf)⟩,
+          ⟨a + m + 1, 2 * m + 2, m + 2, Or.inl (by ring_nf; rfl)⟩,
           trans_even a (2 * m + 3) h⟩
     · -- Odd case: result is (a+c+3, 0, c+3, 0, c+4, 0)
       rcases Nat.even_or_odd c with ⟨m, hm⟩ | ⟨m, hm⟩
       · -- c = m+m: c+4 = 2(m+2), even
         subst hm; rw [show m + m + 2 = 2 * m + 2 from by ring]
         exact ⟨⟨a + 2 * m + 3, 0, 2 * m + 3, 0, 2 * m + 4, 0⟩,
-          ⟨a + m, 2 * m + 1, m + 2, Or.inl (by ring_nf)⟩,
+          ⟨a + m, 2 * m + 1, m + 2, Or.inl (by ring_nf; rfl)⟩,
           trans_odd a (2 * m + 2) h⟩
       · -- c = 2m+1: c+4 = 2(m+2)+1, odd
         subst hm; rw [show 2 * m + 1 + 2 = 2 * m + 3 from by ring]
         exact ⟨⟨a + 2 * m + 4, 0, 2 * m + 4, 0, 2 * m + 5, 0⟩,
-          ⟨a + m + 1, 2 * m + 2, m + 2, Or.inr (by ring_nf)⟩,
+          ⟨a + m + 1, 2 * m + 2, m + 2, Or.inr (by ring_nf; rfl)⟩,
           trans_odd a (2 * m + 3) h⟩
-  · exact ⟨0, 0, 1, Or.inr (by ring_nf)⟩
+  · exact ⟨0, 0, 1, Or.inr rfl⟩
 
 end Sz22_2003_unofficial_1404

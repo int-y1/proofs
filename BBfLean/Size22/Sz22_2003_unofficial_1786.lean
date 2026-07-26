@@ -127,17 +127,17 @@ theorem nonhalt : ¬halts fm c₀ := by
   · intro c ⟨d, e, hq⟩; subst hq
     obtain ⟨k, rfl | rfl | rfl⟩ : ∃ k, d = 3 * k ∨ d = 3 * k + 1 ∨ d = 3 * k + 2 := ⟨d / 3, by omega⟩
     · refine ⟨⟨0, 0, 0, 5 * k + 3, 12 * k + e + 4⟩,
-        ⟨5 * k + 2, 7 * k + e + 1, by ring_nf⟩, ?_⟩
+        ⟨5 * k + 2, 7 * k + e + 1, by ring_nf; rfl⟩, ?_⟩
       rw [show 3 * k + e + 1 = (2 * k + e) + k + 1 from by ring,
           show (12 * k + e + 4 : ℕ) = (2 * k + e) + 10 * k + 4 from by ring]
       exact main_trans_mod1 k (2 * k + e)
     · refine ⟨⟨0, 0, 0, 5 * k + 4, 12 * k + e + 8⟩,
-        ⟨5 * k + 3, 7 * k + e + 4, by ring_nf⟩, ?_⟩
+        ⟨5 * k + 3, 7 * k + e + 4, by ring_nf; rfl⟩, ?_⟩
       rw [show 3 * k + 1 + e + 1 = (2 * k + e + 1) + k + 1 from by ring,
           show (12 * k + e + 8 : ℕ) = (2 * k + e + 1) + 10 * k + 7 from by ring]
       exact main_trans_mod2 k (2 * k + e + 1)
     · refine ⟨⟨0, 0, 0, 5 * k + 7, 12 * k + e + 12⟩,
-        ⟨5 * k + 6, 7 * k + e + 5, by ring_nf⟩, ?_⟩
+        ⟨5 * k + 6, 7 * k + e + 5, by ring_nf; rfl⟩, ?_⟩
       rw [show 3 * k + 2 + e + 1 = (2 * k + e + 1) + k + 2 from by ring,
           show (12 * k + e + 12 : ℕ) = (2 * k + e + 1) + 10 * k + 11 from by ring]
       exact main_trans_mod0 k (2 * k + e + 1)

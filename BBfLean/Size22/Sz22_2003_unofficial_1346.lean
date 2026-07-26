@@ -169,7 +169,7 @@ theorem nonhalt : ¬halts fm c₀ := by
   · intro s ⟨c, e, hq, he⟩
     subst hq
     exact ⟨⟨0, 0, 4 * c + 3, 0, c + e + 3⟩,
-      ⟨4 * c + 2, c + e + 2, by ring_nf, by omega⟩,
+      ⟨4 * c + 2, c + e + 2, rfl, by omega⟩,
       main_trans c e he⟩
   · exact ⟨0, 0, rfl, by omega⟩
 

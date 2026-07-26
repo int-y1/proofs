@@ -163,28 +163,28 @@ theorem nonhalt : ¬halts fm c₀ := by
       rcases Nat.even_or_odd K with ⟨j, hj⟩ | ⟨j, hj⟩
       · rw [show j + j = 2 * j from by ring] at hj; subst hj
         refine ⟨⟨0, 0, 0, 6 * j + 6, f + 14 * j + 8⟩,
-          ⟨6 * j + 4, f + 8 * j + 2, by ring_nf⟩, ?_⟩
+          ⟨6 * j + 4, f + 8 * j + 2, by ring_nf; rfl⟩, ?_⟩
         show ⟨0, 0, 0, 2 * (2 * j) + 2, f + 2 * (2 * j) + 2⟩ [fm]⊢⁺ _
         rw [show 2 * (2 * j) = 4 * j from by ring]; exact trans_d2
       · subst hj
         refine ⟨⟨0, 0, 0, 6 * j + 9, f + 14 * j + 15⟩,
-          ⟨6 * j + 7, f + 8 * j + 6, by ring_nf⟩, ?_⟩
+          ⟨6 * j + 7, f + 8 * j + 6, by ring_nf; rfl⟩, ?_⟩
         show ⟨0, 0, 0, 2 * (2 * j + 1) + 2, f + 2 * (2 * j + 1) + 2⟩ [fm]⊢⁺ _
         rw [show 2 * (2 * j + 1) = 4 * j + 2 from by ring]; exact trans_d0
     · subst hK
       rcases Nat.even_or_odd K with ⟨j, hj⟩ | ⟨j, hj⟩
       · rw [show j + j = 2 * j from by ring] at hj; subst hj
         refine ⟨⟨0, 0, 0, 6 * j + 6, f + 14 * j + 11⟩,
-          ⟨6 * j + 4, f + 8 * j + 5, by ring_nf⟩, ?_⟩
+          ⟨6 * j + 4, f + 8 * j + 5, by ring_nf; rfl⟩, ?_⟩
         show ⟨0, 0, 0, 2 * (2 * j) + 1 + 2, f + (2 * (2 * j) + 1) + 2⟩ [fm]⊢⁺ _
         rw [show 2 * (2 * j) + 1 = 4 * j + 1 from by ring,
             show f + (4 * j + 1) + 2 = f + 4 * j + 3 from by ring]; exact trans_d3
       · subst hj
         refine ⟨⟨0, 0, 0, 6 * j + 9, f + 14 * j + 18⟩,
-          ⟨6 * j + 7, f + 8 * j + 9, by ring_nf⟩, ?_⟩
+          ⟨6 * j + 7, f + 8 * j + 9, by ring_nf; rfl⟩, ?_⟩
         show ⟨0, 0, 0, 2 * (2 * j + 1) + 1 + 2, f + (2 * (2 * j + 1) + 1) + 2⟩ [fm]⊢⁺ _
         rw [show 2 * (2 * j + 1) + 1 = 4 * j + 3 from by ring,
             show f + (4 * j + 3) + 2 = f + 4 * j + 5 from by ring]; exact trans_d1
-  · exact ⟨0, 0, by ring_nf⟩
+  · exact ⟨0, 0, rfl⟩
 
 end Sz22_2003_unofficial_1758

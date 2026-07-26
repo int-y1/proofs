@@ -101,8 +101,8 @@ theorem nonhalt : ¬halts fm c₀ := by
     rcases Nat.even_or_odd d with ⟨K, hK⟩ | ⟨K, hK⟩
     · rw [show K + K = 2 * K from by ring] at hK; subst hK
       exact ⟨⟨0, 0, 0, 3*K + 2, 3*K + 4⟩,
-             ⟨3*K + 2, by ring_nf⟩, even_trans⟩
+             ⟨3*K + 2, rfl⟩, even_trans⟩
     · subst hK
       exact ⟨⟨0, 0, 0, 3*K + 3, 3*K + 5⟩,
-             ⟨3*K + 3, by ring_nf⟩, odd_trans⟩
+             ⟨3*K + 3, rfl⟩, odd_trans⟩
   · exact ⟨0, rfl⟩

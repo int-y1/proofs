@@ -120,16 +120,14 @@ theorem nonhalt : ¬halts fm c₀ := by
         exact ⟨_, ⟨1, f+1, rfl⟩, odd_trans 0 f⟩
       · -- d=2(m+1): d+1 = 2m+3 is odd, use odd_trans (m+1)
         refine ⟨⟨0, 0, 0, 2*(m+1)+2, 2*(m+1)+3, f+2*(m+1)+2⟩,
-                ⟨2*(m+1)+1, f+2*(m+1)+1, by ring_nf⟩, ?_⟩
+                ⟨2*(m+1)+1, f+2*(m+1)+1, rfl⟩, ?_⟩
         rw [show (m+1)+(m+1)+1 = 2*(m+1)+1 from by ring,
             show (m+1)+(m+1)+2 = 2*(m+1)+2 from by ring]
         exact odd_trans (m+1) f
     · -- d odd: d = 2m+1, d+1 = 2m+2 is even, use even_trans m
       subst hm
       refine ⟨⟨0, 0, 0, 2*m+3, 2*m+4, f+2*m+3⟩,
-              ⟨2*m+2, f+2*m+2, by ring_nf⟩, ?_⟩
-      rw [show 2*m+1+1 = 2*m+2 from by ring,
-          show 2*m+1+2 = 2*m+3 from by ring]
+              ⟨2*m+2, f+2*m+2, rfl⟩, ?_⟩
       exact even_trans m f
   · exact ⟨0, 0, rfl⟩
 

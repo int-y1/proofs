@@ -126,13 +126,13 @@ theorem nonhalt : ¬halts fm c₀ := by
   · intro q ⟨a, K, hq⟩
     rcases hq with hq | ⟨hq, hak⟩
     · exact ⟨⟨a + 2 * K + 3, 2 * K + 5, 0, 0, 0⟩,
-             ⟨a + K, K + 2, Or.inr ⟨by ring_nf, by omega⟩⟩,
+             ⟨a + K, K + 2, Or.inr ⟨by ring_nf; rfl, by omega⟩⟩,
              hq ▸ main_trans_even a K⟩
     · have ⟨m, hm⟩ : ∃ m, a + K = m + 1 := ⟨a + K - 1, by omega⟩
       exact ⟨⟨a + 2 * K + 3, 2 * K + 6, 0, 0, 0⟩,
              ⟨m, K + 3, Or.inl (by rw [show m + (K + 3) + 1 = a + 2 * K + 3 from by omega,
                                         show 2 * (K + 3) = 2 * K + 6 from by ring])⟩,
              hq ▸ main_trans_odd a K⟩
-  · exact ⟨0, 2, Or.inr ⟨by ring_nf, by omega⟩⟩
+  · exact ⟨0, 2, Or.inr ⟨rfl, by omega⟩⟩
 
 end Sz22_2003_unofficial_169

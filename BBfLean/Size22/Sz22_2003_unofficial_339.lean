@@ -80,8 +80,8 @@ theorem nonhalt : ¬halts fm c₀ := by
     (P := fun q ↦ ∃ a d, q = (⟨a + d + 3, 0, 0, d + 1, 0⟩ : Q))
   · intro q ⟨a, d, hq⟩; subst hq
     exact ⟨⟨a + 2 * d + 6, 0, 0, 2 * d + 3, 0⟩,
-           ⟨a + 1, 2 * d + 2, by ring_nf⟩,
+           ⟨a + 1, 2 * d + 2, by ring_nf; rfl⟩,
            main_cycle a d⟩
-  · exact ⟨0, 0, by ring_nf⟩
+  · exact ⟨0, 0, rfl⟩
 
 end Sz22_2003_unofficial_339

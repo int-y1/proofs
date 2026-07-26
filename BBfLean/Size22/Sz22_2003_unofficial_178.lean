@@ -131,6 +131,6 @@ theorem nonhalt : ¬halts fm c₀ := by
     · rw [show (n + 1) ^ 2 + (n + 1) + 1 = n ^ 2 + 3 * n + 3 from by ring,
           show 2 * (n + 1) + 2 = 2 * n + 4 from by ring]
     · rw [hc]; exact main_trans n
-  · exact ⟨0, by ring_nf⟩
+  · exact ⟨0, rfl⟩
 
 end Sz22_2003_unofficial_178

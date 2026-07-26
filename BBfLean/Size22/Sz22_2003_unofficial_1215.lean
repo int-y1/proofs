@@ -104,7 +104,7 @@ theorem nonhalt : ¬halts fm c₀ := by
   · intro c ⟨f, g, hq⟩; subst hq
     refine ⟨⟨0, 0, 0, 3 * f + 5 + g, 4 * f + 5⟩,
       ⟨2 * f + 2, g + f + 1, ?_⟩, main_transition f g⟩
-    ring_nf
-  · exact ⟨0, 0, by ring_nf⟩
+    ring_nf; rfl
+  · exact ⟨0, 0, rfl⟩
 
 end Sz22_2003_unofficial_1215

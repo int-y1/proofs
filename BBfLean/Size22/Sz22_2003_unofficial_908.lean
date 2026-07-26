@@ -308,21 +308,21 @@ theorem nonhalt : ¬halts fm c₀ := by
     · obtain ⟨k, hk⟩ : ∃ k, a + 1 = 5 * (k + 1) := ⟨(a + 1) / 5 - 1, by omega⟩
       rw [hk]
       exact ⟨⟨9 * k + 11, 0, 0, 0, e + 6 * k + 4⟩,
-        ⟨9 * k + 10, e + 6 * k + 4, by ring_nf⟩, trans_mod0 k e⟩
+        ⟨9 * k + 10, e + 6 * k + 4, rfl⟩, trans_mod0 k e⟩
     · obtain ⟨k, hk⟩ : ∃ k, a + 1 = 5 * k + 1 := ⟨(a + 1) / 5, by omega⟩
       rw [hk]
       exact ⟨⟨9 * k + 3, 0, 0, 0, e + 6 * k⟩,
-        ⟨9 * k + 2, e + 6 * k, by ring_nf⟩, trans_mod1 k e⟩
+        ⟨9 * k + 2, e + 6 * k, rfl⟩, trans_mod1 k e⟩
     · obtain ⟨k, hk⟩ : ∃ k, a + 1 = 5 * k + 2 := ⟨(a + 1) / 5, by omega⟩
       rw [hk]
       exact ⟨⟨9 * k + 4, 0, 0, 0, e + 6 * k + 2⟩,
-        ⟨9 * k + 3, e + 6 * k + 2, by ring_nf⟩, trans_mod2 k e⟩
+        ⟨9 * k + 3, e + 6 * k + 2, rfl⟩, trans_mod2 k e⟩
     · obtain ⟨k, hk⟩ : ∃ k, a + 1 = 5 * k + 3 := ⟨(a + 1) / 5, by omega⟩
       rw [hk]
       exact ⟨⟨9 * k + 7, 0, 0, 0, e + 6 * k + 2⟩,
-        ⟨9 * k + 6, e + 6 * k + 2, by ring_nf⟩, trans_mod3 k e⟩
+        ⟨9 * k + 6, e + 6 * k + 2, rfl⟩, trans_mod3 k e⟩
     · obtain ⟨k, hk⟩ : ∃ k, a + 1 = 5 * k + 4 := ⟨(a + 1) / 5, by omega⟩
       rw [hk]
       exact ⟨⟨9 * k + 8, 0, 0, 0, e + 6 * k + 4⟩,
-        ⟨9 * k + 7, e + 6 * k + 4, by ring_nf⟩, trans_mod4 k e⟩
+        ⟨9 * k + 7, e + 6 * k + 4, rfl⟩, trans_mod4 k e⟩
   · exact ⟨0, 0, rfl⟩

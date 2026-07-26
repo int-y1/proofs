@@ -128,8 +128,8 @@ theorem nonhalt : ¬halts fm c₀ := by
     (P := fun q ↦ ∃ D E, q = ⟨0, 0, 0, D + 2 * E + 6, E + 1⟩)
   · intro c ⟨D, E, hq⟩; subst hq
     exact ⟨⟨0, 0, 0, D + 4 * E + 12, 2 * E + 3⟩,
-      ⟨D + 2, 2 * E + 2, by ring_nf⟩,
+      ⟨D + 2, 2 * E + 2, by ring_nf; rfl⟩,
       full_cycle D E⟩
-  · exact ⟨0, 0, by ring_nf⟩
+  · exact ⟨0, 0, rfl⟩
 
 end Sz22_2003_unofficial_1137

@@ -138,17 +138,15 @@ theorem nonhalt : ¬halts fm c₀ := by
   · intro q hq
     rcases hq with ⟨k, f, rfl⟩ | ⟨k, g, rfl⟩
     · refine ⟨⟨3 * (k + 1) + 2, 0, (f + k) + 2 * (k + 1) + 1, 0, 0⟩,
-        Or.inr ⟨k + 1, f + k, ?_⟩, ?_⟩
-      · ring_nf
+        Or.inr ⟨k + 1, f + k, rfl⟩, ?_⟩
       · rw [show 3 * (k + 1) + 2 = 3 * k + 5 from by ring,
              show (f + k) + 2 * (k + 1) + 1 = f + 3 * k + 3 from by ring]
         exact trans_mod1 k f
     · refine ⟨⟨3 * (k + 1) + 1, 0, (g + k + 1) + 2 * (k + 1), 0, 0⟩,
-        Or.inl ⟨k + 1, g + k + 1, ?_⟩, ?_⟩
-      · ring_nf
+        Or.inl ⟨k + 1, g + k + 1, rfl⟩, ?_⟩
       · rw [show 3 * (k + 1) + 1 = 3 * k + 4 from by ring,
              show (g + k + 1) + 2 * (k + 1) = g + 3 * k + 3 from by ring]
         exact trans_mod2 k g
-  · exact Or.inr ⟨1, 0, by ring_nf⟩
+  · exact Or.inr ⟨1, 0, rfl⟩
 
 end Sz22_2003_unofficial_1539

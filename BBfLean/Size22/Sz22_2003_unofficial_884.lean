@@ -131,6 +131,6 @@ theorem nonhalt : ¬halts fm c₀ := by
     (P := fun q ↦ ∃ a d, q = ⟨a + 2, 0, 0, d, a⟩ ∧ d ≥ a)
   · intro c ⟨a, d, hq, hge⟩; subst hq
     exact ⟨⟨2 * a + 3, 0, 0, d + 5 * a + 4, 2 * a + 1⟩,
-      ⟨2 * a + 1, d + 5 * a + 4, by ring_nf, by omega⟩,
+      ⟨2 * a + 1, d + 5 * a + 4, rfl, by omega⟩,
       main_trans a d hge⟩
-  · exact ⟨0, 0, by simp, by omega⟩
+  · exact ⟨0, 0, rfl, by omega⟩

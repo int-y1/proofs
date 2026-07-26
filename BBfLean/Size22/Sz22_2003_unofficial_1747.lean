@@ -144,4 +144,4 @@ theorem nonhalt : ¬halts fm c₀ := by
            by rw [show 2 * (4 * a + 3 * e + 4) + 3 = 8 * a + 6 * e + 11 from by ring,
                   show 2 * (2 * a + 3 * e + 2) = 4 * a + 6 * e + 4 from by ring];
               exact main_trans a e he⟩
-  · exact ⟨0, 0, by simp, by omega⟩
+  · exact ⟨0, 0, rfl, by omega⟩

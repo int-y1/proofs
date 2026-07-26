@@ -117,9 +117,8 @@ theorem nonhalt : ¬halts fm c₀ := by
   apply progress_nonhalt (fm := fm)
     (P := fun c ↦ ∃ d : ℕ, c = ⟨1, 0, 0, d + 1, d + 1⟩)
   · intro c ⟨d, hc⟩
-    refine ⟨⟨1, 0, 0, 2 * d + 3, 2 * d + 3⟩, ⟨2 * d + 2, ?_⟩, ?_⟩
-    · ring_nf
-    · rw [hc]; exact main_trans d
-  · exact ⟨0, by ring_nf⟩
+    refine ⟨⟨1, 0, 0, 2 * d + 3, 2 * d + 3⟩, ⟨2 * d + 2, rfl⟩, ?_⟩
+    rw [hc]; exact main_trans d
+  · exact ⟨0, rfl⟩
 
 end Sz22_2003_unofficial_182

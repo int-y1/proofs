@@ -149,7 +149,7 @@ theorem nonhalt : ¬halts fm c₀ := by
     rcases Nat.even_or_odd d with ⟨k, hk⟩ | ⟨k, hk⟩
     · subst hk
       have hka : k ≤ a := by omega
-      refine ⟨⟨a+k+4, 0, 0, 3*k+7, 0⟩, ⟨a+k+3, 3*k+7, by ring_nf, by omega⟩, ?_⟩
+      refine ⟨⟨a+k+4, 0, 0, 3*k+7, 0⟩, ⟨a+k+3, 3*k+7, rfl, by omega⟩, ?_⟩
       rw [show k + k = 2 * k from by ring]
       have h := @even_trans (a-k) k
       rw [show a - k + 1 + k = a + 1 from by omega,
@@ -157,7 +157,7 @@ theorem nonhalt : ¬halts fm c₀ := by
       exact h
     · subst hk
       have hka : k ≤ a := by omega
-      refine ⟨⟨a+k+3, 0, 0, 3*k+5, 0⟩, ⟨a+k+2, 3*k+5, by ring_nf, by omega⟩, ?_⟩
+      refine ⟨⟨a+k+3, 0, 0, 3*k+5, 0⟩, ⟨a+k+2, 3*k+5, rfl, by omega⟩, ?_⟩
       have h := @odd_trans (a-k) k
       rw [show a - k + 1 + k = a + 1 from by omega,
           show a - k + 2 * k + 3 = a + k + 3 from by omega] at h

@@ -147,6 +147,6 @@ theorem nonhalt : ¬halts fm c₀ := by
         rw [show 3 * m + 2 + 1 = 3 * m + 3 from by ring,
             show 2 * (3 * m + 2) + 3 = 6 * m + 7 from by ring]
         exact trans_mod2 m
-  · exact ⟨0, by ring_nf⟩
+  · exact ⟨0, rfl⟩
 
 end Sz22_2003_unofficial_1882

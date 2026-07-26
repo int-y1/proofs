@@ -132,12 +132,12 @@ theorem nonhalt : ¬halts fm c₀ := by
       refine ⟨⟨0, 0, 0, 2 * m + 1, E + 3 * m + 2⟩,
         ⟨2 * m + 1, E + 2 * m + 1, ?_⟩, main_trans_even m E⟩
       rw [show (2 * m + 1) / 2 = m from by omega]
-      ring_nf
+      ring_nf; rfl
     · -- d odd: d = 2 * m + 1
       rw [show 2 * m + 1 = 2 * m + 1 from rfl] at hm; subst hm
       rw [show (2 * m + 1) / 2 = m from by omega]
       refine ⟨⟨0, 0, 0, 2 * m + 2, E + 3 * m + 3⟩,
         ⟨2 * m + 2, E + 2 * m + 1, ?_⟩, main_trans_odd m E⟩
       rw [show (2 * m + 2) / 2 = m + 1 from by omega]
-      ring_nf
-  · exact ⟨0, 0, by simp⟩
+      ring_nf; rfl
+  · exact ⟨0, 0, rfl⟩

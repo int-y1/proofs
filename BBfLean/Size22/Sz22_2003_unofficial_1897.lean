@@ -77,6 +77,6 @@ theorem nonhalt : ¬halts fm c₀ := by
     (P := fun q ↦ ∃ a d e, q = ⟨a + 1, 0, 0, d + e, e, 0⟩)
   · intro c ⟨a, d, e, hq⟩; subst hq
     exact ⟨⟨a + e + 2, 0, 0, d + e + 2, e + 1, 0⟩,
-      ⟨a + e + 1, d + 1, e + 1, by ring_nf⟩,
+      ⟨a + e + 1, d + 1, e + 1, by ring_nf; rfl⟩,
       main_trans a d e⟩
   · exact ⟨0, 0, 0, by rfl⟩

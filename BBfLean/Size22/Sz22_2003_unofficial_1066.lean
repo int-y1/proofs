@@ -152,7 +152,7 @@ theorem nonhalt : ¬halts fm c₀ := by
   apply progress_nonhalt (fm := fm)
     (P := fun q ↦ ∃ k, q = (⟨2*k+1, 0, 0, 0, 2⟩ : Q))
   · intro c ⟨k, hk⟩
-    exact ⟨⟨4*k+3, 0, 0, 0, 2⟩, ⟨2*k+1, by ring_nf⟩, hk ▸ main_trans k⟩
+    exact ⟨⟨4*k+3, 0, 0, 0, 2⟩, ⟨2*k+1, by ring_nf; rfl⟩, hk ▸ main_trans k⟩
   · exact ⟨0, rfl⟩
 
 end Sz22_2003_unofficial_1066

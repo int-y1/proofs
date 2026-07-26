@@ -31,21 +31,21 @@ instance : Add Two := ⟨max (α := Fin 2)⟩
 instance : Mul Two := ⟨min (α := Fin 2)⟩
 
 instance instCommSemiringTwo : CommSemiring Two := {
-  add_assoc := fun _ _ _ ↦ by simp_rw [HAdd.hAdd, Add.add, max_assoc]
+  add_assoc := fun _ _ _ ↦ by unfold Two at *; simp_rw [HAdd.hAdd, Add.add, max_assoc]
   zero_add := fun _ ↦ by rfl
-  add_zero := fun _ ↦ by simp_rw [HAdd.hAdd, Add.add]; rw [max_comm]; rfl
+  add_zero := fun _ ↦ by unfold Two at *; simp_rw [HAdd.hAdd, Add.add]; rw [max_comm]; rfl
   nsmul := nsmulRec
-  add_comm := fun _ _ ↦ by simp_rw [HAdd.hAdd, Add.add, max_comm]
+  add_comm := fun _ _ ↦ by unfold Two at *; simp_rw [HAdd.hAdd, Add.add, max_comm]
   left_distrib := fun _ _ _ ↦ by
-    simp_rw [HAdd.hAdd, Add.add, HMul.hMul, Mul.mul, min_max_distrib_left]
+    unfold Two at *; simp_rw [HAdd.hAdd, Add.add, HMul.hMul, Mul.mul, min_max_distrib_left]
   right_distrib := fun _ _ _ ↦ by
-    simp_rw [HAdd.hAdd, Add.add, HMul.hMul, Mul.mul, min_max_distrib_right]
+    unfold Two at *; simp_rw [HAdd.hAdd, Add.add, HMul.hMul, Mul.mul, min_max_distrib_right]
   zero_mul := fun _ ↦ by rfl
-  mul_zero := fun _ ↦ by simp_rw [HMul.hMul, Mul.mul]; rw [min_comm]; rfl
-  mul_assoc := fun _ _ _ ↦ by simp_rw [HMul.hMul, Mul.mul, min_assoc]
+  mul_zero := fun _ ↦ by unfold Two at *; simp_rw [HMul.hMul, Mul.mul]; rw [min_comm]; rfl
+  mul_assoc := fun _ _ _ ↦ by unfold Two at *; simp_rw [HMul.hMul, Mul.mul, min_assoc]
   one_mul := fun a ↦ by unfold Two at *; fin_cases a <;> simp
   mul_one := fun a ↦ by unfold Two at *; fin_cases a <;> simp
-  mul_comm := fun a b ↦ by simp_rw [HMul.hMul, Mul.mul, min_comm]
+  mul_comm := fun a b ↦ by unfold Two at *; simp_rw [HMul.hMul, Mul.mul, min_comm]
 }
 
 instance instPartialOrderTwo : PartialOrder Two :=

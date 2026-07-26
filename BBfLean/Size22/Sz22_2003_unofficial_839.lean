@@ -127,8 +127,7 @@ theorem nonhalt : ¬halts fm c₀ := by
     (P := fun q ↦ ∃ a b, q = ⟨a + 2, b + 2, 0, 0, 0⟩ ∧ a + 1 ≤ b + 2 ∧ b + 1 ≤ 4 * a + 4)
   · intro c ⟨a, b, hq, h1, h2⟩; subst hq
     refine ⟨⟨a + 2 * b + 7, 4 * b + 10, 0, 0, 0⟩,
-      ⟨a + 2 * b + 5, 4 * b + 8, ?_, ?_, ?_⟩, main_trans a b h1 h2⟩
-    · simp
+      ⟨a + 2 * b + 5, 4 * b + 8, rfl, ?_, ?_⟩, main_trans a b h1 h2⟩
     · omega
     · omega
   · exact ⟨0, 0, rfl, by omega, by omega⟩

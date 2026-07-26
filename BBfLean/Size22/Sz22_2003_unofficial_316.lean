@@ -100,6 +100,6 @@ theorem nonhalt : ¬halts fm c₀ := by
     (P := fun q ↦ ∃ n, q = ⟨0, 0, 0, 2*(n+1), n+1⟩)
   · intro c ⟨n, hq⟩; subst hq
     exact ⟨⟨0, 0, 0, 6*n+4, 3*n+2⟩,
-           ⟨3*n+1, by ring_nf⟩,
+           ⟨3*n+1, by ring_nf; rfl⟩,
            cycle n⟩
   · exact ⟨0, rfl⟩

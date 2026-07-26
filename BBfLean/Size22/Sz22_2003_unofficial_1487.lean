@@ -73,9 +73,7 @@ theorem r5r1_chain : ∀ j a c d, ⟨a + j, 0, c + j, d, (0 : ℕ)⟩ [fm]⊢* �
 
 -- Opening: (1, 0, 0, d, 0) ⊢⁺ (1, 1, 0, d, 1) for any d
 theorem opening (d : ℕ) : ⟨1, 0, 0, d, (0 : ℕ)⟩ [fm]⊢⁺ ⟨1, 1, 0, d, (1 : ℕ)⟩ := by
-  refine ⟨3, by omega, ?_⟩
-  show stepNat fm 3 ⟨1, 0, 0, d, 0⟩ = some ⟨1, 1, 0, d, 1⟩
-  simp [stepNat, Nat.repeat, fm]
+  execute fm 3
 
 -- Middle: (2*k+1, 0, 2*k+2, 0, 1) ⊢⁺ (2*k+1, 0, 2*k, 2, 0)
 theorem middle (k : ℕ) : ⟨2 * k + 1, 0, 2 * k + 2, 0, (1 : ℕ)⟩ [fm]⊢⁺ ⟨2 * k + 1, 0, 2 * k, 2, (0 : ℕ)⟩ := by

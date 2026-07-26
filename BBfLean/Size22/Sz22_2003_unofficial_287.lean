@@ -149,7 +149,7 @@ theorem nonhalt : ¬halts fm c₀ := by
     (P := fun q ↦ ∃ d m, q = ⟨0, 0, d + m, d, 0⟩ ∧ m ≥ 3)
   · intro c ⟨d, m, hq, hm⟩; subst hq
     exact ⟨⟨0, 0, 2*d+m+3, 2*d+2, 0⟩,
-           ⟨2*d+2, m+1, by ring_nf, by omega⟩,
+           ⟨2*d+2, m+1, by ring_nf; rfl, by omega⟩,
            main_trans d m hm⟩
   · exact ⟨0, 3, rfl, by omega⟩
 

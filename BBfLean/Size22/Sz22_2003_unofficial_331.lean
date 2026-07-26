@@ -74,9 +74,9 @@ theorem nonhalt : ¬halts fm c₀ := by
     (P := fun q ↦ ∃ n a, q = ⟨a + 1, 0, 0, n + 1, 0, n + 1⟩)
   · intro c ⟨n, a, hq⟩; subst hq
     rcases n with _ | n
-    · exact ⟨⟨a + 3, 0, 0, 2, 0, 2⟩, ⟨1, a + 2, by ring_nf⟩, main_trans_zero a⟩
+    · exact ⟨⟨a + 3, 0, 0, 2, 0, 2⟩, ⟨1, a + 2, rfl⟩, main_trans_zero a⟩
     · exact ⟨⟨a + 2 * n + 5, 0, 0, n + 3, 0, n + 3⟩,
-             ⟨n + 2, a + 2 * n + 4, by ring_nf⟩, main_trans_succ n a⟩
+             ⟨n + 2, a + 2 * n + 4, rfl⟩, main_trans_succ n a⟩
   · exact ⟨0, 0, rfl⟩
 
 end Sz22_2003_unofficial_331

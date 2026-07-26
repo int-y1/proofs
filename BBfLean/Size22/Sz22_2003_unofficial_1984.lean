@@ -112,14 +112,12 @@ theorem nonhalt : ¬halts fm c₀ := by
       rw [hd1]
       obtain ⟨m, rfl⟩ : ∃ m, a = m + k + 2 := ⟨a - k - 2, by omega⟩
       refine ⟨⟨m + 9 * k + 11, 0, 0, 2 * k + 3, 0⟩,
-        ⟨m + 9 * k + 11, 2 * k + 2, ?_, ?_⟩, trans_even⟩
-      · ring_nf
+        ⟨m + 9 * k + 11, 2 * k + 2, rfl, ?_⟩, trans_even⟩
       · omega
     · have hd1 : d + 1 = 2 * K + 1 := by omega
       rw [hd1]
       obtain ⟨n, rfl⟩ : ∃ n, a = n + K + 2 := ⟨a - K - 2, by omega⟩
       refine ⟨⟨n + 9 * K + 7, 0, 0, 2 * K + 2, 0⟩,
-        ⟨n + 9 * K + 7, 2 * K + 1, ?_, ?_⟩, trans_odd⟩
-      · ring_nf
+        ⟨n + 9 * K + 7, 2 * K + 1, rfl, ?_⟩, trans_odd⟩
       · omega
   · exact ⟨2, 0, rfl, by omega⟩

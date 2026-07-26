@@ -253,7 +253,7 @@ theorem nonhalt : ¬halts fm c₀ := by
     (P := fun q ↦ ∃ d e, q = ⟨0, 0, 0, d + 1, e + 1⟩ ∧ 2 * (e + 1) ≥ (d + 1) + 1)
   · intro q ⟨d, e, hq, hinv⟩; subst hq
     refine ⟨⟨0, 0, 0, 3 * (d + 1) + 1, (e + 1) + (d + 1) + 2⟩,
-            ⟨3 * d + 3, e + d + 3, by ring_nf, by omega⟩, ?_⟩
+            ⟨3 * d + 3, e + d + 3, by ring_nf; rfl, by omega⟩, ?_⟩
     exact main_trans (d + 1) (e + 1) (by omega) (by omega)
   · exact ⟨0, 1, rfl, by omega⟩
 

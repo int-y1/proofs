@@ -132,4 +132,4 @@ theorem nonhalt : ¬halts fm c₀ := by
           show 3 * (3 * k + 1) + 1 = 9 * k + 4 from by ring,
           show g + k + 1 + (3 * k + 1) + 1 = g + 4 * k + 3 from by ring]
     · omega
-  · exact ⟨0, 0, 0, by simp, by omega⟩
+  · exact ⟨0, 0, 0, rfl, by omega⟩

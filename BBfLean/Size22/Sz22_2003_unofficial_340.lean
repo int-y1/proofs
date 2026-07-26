@@ -121,8 +121,8 @@ theorem nonhalt : ¬halts fm c₀ := by
     refine ⟨⟨2 * a + m + 4, 0, 0, 3 * a + 3 * m + 8, 0⟩,
            ⟨2 * a + m + 3, a + 2 * m + 4, ?_, ?_⟩,
            main_cycle a m hm⟩
-    · ring_nf
+    · ring_nf; rfl
     · omega
-  · exact ⟨2, 2, by ring_nf, by omega⟩
+  · exact ⟨2, 2, rfl, by omega⟩
 
 end Sz22_2003_unofficial_340

@@ -202,18 +202,18 @@ theorem nonhalt : ¬halts fm c₀ := by
     interval_cases (c % 3)
     · obtain ⟨j, rfl⟩ := Nat.dvd_of_mod_eq_zero (by omega : c % 3 = 0)
       refine ⟨⟨A + 6 * j + 6, 0, 3 * j + 2, 0, 0⟩,
-              ⟨A + 3 * j + 2, 3 * j + 1, by ring_nf⟩, ?_⟩
+              ⟨A + 3 * j + 2, 3 * j + 1, by ring_nf; rfl⟩, ?_⟩
       exact trans_mod0 j A
     · have ⟨j, hj⟩ : ∃ j, c = 3 * j + 1 := ⟨c / 3, by omega⟩
       subst hj
       refine ⟨⟨A + 6 * j + 8, 0, 3 * j + 3, 0, 0⟩,
-              ⟨A + 3 * j + 3, 3 * j + 2, by ring_nf⟩, ?_⟩
+              ⟨A + 3 * j + 3, 3 * j + 2, by ring_nf; rfl⟩, ?_⟩
       exact trans_mod1 j A
     · have ⟨j, hj⟩ : ∃ j, c = 3 * j + 2 := ⟨c / 3, by omega⟩
       subst hj
       refine ⟨⟨A + 6 * j + 10, 0, 3 * j + 4, 0, 0⟩,
-              ⟨A + 3 * j + 4, 3 * j + 3, by ring_nf⟩, ?_⟩
+              ⟨A + 3 * j + 4, 3 * j + 3, by ring_nf; rfl⟩, ?_⟩
       exact trans_mod2 j A
-  · exact ⟨0, 0, by simp⟩
+  · exact ⟨0, 0, rfl⟩
 
 end Sz22_2003_unofficial_1611

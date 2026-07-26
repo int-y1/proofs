@@ -102,4 +102,4 @@ theorem nonhalt : ¬halts fm c₀ := by
     refine ⟨3 * q + 1, E + q + 1, F + 3 * q - 1, ?_, by omega⟩
     rw [show 3 * (3 * q + 1) = 9 * q + 3 from by ring,
         show (E + q + 1) + (3 * q + 1) + 1 = E + 4 * q + 3 from by ring]
-  · exact ⟨2, 1, 0, by norm_num, by omega⟩
+  · exact ⟨2, 1, 0, rfl, by omega⟩

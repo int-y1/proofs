@@ -100,7 +100,7 @@ theorem nonhalt : ¬halts fm c₀ := by
   · intro q ⟨b, e, hq, hb⟩
     subst hq
     exact ⟨⟨0, b + 4 * e + 3, 0, 0, e + 2⟩,
-           ⟨b + 4 * e + 3, e + 1, by ring_nf, by omega⟩,
+           ⟨b + 4 * e + 3, e + 1, rfl, by omega⟩,
            main_trans b e hb⟩
   · exact ⟨3, 0, rfl, by omega⟩
 

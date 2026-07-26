@@ -123,7 +123,7 @@ theorem nonhalt : ¬halts fm c₀ := by
     refine ⟨⟨2 * a + n + 1, 0, 0, 2 * a + 2 * n + 2, 0⟩,
       ⟨2 * a + n + 1, n + 1, ?_, by omega⟩,
       hq ▸ main_trans a n ha⟩
-    ring_nf
+    ring_nf; rfl
   · exact ⟨2, 0, rfl, by omega⟩
 
 end Sz22_2003_unofficial_1381

@@ -236,13 +236,13 @@ theorem nonhalt : ¬halts fm c₀ := by
   · intro c ⟨a, k, r, hq, hr⟩; subst hq
     interval_cases r
     · -- r=0: next is (a+2k+2, 0, 0, 0, 4k+6) = ((a+k) + (k+1) + 1, 0, 0, 0, 4*(k+1) + 2)
-      exact ⟨_, ⟨a + k, k + 1, 2, by ring_nf, by omega⟩, trans_r0 a k⟩
+      exact ⟨_, ⟨a + k, k + 1, 2, by ring_nf; rfl, by omega⟩, trans_r0 a k⟩
     · -- r=1: next is (a+2k+2, 0, 0, 0, 4k+7) = ((a+k) + (k+1) + 1, 0, 0, 0, 4*(k+1) + 3)
-      exact ⟨_, ⟨a + k, k + 1, 3, by ring_nf, by omega⟩, trans_r1 a k⟩
+      exact ⟨_, ⟨a + k, k + 1, 3, by ring_nf; rfl, by omega⟩, trans_r1 a k⟩
     · -- r=2: next is (a+2k+2, 0, 0, 0, 4k+5) = ((a+k) + (k+1) + 1, 0, 0, 0, 4*(k+1) + 1)
-      exact ⟨_, ⟨a + k, k + 1, 1, by ring_nf, by omega⟩, trans_r2 a k⟩
+      exact ⟨_, ⟨a + k, k + 1, 1, by ring_nf; rfl, by omega⟩, trans_r2 a k⟩
     · -- r=3: next is (a+2k+2, 0, 0, 0, 4k+6) = ((a+k) + (k+1) + 1, 0, 0, 0, 4*(k+1) + 2)
-      exact ⟨_, ⟨a + k, k + 1, 2, by ring_nf, by omega⟩, trans_r3 a k⟩
+      exact ⟨_, ⟨a + k, k + 1, 2, by ring_nf; rfl, by omega⟩, trans_r3 a k⟩
   · exact ⟨0, 0, 0, rfl, by omega⟩
 
 end Sz22_2003_unofficial_1467

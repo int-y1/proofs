@@ -119,13 +119,13 @@ theorem nonhalt : ¬halts fm c₀ := by
     rcases Nat.even_or_odd n with ⟨k, hk⟩ | ⟨k, hk⟩
     · -- n even: n = 2k, so n+1 = 2k+1
       subst hk
-      refine ⟨⟨0, 0, 0, 2 * k + 2, 4 * k + 5⟩, ⟨2 * k + 2, by ring_nf⟩, ?_⟩
+      refine ⟨⟨0, 0, 0, 2 * k + 2, 4 * k + 5⟩, ⟨2 * k + 2, by ring_nf; rfl⟩, ?_⟩
       rw [show k + k + 1 = 2 * k + 1 from by omega,
           show 2 * (2 * k + 1) + 1 = 4 * k + 3 from by omega]
       exact main_odd k
     · -- n odd: n = 2k+1, so n+1 = 2k+2
       subst hk
-      refine ⟨⟨0, 0, 0, 2 * k + 3, 4 * k + 7⟩, ⟨2 * k + 3, by ring_nf⟩, ?_⟩
+      refine ⟨⟨0, 0, 0, 2 * k + 3, 4 * k + 7⟩, ⟨2 * k + 3, by ring_nf; rfl⟩, ?_⟩
       rw [show 2 * k + 1 + 1 = 2 * k + 2 from by omega,
           show 2 * (2 * k + 2) + 1 = 4 * k + 5 from by omega]
       exact main_even k

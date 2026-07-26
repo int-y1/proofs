@@ -141,6 +141,6 @@ theorem nonhalt : ¬halts fm c₀ := by
     (P := fun q ↦ ∃ m k, q = ⟨m + k + 1, 0, 0, 0, m + 3 * k + 1⟩)
   · intro c ⟨m, k, hq⟩; subst hq
     exact ⟨⟨4 * m + 7 * k + 6, 0, 0, 0, 4 * m + 9 * k + 8⟩,
-      ⟨4 * m + 6 * k + 4, k + 1, by ring_nf⟩,
+      ⟨4 * m + 6 * k + 4, k + 1, by ring_nf; rfl⟩,
       main_trans m k⟩
-  · exact ⟨1, 0, by ring_nf⟩
+  · exact ⟨1, 0, rfl⟩

@@ -146,6 +146,6 @@ theorem nonhalt : ¬halts fm c₀ := by
     subst hc
     -- After transition: (0,0,0,d+1, 2*d+6+F) = (0,0,0,d+1, (d+1)+3+(d+2+F))
     exact ⟨⟨0, 0, 0, d + 1, 2 * d + 6 + F⟩,
-           ⟨d + 1, d + 2 + F, by ring_nf⟩,
+           ⟨d + 1, d + 2 + F, by ring_nf; rfl⟩,
            main_trans d F⟩
-  · exact ⟨1, 1, by ring_nf⟩
+  · exact ⟨1, 1, rfl⟩

@@ -119,10 +119,10 @@ theorem nonhalt : ¬halts fm c₀ := by
     rcases Nat.even_or_odd (d + 1) with ⟨K, hK⟩ | ⟨K, hK⟩
     · rw [show K + K = 2 * K from by ring] at hK
       obtain ⟨k, rfl⟩ : ∃ k, K = k + 1 := ⟨K - 1, by omega⟩
-      refine ⟨⟨a + k + 4, 0, 0, 3 * k + 2, 0⟩, ⟨a + k + 3, 3 * k + 1, by ring_nf⟩, ?_⟩
+      refine ⟨⟨a + k + 4, 0, 0, 3 * k + 2, 0⟩, ⟨a + k + 3, 3 * k + 1, rfl⟩, ?_⟩
       rw [show d + 1 = 2 * (k + 1) from by omega]
       exact main_trans_even
-    · refine ⟨⟨a + K + 1, 0, 0, 3 * K + 4, 0⟩, ⟨a + K, 3 * K + 3, by ring_nf⟩, ?_⟩
+    · refine ⟨⟨a + K + 1, 0, 0, 3 * K + 4, 0⟩, ⟨a + K, 3 * K + 3, rfl⟩, ?_⟩
       rw [show d + 1 = 2 * K + 1 from by omega]
       exact main_trans_odd
-  · exact ⟨1, 0, by ring_nf⟩
+  · exact ⟨1, 0, rfl⟩

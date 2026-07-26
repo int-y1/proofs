@@ -119,6 +119,6 @@ theorem nonhalt : ¬halts fm c₀ := by
                           q = ⟨m + k + 2, 0, 0, 3 * (k + 1), 0⟩)
   · intro c ⟨m, k, hq⟩
     rcases hq with rfl | rfl
-    · exact ⟨_, ⟨m + 2 * k + 2, k + 1, Or.inr (by ring_nf)⟩, trans_mod2⟩
-    · exact ⟨_, ⟨m + 2 * k, k + 1, Or.inl (by ring_nf)⟩, trans_mod0⟩
+    · exact ⟨_, ⟨m + 2 * k + 2, k + 1, Or.inr (by ring_nf; rfl)⟩, trans_mod2⟩
+    · exact ⟨_, ⟨m + 2 * k, k + 1, Or.inl (by ring_nf; rfl)⟩, trans_mod0⟩
   · exact ⟨4, 2, Or.inl rfl⟩

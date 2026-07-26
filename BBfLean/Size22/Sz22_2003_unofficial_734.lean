@@ -103,12 +103,8 @@ theorem main_trans (n f : ℕ) :
     apply stepStar_trans h1
     convert h2 using 3
     all_goals ring_nf
-  apply stepStar_trans
-  · convert phase12 using 3
-  rw [show f + n + 2 = (f + n + 1) + 1 from by ring]
-  step fm
-  rw [show n + 1 + 1 = n + 2 from by ring]
-  step fm; step fm
+  apply stepStar_trans phase12
+  step fm; step fm; step fm
   rcases Nat.even_or_odd (n + 1) with ⟨m, hm⟩ | ⟨m, hm⟩
   · rw [show m + m = 2 * m from by ring] at hm
     have key := mid_even m (f + n + 1)
@@ -129,7 +125,7 @@ theorem nonhalt : ¬halts fm c₀ := by
   apply progress_nonhalt (fm := fm)
     (P := fun q ↦ ∃ n f, q = ⟨n + 2, 0, 0, n + 1, 0, f⟩)
   · intro c ⟨n, f, hq⟩; subst hq
-    exact ⟨⟨n + 3, 0, 0, n + 2, 0, f + n + 1⟩, ⟨n + 1, f + n + 1, by ring_nf⟩, main_trans n f⟩
+    exact ⟨⟨n + 3, 0, 0, n + 2, 0, f + n + 1⟩, ⟨n + 1, f + n + 1, rfl⟩, main_trans n f⟩
   · exact ⟨0, 0, rfl⟩
 
 end Sz22_2003_unofficial_734

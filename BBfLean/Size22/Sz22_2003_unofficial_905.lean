@@ -336,17 +336,13 @@ theorem nonhalt : ¬halts fm c₀ := by
     rcases hm with rfl | rfl | rfl
     · -- a = 3*m: (3*m+2, 0, 0, 0, e) → case2
       exact ⟨⟨3 * m + 3, 0, 0, 0, e + 6 * m + 3⟩,
-        ⟨3 * m + 1, e + 6 * m + 3, by ring_nf⟩, case2 m e⟩
+        ⟨3 * m + 1, e + 6 * m + 3, rfl⟩, case2 m e⟩
     · -- a = 3*m+1: (3*m+3, 0, 0, 0, e) → case3
       exact ⟨⟨3 * m + 4, 0, 0, 0, e + 6 * m + 6⟩,
-        ⟨3 * m + 2, e + 6 * m + 6, by ring_nf⟩, case3 m e⟩
+        ⟨3 * m + 2, e + 6 * m + 6, rfl⟩, case3 m e⟩
     · -- a = 3*m+2: (3*m+4, 0, 0, 0, e) → case1(m+1)
-      refine ⟨⟨3 * m + 5, 0, 0, 0, e + 3 * m + 3⟩,
-        ⟨3 * m + 3, e + 3 * m + 3, by ring_nf⟩, ?_⟩
-      rw [show 3 * m + 2 + 2 = 3 * (m + 1) + 1 from by ring,
-          show 3 * m + 2 + 3 = 3 * (m + 1) + 2 from by ring,
-          show e + 3 * m + 3 = e + 3 * (m + 1) from by ring]
-      exact case1 (m + 1) e
-  · exact ⟨0, 0, by ring_nf⟩
+      exact ⟨⟨3 * m + 5, 0, 0, 0, e + 3 * m + 3⟩,
+        ⟨3 * m + 3, e + 3 * m + 3, rfl⟩, case1 (m + 1) e⟩
+  · exact ⟨0, 0, rfl⟩
 
 end Sz22_2003_unofficial_905

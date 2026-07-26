@@ -159,11 +159,11 @@ theorem nonhalt : ¬halts fm c₀ := by
   · intro q hq
     rcases hq with ⟨m, F, rfl⟩ | ⟨m, F, rfl⟩
     · refine ⟨⟨0, 0, 12 * m + 15, 0, 18 * m + 2 * F + 33⟩,
-        Or.inr ⟨m, 9 * m + 2 * F + 18, by ring_nf⟩, ?_⟩
+        Or.inr ⟨m, 9 * m + 2 * F + 18, by ring_nf; rfl⟩, ?_⟩
       exact trans_even m F
     · refine ⟨⟨0, 0, 12 * m + 21, 0, 18 * m + 2 * F + 32⟩,
-        Or.inl ⟨m + 1, 9 * m + 2 * F + 8, by ring_nf⟩, ?_⟩
+        Or.inl ⟨m + 1, 9 * m + 2 * F + 8, by ring_nf; rfl⟩, ?_⟩
       exact trans_odd m F
-  · exact Or.inl ⟨0, 0, by ring_nf⟩
+  · exact Or.inl ⟨0, 0, rfl⟩
 
 end Sz22_2003_unofficial_1549

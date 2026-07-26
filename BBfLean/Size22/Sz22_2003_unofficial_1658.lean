@@ -157,9 +157,8 @@ theorem nonhalt : ¬halts fm c₀ := by
   · intro c ⟨A, E, hq, hAE⟩
     rw [hq]
     refine ⟨⟨A + 2 * E + 2, 0, 0, 0, 2 * E + 1⟩,
-           ⟨A + 2 * E + 1, 2 * E + 1, ?_, ?_⟩,
+           ⟨A + 2 * E + 1, 2 * E + 1, rfl, ?_⟩,
            main_trans A E hAE⟩
-    · ring_nf
     · omega
   · exact ⟨0, 0, rfl, by omega⟩
 

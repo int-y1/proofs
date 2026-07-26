@@ -95,9 +95,7 @@ private theorem main_trans_succ (m : ℕ) :
   step fm
   rw [show 2 * m + 1 + 1 = (2 * m + 1) + 1 from by ring,
       show 2 * m + 2 = 0 + (2 * m + 1) + 0 + 1 from by ring]
-  have h := interleave (2 * m + 1) 0 0 2 0
-  apply stepStar_trans
-  · convert h using 2
+  apply stepStar_trans (interleave (2 * m + 1) 0 0 2 0)
   ring_nf; finish
 
 theorem nonhalt : ¬halts fm c₀ := by

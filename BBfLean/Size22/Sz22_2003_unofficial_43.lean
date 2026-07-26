@@ -109,9 +109,9 @@ theorem nonhalt : ¬halts fm c₀ := by
   · intro c ⟨a, e, hq⟩; subst hq
     rcases Nat.even_or_odd e with ⟨m, hm⟩ | ⟨m, hm⟩
     · subst hm; rw [show m + m = 2 * m from by ring]
-      exact ⟨⟨a+m+3, 0, 0, 0, 3*m+2⟩, ⟨a+m+2, 3*m+2, by ring_nf⟩, main_even a m⟩
+      exact ⟨⟨a+m+3, 0, 0, 0, 3*m+2⟩, ⟨a+m+2, 3*m+2, rfl⟩, main_even a m⟩
     · subst hm
-      exact ⟨⟨a+m+1, 0, 0, 0, 3*m+9⟩, ⟨a+m, 3*m+9, by ring_nf⟩, main_odd a m⟩
+      exact ⟨⟨a+m+1, 0, 0, 0, 3*m+9⟩, ⟨a+m, 3*m+9, rfl⟩, main_odd a m⟩
   · exact ⟨0, 0, rfl⟩
 
 end Sz22_2003_unofficial_43

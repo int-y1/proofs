@@ -100,7 +100,7 @@ theorem nonhalt : ¬halts fm c₀ := by
     (P := fun q ↦ ∃ d e, q = ⟨0, 0, 0, d + e + 2, e⟩)
   · intro c ⟨d, e, hq⟩; subst hq
     exact ⟨⟨0, 0, 0, d + 2 * e + 6, 2 * e + 2⟩,
-      ⟨d + 2, 2 * e + 2, by ring_nf⟩, full_phase⟩
-  · exact ⟨0, 0, by ring_nf⟩
+      ⟨d + 2, 2 * e + 2, by ring_nf; rfl⟩, full_phase⟩
+  · exact ⟨0, 0, rfl⟩
 
 end Sz22_2003_unofficial_844

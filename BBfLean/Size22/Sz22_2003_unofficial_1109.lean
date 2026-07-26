@@ -90,6 +90,6 @@ theorem nonhalt : ¬halts fm c₀ := by
     (P := fun q ↦ ∃ n e, q = ⟨0, 0, 0, 3 * n + 2, e + n + 1⟩)
   · intro c ⟨n, e, hq⟩; subst hq
     exact ⟨⟨0, 0, 0, 6 * n + 5, e + 4 * n + 3⟩,
-      ⟨2 * n + 1, e + 2 * n + 1, by ring_nf⟩,
+      ⟨2 * n + 1, e + 2 * n + 1, by ring_nf; rfl⟩,
       main_transition n e⟩
-  · exact ⟨0, 0, by ring_nf⟩
+  · exact ⟨0, 0, rfl⟩

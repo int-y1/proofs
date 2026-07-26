@@ -92,5 +92,5 @@ theorem nonhalt : ¬halts fm c₀ := by
     (P := fun q ↦ ∃ m f, q = ⟨0, 0, 2 * (m + 1), 0, m + 2 + f⟩)
   · intro q ⟨m, f, hq⟩; subst hq
     refine ⟨⟨0, 0, 4 * m + 6, 0, 3 * m + f + 5⟩,
-      ⟨2 * m + 2, m + f + 1, by ring_nf⟩, main_trans⟩
-  · exact ⟨1, 1, by ring_nf⟩
+      ⟨2 * m + 2, m + f + 1, by ring_nf; rfl⟩, main_trans⟩
+  · exact ⟨1, 1, rfl⟩

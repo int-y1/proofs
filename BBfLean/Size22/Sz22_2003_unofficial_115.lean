@@ -109,8 +109,8 @@ theorem nonhalt : ¬halts fm c₀ := by
     (P := fun q ↦ ∃ c n, q = ⟨(0 : ℕ), 0, c + n, 2 * n + 1, (0 : ℕ)⟩ ∧ n ≥ 1)
   · intro q ⟨c, n, hq, hn⟩; subst hq
     exact ⟨⟨0, 0, c + 8 * n + 10, 2 * n + 3, 0⟩,
-           ⟨c + 7 * n + 9, n + 1, by ring_nf, by omega⟩,
+           ⟨c + 7 * n + 9, n + 1, by ring_nf; rfl, by omega⟩,
            main_trans n c⟩
-  · exact ⟨9, 1, by ring_nf, by omega⟩
+  · exact ⟨9, 1, rfl, by omega⟩
 
 end Sz22_2003_unofficial_115

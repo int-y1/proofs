@@ -142,6 +142,6 @@ theorem nonhalt : ¬halts fm c₀ := by
       · congr 1
       · have h := main_trans_odd m
         convert! h using 2
-  · exact Or.inr ⟨0, by norm_num⟩
+  · exact Or.inr ⟨0, rfl⟩
 
 end Sz21_140_unofficial_35

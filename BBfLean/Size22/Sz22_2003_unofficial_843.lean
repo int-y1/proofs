@@ -90,7 +90,7 @@ theorem nonhalt : ¬halts fm c₀ := by
     (P := fun q ↦ ∃ m e, q = ⟨0, 0, 0, e + m + 2, e⟩)
   · intro c ⟨m, e, hq⟩; subst hq
     refine ⟨⟨0, 0, 0, m + 3 * e + 6, 2 * e + 2⟩, ?_, main_trans m e⟩
-    exact ⟨m + e + 2, 2 * e + 2, by ring_nf⟩
-  · exact ⟨1, 0, by ring_nf⟩
+    exact ⟨m + e + 2, 2 * e + 2, by ring_nf; rfl⟩
+  · exact ⟨1, 0, rfl⟩
 
 end Sz22_2003_unofficial_843

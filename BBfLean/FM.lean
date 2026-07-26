@@ -120,8 +120,8 @@ lemma stepNat_succ_stepNat_step (n : ℕ) (h : c₁ [fm]⊢^{n+1} c₃) :
   | n+1 =>
     rw [Nat.add_comm, stepNat, Nat.repeat_add, ← stepNat, Nat.repeat, Nat.repeat] at h
     match h₂ : stepNat fm (n + 1) c₁ with
-    | none => rw [h₂, Option.bind_none] at h; contradiction
-    | some c₂' => rw [h₂, Option.bind_some] at h; exists c₂'
+    | none => rw [h₂] at h; contradiction
+    | some c₂' => rw [h₂] at h; exists c₂'
 
 /-- todo: golf this proof, it's pretty ugly -/
 lemma stepNat_add {c₁ c₃ : Q} (n m : ℕ) (h : c₁ [fm]⊢^{n+m} c₃) :
@@ -133,8 +133,7 @@ lemma stepNat_add {c₁ c₃ : Q} (n m : ℕ) (h : c₁ [fm]⊢^{n+m} c₃) :
     have ⟨c₄, h₄₁, h₄₃⟩ := stepNat_succ_stepNat_step (n+m) h
     have ⟨c₂', h₄₁, h₄₂⟩ := stepNat_add _ _ h₄₁
     refine ⟨c₂', h₄₁, ?_⟩
-    rwa [Nat.add_comm, stepNat, Nat.repeat_add, ← stepNat, h₄₂, Nat.repeat, Nat.repeat,
-      Option.bind_some]
+    rwa [Nat.add_comm, stepNat, Nat.repeat_add, ← stepNat, h₄₂, Nat.repeat, Nat.repeat]
 
 lemma stepNat_succ_step_stepNat (n : ℕ) (h : c₁ [fm]⊢^{n+1} c₃) :
     ∃ c₂, (c₁ [fm]⊢ c₂) ∧ (c₂ [fm]⊢^{n} c₃) :=
