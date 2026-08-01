@@ -1,5 +1,6 @@
 import BBfLean.FM
 import Mathlib.Tactic.Ring
+import BBfLean.Size23.Sz23_694_unofficial_218
 
 /-!
 # sz23_694_unofficial #359: [5/6, 1/10, 196/5, 121/2, 3/7, 5/11]
@@ -14,56 +15,18 @@ Vector representation:
  0  0  1  0 -1
 ```
 
-This Fractran program may be a Cryptid. It most likely does NOT halt.
+This Fractran program may be a Cryptid.
 
-## Orbit structure
+It has the same high-level macro table as #218 — see that file for the canonical family,
+the growth engine, and the Collatz-like positivity invariant that is the reason both are
+Cryptids.  The two differ only in their starting counter, which is `1` higher here, so
+their orbits never meet and they remain separate open questions.
 
-The orbit runs through a single canonical family `(0, 0, 0, D, E)` carrying an
-exponentially growing "size" register `D` (always even) and a slowly-moving
-counter `E`. Every canonical state with `E ≥ 1` maps to the next canonical state
-by a clean macro-step whose behaviour depends only on `D mod 6` (writing the
-size as `6m`, `6m+2` or `6m+4`):
+What does transfer is an implication: `nonhalt_218_imp_nonhalt` below says that if #218
+never halts then neither does this machine.  The phase and macro lemmas are retained
+because that proof needs them on this side.
 
-* `D ≡ 0 (mod 6)` : `(0,0,0,6m,e+1)   ⊢⁺ (0,0,0,8m+2,e+4)`  (`D ↦ 8m+2`, `E += 3`)
-* `D ≡ 2 (mod 6)` : `(0,0,0,6m+2,e+1) ⊢⁺ (0,0,0,8m+4,e+2)`  (`D ↦ 8m+4`, `E += 1`)
-* `D ≡ 4 (mod 6)` : `(0,0,0,6m+4,e+1) ⊢⁺ (0,0,0,8m+6,e)`    (`D ↦ 8m+6`, `E -= 1`)
-
-So `D` is transformed by a "multiply-by-4/3 base-3 odometer" and grows like
-`(4/3)ⁿ`, while `E` accumulates increments `+3 / +1 / -1` selected by the current
-base-3 digit of `D/2`. The machine HALTS iff it ever reaches `(0,0,0,D,0)` (which
-drains and dies), i.e. iff the counter `E` ever hits `0`. This is the same
-canonical dynamics as machine #218 under the register relabelling `(a,b,c) ↦
-(b,c,a)`.
-
-## Why it is a Cryptid
-
-Whether `E` ever reaches `0` is governed by the base-3 digit sequence of an
-exponentially growing orbit, a Collatz-like statement with no elementary
-invariant. Empirically the residues `D mod 6` equidistribute over `{0,2,4}`, so
-`E` has average drift `+1` per macro-step; simulating `200000` macro-steps
-(during which `D` grows past `24000` decimal digits) `E` climbs steadily and
-never once drops below its initial value `5`. The program therefore most likely
-does NOT halt, but a rigorous non-halting proof would require controlling the
-base-3 digit distribution of the orbit, which is intractable, so it is treated as
-a Cryptid.
-
-## What is proven (essentially complete high-level rules)
-
-The lemmas below cover EVERY canonical state (all three residue classes), so they
-simulate the machine canonical-to-canonical for arbitrarily long; the only thing
-left unproven is that the counter `E` stays positive forever.
-
-* `bootstrap` : `c₀ ⊢* (0,0,0,2,5)`, the first canonical state (`D = 2`, `E = 5`).
-* `macro0` / `macro1` / `macro2` : the canonical → next-canonical macro-steps for
-  `D ≡ 0, 2, 4 (mod 6)` respectively — the complete transition table.
-
-The macro-steps are assembled from the reusable phase lemmas `ddrain` (the `R5`
-register-transfer `d → b`), `grind` (the `R3,R1,R1` growth super-round that turns
-`b` into `c` while filling `d`) and `tdrain` (the `R3,R2,R2` drain super-round
-that empties `c`).
-
-Author: Claude
-Tokens used: 58928
+Author: Claude, Claude Opus 5
 -/
 
 namespace Sz23_694_unofficial_359
@@ -153,5 +116,66 @@ theorem macro2 : ∀ m e, (⟨0, 0, 0, 6*m+4, e+1⟩ : Q) [fm]⊢⁺ ⟨0, 0, 0,
   rw [show (0:ℕ)+1+(3*m+2) = 0+3*(m+1) from by ring, show (0:ℕ)+2*(3*m+2) = 6*m+4 from by ring]
   apply stepStar_trans (tdrain (m+1) 0 (6*m+4) e)
   rw [show (6*m+4)+2*(m+1) = 8*m+6 from by ring]; finish
+
+/-!
+## Relation to #218
+
+#218 has the same high-level macro table as this machine, over the same canonical family
+with size `S` and counter `C`.  The two differ only in where their bootstraps land: this
+machine's counter starts `1` above #218's at the same size.
+
+Because the counter increment depends on the size alone, that gap of `1` is preserved by
+every macro-step, so #218's counter is always `1` below this machine's.  Hence #218
+running forever forces this machine to run forever — the counter here can never be the
+first to reach `0`.  The converse does not follow, and the two orbits never meet, so this
+is an implication and not an equivalence.
+-/
+
+/-- Machine #218. -/
+abbrev fm218 := Sz23_694_unofficial_218.fm
+
+/-- The start configuration of #218. -/
+abbrev c218₀ := Sz23_694_unofficial_218.c₀
+
+/-- A canonical state of #218 whose counter has hit `0` is dead. -/
+theorem halts218_of_counter_zero : ∀ S, halts fm218 (⟨0, 0, 0, S, 0⟩ : Sz23_694_unofficial_218.Q) := by
+  intro S
+  have h := Sz23_694_unofficial_218.ddrain S 0 0
+  rw [show (0:ℕ)+S = S from by ring] at h
+  exact stepStar_halts h (halted_halts (by rcases S with _ | S <;> rfl))
+
+/-- **If #218 never halts then neither does this machine.** -/
+theorem nonhalt_218_imp_nonhalt : ¬halts fm218 c218₀ → ¬halts fm c₀ := by
+  intro h218
+  have hstart : ¬halts fm218 (⟨0, 0, 0, 2*(0)+2, 3+1⟩ : Sz23_694_unofficial_218.Q) := fun hc ↦
+    h218 (stepStar_halts Sz23_694_unofficial_218.bootstrap hc)
+  apply stepStar_not_halts_not_halts bootstrap
+  refine progress_nonhalt
+    (fun q ↦ ∃ m e, q = (⟨0, 0, 0, 2*(m)+2, e+1+1⟩ : Q) ∧
+      ¬halts fm218 (⟨0, 0, 0, 2*(m)+2, e+1⟩ : Sz23_694_unofficial_218.Q)) ?_ ⟨0, 3, rfl, hstart⟩
+  rintro q ⟨m, e, rfl, hm⟩
+  obtain ⟨t, h0 | h1 | h2 ⟩ : ∃ t, m = 3*t ∨ m = 3*t+1 ∨ m = 3*t+2 := ⟨m/3, by omega⟩
+  · subst h0
+    have hlo := Sz23_694_unofficial_218.macro1 t e
+    rw [show 6*t+2 = 2*(3*t)+2 from by ring, show 8*t+4 = 2*(4*t+1)+2 from by ring, show e+2 = e+1+1 from by ring] at hlo
+    have hhi := macro1 t (e+1)
+    rw [show 6*t+2 = 2*(3*t)+2 from by ring, show 8*t+4 = 2*(4*t+1)+2 from by ring, show e+1+2 = e+1+1+1 from by ring] at hhi
+    exact ⟨_, ⟨4*t+1, e+1, rfl, fun hc ↦ hm (stepPlus_halts hlo hc)⟩, hhi⟩
+  · subst h1
+    rcases e with _ | f
+    · have hz := Sz23_694_unofficial_218.macro2 t 0
+      rw [show 6*t+4 = 2*(3*t+1)+2 from by ring] at hz
+      exact absurd (stepPlus_halts hz (halts218_of_counter_zero (8*t+6))) hm
+    · have hlo := Sz23_694_unofficial_218.macro2 t (f+1)
+      rw [show 6*t+4 = 2*(3*t+1)+2 from by ring, show 8*t+6 = 2*(4*t+2)+2 from by ring] at hlo
+      have hhi := macro2 t (f+1+1)
+      rw [show 6*t+4 = 2*(3*t+1)+2 from by ring, show 8*t+6 = 2*(4*t+2)+2 from by ring] at hhi
+      exact ⟨_, ⟨4*t+2, f, rfl, fun hc ↦ hm (stepPlus_halts hlo hc)⟩, hhi⟩
+  · subst h2
+    have hlo := Sz23_694_unofficial_218.macro0 (t+1) e
+    rw [show 6*(t+1) = 2*(3*t+2)+2 from by ring, show 8*(t+1)+2 = 2*(4*t+4)+2 from by ring, show e+4 = e+3+1 from by ring] at hlo
+    have hhi := macro0 (t+1) (e+1)
+    rw [show 6*(t+1) = 2*(3*t+2)+2 from by ring, show 8*(t+1)+2 = 2*(4*t+4)+2 from by ring, show e+1+4 = e+3+1+1 from by ring] at hhi
+    exact ⟨_, ⟨4*t+4, e+3, rfl, fun hc ↦ hm (stepPlus_halts hlo hc)⟩, hhi⟩
 
 end Sz23_694_unofficial_359

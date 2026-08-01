@@ -1,5 +1,6 @@
 import BBfLean.FM
 import Mathlib.Tactic.Ring
+import BBfLean.Size23.Sz23_694_unofficial_47
 
 /-!
 # sz23_694_unofficial #10: [1/12, 9/10, 14/3, 121/2, 5/7, 3/11]
@@ -16,50 +17,16 @@ Vector representation:
 
 This Fractran program may be a Cryptid.
 
-## Orbit structure
+It has the same high-level macro table as #47 — see that file for the canonical family,
+the growth engine, and the Collatz-like positivity invariant that is the reason both are
+Cryptids.  The two differ only in their starting counter, which is `1` higher here, so
+their orbits never meet and they remain separate open questions.
 
-The orbit runs through a single canonical family `(0, 0, c, 0, e)` carrying an
-exponentially growing "size" `c` and a slowly-moving counter `e`. Every canonical
-state with `e ≥ 1` maps to the next canonical state by a clean macro-step whose
-behaviour depends only on `c mod 3` (writing `c = 3q + r`):
+What does transfer is an implication: `nonhalt_47_imp_nonhalt` below says that if #47
+never halts then neither does this machine.  The phase and macro lemmas are retained
+because that proof needs them on this side.
 
-* `r = 0` : `(0,0,3q,0,e+1)   ⊢⁺ (0,0,5q+1,0,e+2)`  (`c ↦ 5q+1`, `e += 1`)
-* `r = 1` : `(0,0,3q+1,0,e+1) ⊢⁺ (0,0,5q+3,0,e+4)`  (`c ↦ 5q+3`, `e += 3`)
-* `r = 2` : `(0,0,3q+2,0,e+1) ⊢⁺ (0,0,5q+4,0,e)`    (`c ↦ 5q+4`, `e -= 1`)
-
-So `c` is transformed by a "multiply-by-5/3 base-3 odometer" and grows like
-`(5/3)ⁿ`, while `e` accumulates increments `+1 / +3 / -1` selected by the current
-base-3 digit of `c`. The machine HALTS iff it ever reaches `(0,0,c,0,0)`, i.e. iff
-the counter `e` ever hits `0`.
-
-## Why it is a Cryptid
-
-Whether `e` ever reaches `0` is governed by the base-3 digit sequence of an
-exponentially growing orbit, a Collatz-like statement with no elementary
-invariant. Empirically the residues `c mod 3` equidistribute over `{0,1,2}`, so
-`e` has average drift `+1` per macro-step; simulating `10⁵` macro-steps (during
-which `c` grows past `74000` bits) `e` climbs steadily to about `10⁵` and never
-once drops below its initial value `2`. The program therefore most likely does
-NOT halt, but a rigorous non-halting proof would require controlling the base-3
-digit distribution of the orbit, which is intractable, so it is treated as a
-Cryptid.
-
-## What is proven (essentially complete high-level rules)
-
-The lemmas below cover EVERY canonical state (all three residue classes), so they
-simulate the machine canonical-to-canonical for arbitrarily long; the only thing
-left unproven is that the counter `e` stays positive forever.
-
-* `bootstrap` : `c₀ ⊢* (0,0,0,0,2)`, the first canonical state.
-* `macro0` / `macro1` / `macro2` : the canonical → next-canonical macro-steps for
-  `c ≡ 0, 1, 2 (mod 3)` respectively — the complete transition table.
-
-The macro-steps are assembled from the reusable phase lemmas `chainB` (the
-`R2,R3` growth chain), `bdrain` (the `R3,R1,R3` three-step drain super-round) and
-`ddrain` (the `R5` register-transfer drain).
-
-Author: Claude Opus 4.8
-Tokens used: 98176
+Author: Claude Opus 4.8, Claude Opus 5
 -/
 
 namespace Sz23_694_unofficial_10
@@ -144,5 +111,67 @@ theorem macro2 : ∀ q e, (⟨0, 0, 3*q+2, 0, e+1⟩ : Q) [fm]⊢⁺ ⟨0, 0, 5*
   step fm; step fm
   apply stepStar_trans (ddrain ((1+(3*q+2))+2*q+1) 0 e)
   rw [show (0:ℕ)+((1+(3*q+2))+2*q+1) = 5*q+4 from by ring]; finish
+
+/-!
+## Relation to #47
+
+#47 has the same high-level macro table as this machine, over the same canonical family
+with size `S` and counter `C`.  The two differ only in where their bootstraps land: this
+machine's counter starts `1` above #47's at the same size.
+
+Because the counter increment depends on the size alone, that gap of `1` is preserved by
+every macro-step, so #47's counter is always `1` below this machine's.  Hence #47
+running forever forces this machine to run forever — the counter here can never be the
+first to reach `0`.  The converse does not follow, and the two orbits never meet, so this
+is an implication and not an equivalence.
+-/
+
+/-- Machine #47. -/
+abbrev fm47 := Sz23_694_unofficial_47.fm
+
+/-- The start configuration of #47. -/
+abbrev c47₀ := Sz23_694_unofficial_47.c₀
+
+/-- A canonical state of #47 whose counter has hit `0` is dead. -/
+theorem halts47_of_counter_zero : ∀ S, halts fm47 (⟨0, 0, 0, S, 0⟩ : Sz23_694_unofficial_47.Q) := by
+  intro S
+  have h := Sz23_694_unofficial_47.drain5 S 0 0
+  rw [show (0:ℕ)+S = S from by ring] at h
+  exact stepStar_halts h (halted_halts (by rcases S with _ | S <;> rfl))
+
+/-- **If #47 never halts then neither does this machine.** -/
+theorem nonhalt_47_imp_nonhalt : ¬halts fm47 c47₀ → ¬halts fm c₀ := by
+  intro h47
+  have hstart : ¬halts fm47 (⟨0, 0, 0, 1, 1+1⟩ : Sz23_694_unofficial_47.Q) := fun hc ↦
+    h47 (stepStar_halts Sz23_694_unofficial_47.bootstrap hc)
+  apply stepStar_not_halts_not_halts (stepStar_trans bootstrap (stepPlus_stepStar (by
+    have h := macro0 0 1
+    rw [show 3*0 = 0 from by ring, show 1+1 = 2 from by ring,
+        show 5*0+1 = 1 from by ring, show 1+2 = 1+1+1 from by ring] at h
+    exact h)))
+  refine progress_nonhalt
+    (fun q ↦ ∃ m e, q = (⟨0, 0, m, 0, e+1+1⟩ : Q) ∧
+      ¬halts fm47 (⟨0, 0, 0, m, e+1⟩ : Sz23_694_unofficial_47.Q)) ?_ ⟨1, 1, rfl, hstart⟩
+  rintro q ⟨m, e, rfl, hm⟩
+  obtain ⟨t, h0 | h1 | h2 ⟩ : ∃ t, m = 3*t ∨ m = 3*t+1 ∨ m = 3*t+2 := ⟨m/3, by omega⟩
+  · subst h0
+    have hlo := Sz23_694_unofficial_47.macro0 t e
+    rw [show e+2 = e+1+1 from by ring] at hlo
+    have hhi := macro0 t (e+1)
+    rw [show e+1+2 = e+1+1+1 from by ring] at hhi
+    exact ⟨_, ⟨5*t+1, e+1, rfl, fun hc ↦ hm (stepPlus_halts hlo hc)⟩, hhi⟩
+  · subst h1
+    have hlo := Sz23_694_unofficial_47.macro1 t e
+    rw [show e+4 = e+3+1 from by ring] at hlo
+    have hhi := macro1 t (e+1)
+    rw [show e+1+4 = e+3+1+1 from by ring] at hhi
+    exact ⟨_, ⟨5*t+3, e+3, rfl, fun hc ↦ hm (stepPlus_halts hlo hc)⟩, hhi⟩
+  · subst h2
+    rcases e with _ | f
+    · have hz := Sz23_694_unofficial_47.macro2 t 0
+      exact absurd (stepPlus_halts hz (halts47_of_counter_zero (5*t+4))) hm
+    · have hlo := Sz23_694_unofficial_47.macro2 t (f+1)
+      have hhi := macro2 t (f+1+1)
+      exact ⟨_, ⟨5*t+4, f, rfl, fun hc ↦ hm (stepPlus_halts hlo hc)⟩, hhi⟩
 
 end Sz23_694_unofficial_10

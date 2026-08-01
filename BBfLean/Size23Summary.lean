@@ -7,7 +7,7 @@ import BBfLean.Size23.Sz23_694_unofficial_6 -- author: Claude Opus 4.8
 import BBfLean.Size23.Sz23_694_unofficial_7 -- author: Claude Opus 4.8
 import BBfLean.Size23.Sz23_694_unofficial_8 -- author: Claude Opus 4.8
 import BBfLean.Size23.Sz23_694_unofficial_9 -- author: Claude Opus 4.8
-import BBfLean.Size23.Sz23_694_unofficial_10 -- author: Claude Opus 4.8
+import BBfLean.Size23.Sz23_694_unofficial_10 -- author: Claude Opus 5
 import BBfLean.Size23.Sz23_694_unofficial_11 -- author: Claude Opus 4.8
 import BBfLean.Size23.Sz23_694_unofficial_12 -- author: Claude Opus 4.8
 import BBfLean.Size23.Sz23_694_unofficial_13 -- author: Claude Opus 4.8
@@ -22,7 +22,7 @@ import BBfLean.Size23.Sz23_694_unofficial_21 -- author: Claude Opus 4.8
 import BBfLean.Size23.Sz23_694_unofficial_22 -- author: Claude Opus 4.8
 import BBfLean.Size23.Sz23_694_unofficial_23 -- author: Claude Opus 4.8
 import BBfLean.Size23.Sz23_694_unofficial_24 -- author: Claude Opus 4.8
-import BBfLean.Size23.Sz23_694_unofficial_25 -- author: Claude Opus 4.8
+import BBfLean.Size23.Sz23_694_unofficial_25 -- author: Claude Opus 5
 import BBfLean.Size23.Sz23_694_unofficial_26 -- author: Claude Opus 4.8
 import BBfLean.Size23.Sz23_694_unofficial_27 -- author: Claude Opus 4.8
 import BBfLean.Size23.Sz23_694_unofficial_28 -- author: Claude Opus 4.8
@@ -49,7 +49,7 @@ import BBfLean.Size23.Sz23_694_unofficial_48 -- author: Claude Opus 4.8
 import BBfLean.Size23.Sz23_694_unofficial_49 -- author: Claude Opus 4.8
 import BBfLean.Size23.Sz23_694_unofficial_50 -- author: Claude Opus 4.8
 import BBfLean.Size23.Sz23_694_unofficial_51 -- author: Claude Opus 4.8
-import BBfLean.Size23.Sz23_694_unofficial_52 -- author: Claude Opus 4.8
+import BBfLean.Size23.Sz23_694_unofficial_52 -- author: Claude Opus 5
 import BBfLean.Size23.Sz23_694_unofficial_53 -- author: Claude Opus 4.8
 import BBfLean.Size23.Sz23_694_unofficial_54 -- author: Claude Opus 4.8
 import BBfLean.Size23.Sz23_694_unofficial_55 -- author: Claude Opus 4.8
@@ -69,11 +69,11 @@ import BBfLean.Size23.Sz23_694_unofficial_68 -- author: Claude Opus 4.8
 import BBfLean.Size23.Sz23_694_unofficial_69 -- author: Claude Opus 4.8
 import BBfLean.Size23.Sz23_694_unofficial_70 -- author: Claude Opus 4.8
 import BBfLean.Size23.Sz23_694_unofficial_71 -- author: Claude Opus 4.8
-import BBfLean.Size23.Sz23_694_unofficial_72 -- author: Claude Opus 4.8
+import BBfLean.Size23.Sz23_694_unofficial_72 -- author: Claude Opus 5
 import BBfLean.Size23.Sz23_694_unofficial_73 -- author: Claude Opus 4.8
 import BBfLean.Size23.Sz23_694_unofficial_74 -- author: Claude Opus 4.8
 import BBfLean.Size23.Sz23_694_unofficial_75 -- author: Claude Opus 4.8
-import BBfLean.Size23.Sz23_694_unofficial_76 -- author: Claude Opus 4.8
+import BBfLean.Size23.Sz23_694_unofficial_76 -- author: Claude Opus 5
 import BBfLean.Size23.Sz23_694_unofficial_77 -- author: Claude Opus 4.8
 import BBfLean.Size23.Sz23_694_unofficial_78 -- author: Claude Opus 4.8
 import BBfLean.Size23.Sz23_694_unofficial_79 -- author: Claude Opus 4.8
@@ -150,16 +150,16 @@ import BBfLean.Size23.Sz23_694_unofficial_149 -- author: Claude Opus 4.8
 import BBfLean.Size23.Sz23_694_unofficial_150 -- author: Claude Opus 4.8
 import BBfLean.Size23.Sz23_694_unofficial_151 -- author: Claude Opus 4.8
 import BBfLean.Size23.Sz23_694_unofficial_152 -- author: Claude Opus 4.8
-import BBfLean.Size23.Sz23_694_unofficial_153 -- author: Claude Opus 4.8
-import BBfLean.Size23.Sz23_694_unofficial_154 -- author: Claude Opus 4.8
+import BBfLean.Size23.Sz23_694_unofficial_153 -- author: Claude Opus 5
+import BBfLean.Size23.Sz23_694_unofficial_154 -- author: Claude Opus 5
 import BBfLean.Size23.Sz23_694_unofficial_155 -- author: Claude Opus 4.8
-import BBfLean.Size23.Sz23_694_unofficial_156 -- author: Claude Opus 4.8
-import BBfLean.Size23.Sz23_694_unofficial_157 -- author: Claude Opus 4.8
-import BBfLean.Size23.Sz23_694_unofficial_158 -- author: Claude Opus 4.8
+import BBfLean.Size23.Sz23_694_unofficial_156 -- author: Claude Opus 5
+import BBfLean.Size23.Sz23_694_unofficial_157 -- author: Claude Opus 5
+import BBfLean.Size23.Sz23_694_unofficial_158 -- author: Claude Opus 5
 import BBfLean.Size23.Sz23_694_unofficial_159 -- author: Claude Opus 4.8
-import BBfLean.Size23.Sz23_694_unofficial_160 -- author: Claude Opus 4.8
-import BBfLean.Size23.Sz23_694_unofficial_161 -- author: Claude Opus 4.8
-import BBfLean.Size23.Sz23_694_unofficial_162 -- author: Claude Opus 4.8
+import BBfLean.Size23.Sz23_694_unofficial_160 -- author: Claude Opus 5
+import BBfLean.Size23.Sz23_694_unofficial_161 -- author: Claude Opus 5
+import BBfLean.Size23.Sz23_694_unofficial_162 -- author: Claude Opus 5
 import BBfLean.Size23.Sz23_694_unofficial_163 -- author: Claude Opus 4.8
 import BBfLean.Size23.Sz23_694_unofficial_164 -- author: Claude Opus 4.8
 import BBfLean.Size23.Sz23_694_unofficial_165 -- author: Claude Opus 4.8
@@ -206,8 +206,8 @@ import BBfLean.Size23.Sz23_694_unofficial_205 -- author: Claude Opus 4.8
 import BBfLean.Size23.Sz23_694_unofficial_206 -- author: Claude Opus 4.8
 import BBfLean.Size23.Sz23_694_unofficial_207 -- author: Claude Opus 4.8
 import BBfLean.Size23.Sz23_694_unofficial_208 -- author: Claude Opus 4.8
-import BBfLean.Size23.Sz23_694_unofficial_209 -- author: Claude Opus 4.8
-import BBfLean.Size23.Sz23_694_unofficial_210 -- author: Claude Opus 4.8
+import BBfLean.Size23.Sz23_694_unofficial_209 -- author: Claude Opus 5
+import BBfLean.Size23.Sz23_694_unofficial_210 -- author: Claude Opus 5
 import BBfLean.Size23.Sz23_694_unofficial_211 -- author: Claude Opus 4.8
 import BBfLean.Size23.Sz23_694_unofficial_212 -- author: Claude Opus 4.8
 import BBfLean.Size23.Sz23_694_unofficial_213 -- author: Claude Opus 4.8
@@ -216,9 +216,9 @@ import BBfLean.Size23.Sz23_694_unofficial_215 -- author: Claude Opus 5
 import BBfLean.Size23.Sz23_694_unofficial_216 -- author: Claude Opus 5
 import BBfLean.Size23.Sz23_694_unofficial_217 -- author: Claude Opus 4.8
 import BBfLean.Size23.Sz23_694_unofficial_218 -- author: Claude Opus 4.8
-import BBfLean.Size23.Sz23_694_unofficial_219 -- author: Claude Opus 4.8
+import BBfLean.Size23.Sz23_694_unofficial_219 -- author: Claude Opus 5
 import BBfLean.Size23.Sz23_694_unofficial_220 -- author: Claude Opus 4.8
-import BBfLean.Size23.Sz23_694_unofficial_221 -- author: Claude Opus 4.8
+import BBfLean.Size23.Sz23_694_unofficial_221 -- author: Claude Opus 5
 import BBfLean.Size23.Sz23_694_unofficial_222 -- author: Claude Opus 4.8
 import BBfLean.Size23.Sz23_694_unofficial_223 -- author: Claude Opus 4.8
 import BBfLean.Size23.Sz23_694_unofficial_224 -- author: Claude Opus 4.8
@@ -244,7 +244,7 @@ import BBfLean.Size23.Sz23_694_unofficial_243 -- author: Claude Opus 4.8
 import BBfLean.Size23.Sz23_694_unofficial_244 -- author: Claude Opus 4.8
 import BBfLean.Size23.Sz23_694_unofficial_245 -- author: Claude Opus 4.8
 import BBfLean.Size23.Sz23_694_unofficial_246 -- author: Claude Opus 4.8
-import BBfLean.Size23.Sz23_694_unofficial_247 -- author: Claude Opus 4.8
+import BBfLean.Size23.Sz23_694_unofficial_247 -- author: Claude Opus 5
 import BBfLean.Size23.Sz23_694_unofficial_248 -- author: Claude Opus 4.8
 import BBfLean.Size23.Sz23_694_unofficial_249 -- author: Claude Opus 4.8
 import BBfLean.Size23.Sz23_694_unofficial_250 -- author: Claude Opus 4.8
@@ -270,13 +270,13 @@ import BBfLean.Size23.Sz23_694_unofficial_269 -- author: Claude Opus 4.8
 import BBfLean.Size23.Sz23_694_unofficial_270 -- author: Claude Opus 4.8
 import BBfLean.Size23.Sz23_694_unofficial_271 -- author: Claude Opus 4.8
 import BBfLean.Size23.Sz23_694_unofficial_272 -- author: Claude Opus 4.8
-import BBfLean.Size23.Sz23_694_unofficial_273 -- author: Claude Opus 4.8
-import BBfLean.Size23.Sz23_694_unofficial_274 -- author: Claude Opus 4.8
+import BBfLean.Size23.Sz23_694_unofficial_273 -- author: Claude Opus 5
+import BBfLean.Size23.Sz23_694_unofficial_274 -- author: Claude Opus 5
 import BBfLean.Size23.Sz23_694_unofficial_275 -- author: Claude Opus 4.8
-import BBfLean.Size23.Sz23_694_unofficial_276 -- author: Claude Opus 4.8
-import BBfLean.Size23.Sz23_694_unofficial_277 -- author: Claude Opus 4.8
-import BBfLean.Size23.Sz23_694_unofficial_278 -- author: Claude Opus 4.8
-import BBfLean.Size23.Sz23_694_unofficial_279 -- author: Claude Opus 4.8
+import BBfLean.Size23.Sz23_694_unofficial_276 -- author: Claude Opus 5
+import BBfLean.Size23.Sz23_694_unofficial_277 -- author: Claude Opus 5
+import BBfLean.Size23.Sz23_694_unofficial_278 -- author: Claude Opus 5
+import BBfLean.Size23.Sz23_694_unofficial_279 -- author: Claude Opus 5
 import BBfLean.Size23.Sz23_694_unofficial_280 -- author: Claude Opus 4.8
 import BBfLean.Size23.Sz23_694_unofficial_281 -- author: Claude Opus 4.8
 import BBfLean.Size23.Sz23_694_unofficial_282 -- author: Claude Opus 4.8
@@ -302,7 +302,7 @@ import BBfLean.Size23.Sz23_694_unofficial_301 -- author: Claude Opus 4.8
 import BBfLean.Size23.Sz23_694_unofficial_302 -- author: Claude Opus 4.8
 import BBfLean.Size23.Sz23_694_unofficial_303 -- author: Claude Opus 4.8
 import BBfLean.Size23.Sz23_694_unofficial_304 -- author: Claude Opus 4.8
-import BBfLean.Size23.Sz23_694_unofficial_305 -- author: Claude Opus 4.8
+import BBfLean.Size23.Sz23_694_unofficial_305 -- author: Claude Opus 5
 import BBfLean.Size23.Sz23_694_unofficial_306 -- author: Claude Opus 5
 import BBfLean.Size23.Sz23_694_unofficial_307 -- author: Claude Opus 4.8
 import BBfLean.Size23.Sz23_694_unofficial_308 -- author: Claude Opus 4.8
@@ -312,16 +312,16 @@ import BBfLean.Size23.Sz23_694_unofficial_311 -- author: Claude Opus 4.8
 import BBfLean.Size23.Sz23_694_unofficial_312 -- author: Claude Opus 4.8
 import BBfLean.Size23.Sz23_694_unofficial_313 -- author: Claude Opus 4.8
 import BBfLean.Size23.Sz23_694_unofficial_314 -- author: Claude Opus 4.8
-import BBfLean.Size23.Sz23_694_unofficial_315 -- author: Claude Opus 4.8
-import BBfLean.Size23.Sz23_694_unofficial_316 -- author: Claude Opus 4.8
+import BBfLean.Size23.Sz23_694_unofficial_315 -- author: Claude Opus 5
+import BBfLean.Size23.Sz23_694_unofficial_316 -- author: Claude Opus 5
 import BBfLean.Size23.Sz23_694_unofficial_317 -- author: Claude Opus 4.8
-import BBfLean.Size23.Sz23_694_unofficial_318 -- author: Claude Opus 4.8
+import BBfLean.Size23.Sz23_694_unofficial_318 -- author: Claude Opus 5
 import BBfLean.Size23.Sz23_694_unofficial_319 -- author: Claude Opus 4.8
-import BBfLean.Size23.Sz23_694_unofficial_320 -- author: Claude Opus 4.8
-import BBfLean.Size23.Sz23_694_unofficial_321 -- author: Claude Opus 4.8
-import BBfLean.Size23.Sz23_694_unofficial_322 -- author: Claude Opus 4.8
+import BBfLean.Size23.Sz23_694_unofficial_320 -- author: Claude Opus 5
+import BBfLean.Size23.Sz23_694_unofficial_321 -- author: Claude Opus 5
+import BBfLean.Size23.Sz23_694_unofficial_322 -- author: Claude Opus 5
 import BBfLean.Size23.Sz23_694_unofficial_323 -- author: Claude Opus 4.8
-import BBfLean.Size23.Sz23_694_unofficial_324 -- author: Claude Opus 4.8
+import BBfLean.Size23.Sz23_694_unofficial_324 -- author: Claude Opus 5
 import BBfLean.Size23.Sz23_694_unofficial_325 -- author: Claude Opus 5
 import BBfLean.Size23.Sz23_694_unofficial_326 -- author: Claude Opus 4.8
 import BBfLean.Size23.Sz23_694_unofficial_327 -- author: Claude Opus 4.8
@@ -356,14 +356,14 @@ import BBfLean.Size23.Sz23_694_unofficial_355 -- author: Claude Opus 4.8
 import BBfLean.Size23.Sz23_694_unofficial_356 -- author: Claude Opus 4.8
 import BBfLean.Size23.Sz23_694_unofficial_357 -- author: Claude Opus 4.8
 import BBfLean.Size23.Sz23_694_unofficial_358 -- author: Claude Opus 4.8
-import BBfLean.Size23.Sz23_694_unofficial_359 -- author: Claude Opus 4.8
-import BBfLean.Size23.Sz23_694_unofficial_360 -- author: Claude Opus 4.8
-import BBfLean.Size23.Sz23_694_unofficial_361 -- author: Claude Opus 4.8
-import BBfLean.Size23.Sz23_694_unofficial_362 -- author: Claude Opus 4.8
-import BBfLean.Size23.Sz23_694_unofficial_363 -- author: Claude Opus 4.8
-import BBfLean.Size23.Sz23_694_unofficial_364 -- author: Claude Opus 4.8
-import BBfLean.Size23.Sz23_694_unofficial_365 -- author: Claude Opus 4.8
-import BBfLean.Size23.Sz23_694_unofficial_366 -- author: Claude Opus 4.8
+import BBfLean.Size23.Sz23_694_unofficial_359 -- author: Claude Opus 5
+import BBfLean.Size23.Sz23_694_unofficial_360 -- author: Claude Opus 5
+import BBfLean.Size23.Sz23_694_unofficial_361 -- author: Claude Opus 5
+import BBfLean.Size23.Sz23_694_unofficial_362 -- author: Claude Opus 5
+import BBfLean.Size23.Sz23_694_unofficial_363 -- author: Claude Opus 5
+import BBfLean.Size23.Sz23_694_unofficial_364 -- author: Claude Opus 5
+import BBfLean.Size23.Sz23_694_unofficial_365 -- author: Claude Opus 5
+import BBfLean.Size23.Sz23_694_unofficial_366 -- author: Claude Opus 5
 import BBfLean.Size23.Sz23_694_unofficial_367 -- author: Claude Opus 5
 import BBfLean.Size23.Sz23_694_unofficial_368 -- author: Claude Opus 5
 import BBfLean.Size23.Sz23_694_unofficial_369 -- author: Claude Opus 4.8
@@ -457,16 +457,16 @@ import BBfLean.Size23.Sz23_694_unofficial_456 -- author: Claude Opus 4.8
 import BBfLean.Size23.Sz23_694_unofficial_457 -- author: Claude Opus 4.8
 import BBfLean.Size23.Sz23_694_unofficial_458 -- author: Claude Opus 4.8
 import BBfLean.Size23.Sz23_694_unofficial_459 -- author: Claude Opus 4.8
-import BBfLean.Size23.Sz23_694_unofficial_460 -- author: Claude Opus 4.8
-import BBfLean.Size23.Sz23_694_unofficial_461 -- author: Claude Opus 4.8
-import BBfLean.Size23.Sz23_694_unofficial_462 -- author: Claude Opus 4.8
-import BBfLean.Size23.Sz23_694_unofficial_463 -- author: Claude Opus 4.8
+import BBfLean.Size23.Sz23_694_unofficial_460 -- author: Claude Opus 5
+import BBfLean.Size23.Sz23_694_unofficial_461 -- author: Claude Opus 5
+import BBfLean.Size23.Sz23_694_unofficial_462 -- author: Claude Opus 5
+import BBfLean.Size23.Sz23_694_unofficial_463 -- author: Claude Opus 5
 import BBfLean.Size23.Sz23_694_unofficial_464 -- author: Claude Opus 4.8
-import BBfLean.Size23.Sz23_694_unofficial_465 -- author: Claude Opus 4.8
-import BBfLean.Size23.Sz23_694_unofficial_466 -- author: Claude Opus 4.8
-import BBfLean.Size23.Sz23_694_unofficial_467 -- author: Claude Opus 4.8
+import BBfLean.Size23.Sz23_694_unofficial_465 -- author: Claude Opus 5
+import BBfLean.Size23.Sz23_694_unofficial_466 -- author: Claude Opus 5
+import BBfLean.Size23.Sz23_694_unofficial_467 -- author: Claude Opus 5
 import BBfLean.Size23.Sz23_694_unofficial_468 -- author: Claude Opus 4.8
-import BBfLean.Size23.Sz23_694_unofficial_469 -- author: Claude Opus 4.8
+import BBfLean.Size23.Sz23_694_unofficial_469 -- author: Claude Opus 5
 import BBfLean.Size23.Sz23_694_unofficial_470 -- author: Claude Opus 5
 import BBfLean.Size23.Sz23_694_unofficial_471 -- author: Claude Opus 5
 import BBfLean.Size23.Sz23_694_unofficial_472 -- author: Claude Opus 5
@@ -549,12 +549,12 @@ import BBfLean.Size23.Sz23_694_unofficial_548 -- author: Claude Opus 4.8
 import BBfLean.Size23.Sz23_694_unofficial_549 -- author: Claude Opus 4.8
 import BBfLean.Size23.Sz23_694_unofficial_550 -- author: Claude Opus 4.8
 import BBfLean.Size23.Sz23_694_unofficial_551 -- author: Claude Opus 4.8
-import BBfLean.Size23.Sz23_694_unofficial_552 -- author: Claude Opus 4.8
-import BBfLean.Size23.Sz23_694_unofficial_553 -- author: Claude Opus 4.8
-import BBfLean.Size23.Sz23_694_unofficial_554 -- author: Claude Opus 4.8
-import BBfLean.Size23.Sz23_694_unofficial_555 -- author: Claude Opus 4.8
-import BBfLean.Size23.Sz23_694_unofficial_556 -- author: Claude Opus 4.8
-import BBfLean.Size23.Sz23_694_unofficial_557 -- author: Claude Opus 4.8
+import BBfLean.Size23.Sz23_694_unofficial_552 -- author: Claude Opus 5
+import BBfLean.Size23.Sz23_694_unofficial_553 -- author: Claude Opus 5
+import BBfLean.Size23.Sz23_694_unofficial_554 -- author: Claude Opus 5
+import BBfLean.Size23.Sz23_694_unofficial_555 -- author: Claude Opus 5
+import BBfLean.Size23.Sz23_694_unofficial_556 -- author: Claude Opus 5
+import BBfLean.Size23.Sz23_694_unofficial_557 -- author: Claude Opus 5
 import BBfLean.Size23.Sz23_694_unofficial_558 -- author: Claude Opus 4.8
 import BBfLean.Size23.Sz23_694_unofficial_559 -- author: Claude Opus 4.8
 import BBfLean.Size23.Sz23_694_unofficial_560 -- author: Claude Opus 4.8
@@ -583,24 +583,24 @@ import BBfLean.Size23.Sz23_694_unofficial_582 -- author: Claude Opus 4.8
 import BBfLean.Size23.Sz23_694_unofficial_583 -- author: Claude Opus 4.8
 import BBfLean.Size23.Sz23_694_unofficial_584 -- author: Claude Opus 4.8
 import BBfLean.Size23.Sz23_694_unofficial_585 -- author: Claude Opus 4.8
-import BBfLean.Size23.Sz23_694_unofficial_586 -- author: Claude Opus 4.8
-import BBfLean.Size23.Sz23_694_unofficial_587 -- author: Claude Opus 4.8
-import BBfLean.Size23.Sz23_694_unofficial_588 -- author: Claude Opus 4.8
-import BBfLean.Size23.Sz23_694_unofficial_589 -- author: Claude Opus 4.8
+import BBfLean.Size23.Sz23_694_unofficial_586 -- author: Claude Opus 5
+import BBfLean.Size23.Sz23_694_unofficial_587 -- author: Claude Opus 5
+import BBfLean.Size23.Sz23_694_unofficial_588 -- author: Claude Opus 5
+import BBfLean.Size23.Sz23_694_unofficial_589 -- author: Claude Opus 5
 import BBfLean.Size23.Sz23_694_unofficial_590 -- author: Claude Opus 5
 import BBfLean.Size23.Sz23_694_unofficial_591 -- author: Claude Opus 4.8
-import BBfLean.Size23.Sz23_694_unofficial_592 -- author: Claude Opus 4.8
-import BBfLean.Size23.Sz23_694_unofficial_593 -- author: Claude Opus 4.8
+import BBfLean.Size23.Sz23_694_unofficial_592 -- author: Claude Opus 5
+import BBfLean.Size23.Sz23_694_unofficial_593 -- author: Claude Opus 5
 import BBfLean.Size23.Sz23_694_unofficial_594 -- author: Claude Opus 4.8
 import BBfLean.Size23.Sz23_694_unofficial_595 -- author: Claude Opus 4.8
 import BBfLean.Size23.Sz23_694_unofficial_596 -- author: Claude Opus 4.8
 import BBfLean.Size23.Sz23_694_unofficial_597 -- author: Claude Opus 4.8
 import BBfLean.Size23.Sz23_694_unofficial_598 -- author: Claude Opus 4.8
 import BBfLean.Size23.Sz23_694_unofficial_599 -- author: Claude Opus 4.8
-import BBfLean.Size23.Sz23_694_unofficial_600 -- author: Claude Opus 4.8
-import BBfLean.Size23.Sz23_694_unofficial_601 -- author: Claude Opus 4.8
-import BBfLean.Size23.Sz23_694_unofficial_602 -- author: Claude Opus 4.8
-import BBfLean.Size23.Sz23_694_unofficial_603 -- author: Claude Opus 4.8
+import BBfLean.Size23.Sz23_694_unofficial_600 -- author: Claude Opus 5
+import BBfLean.Size23.Sz23_694_unofficial_601 -- author: Claude Opus 5
+import BBfLean.Size23.Sz23_694_unofficial_602 -- author: Claude Opus 5
+import BBfLean.Size23.Sz23_694_unofficial_603 -- author: Claude Opus 5
 import BBfLean.Size23.Sz23_694_unofficial_604 -- author: Claude Opus 5
 import BBfLean.Size23.Sz23_694_unofficial_605 -- author: Claude Opus 4.8
 import BBfLean.Size23.Sz23_694_unofficial_606 -- author: Claude Opus 4.8
@@ -639,23 +639,23 @@ import BBfLean.Size23.Sz23_694_unofficial_638 -- author: Claude Opus 4.8
 import BBfLean.Size23.Sz23_694_unofficial_639 -- author: Claude Opus 4.8
 import BBfLean.Size23.Sz23_694_unofficial_640 -- author: Claude Opus 4.8
 import BBfLean.Size23.Sz23_694_unofficial_641 -- author: Claude Opus 4.8
-import BBfLean.Size23.Sz23_694_unofficial_642 -- author: Claude Opus 4.8
-import BBfLean.Size23.Sz23_694_unofficial_643 -- author: Claude Opus 4.8
+import BBfLean.Size23.Sz23_694_unofficial_642 -- author: Claude Opus 5
+import BBfLean.Size23.Sz23_694_unofficial_643 -- author: Claude Opus 5
 import BBfLean.Size23.Sz23_694_unofficial_644 -- author: Claude Opus 5
 import BBfLean.Size23.Sz23_694_unofficial_645 -- author: Claude Opus 4.8
 import BBfLean.Size23.Sz23_694_unofficial_646 -- author: Claude Opus 4.8
 import BBfLean.Size23.Sz23_694_unofficial_647 -- author: Claude Opus 4.8
-import BBfLean.Size23.Sz23_694_unofficial_648 -- author: Claude Opus 4.8
+import BBfLean.Size23.Sz23_694_unofficial_648 -- author: Claude Opus 5
 import BBfLean.Size23.Sz23_694_unofficial_649 -- author: Claude Opus 4.8
-import BBfLean.Size23.Sz23_694_unofficial_650 -- author: Claude Opus 4.8
-import BBfLean.Size23.Sz23_694_unofficial_651 -- author: Claude Opus 4.8
+import BBfLean.Size23.Sz23_694_unofficial_650 -- author: Claude Opus 5
+import BBfLean.Size23.Sz23_694_unofficial_651 -- author: Claude Opus 5
 import BBfLean.Size23.Sz23_694_unofficial_652 -- author: Claude Opus 4.8
 import BBfLean.Size23.Sz23_694_unofficial_653 -- author: Claude Opus 4.8
 import BBfLean.Size23.Sz23_694_unofficial_654 -- author: Claude Opus 4.8
 import BBfLean.Size23.Sz23_694_unofficial_655 -- author: Claude Opus 4.8
-import BBfLean.Size23.Sz23_694_unofficial_656 -- author: Claude Opus 4.8
-import BBfLean.Size23.Sz23_694_unofficial_657 -- author: Claude Opus 4.8
-import BBfLean.Size23.Sz23_694_unofficial_658 -- author: Claude Opus 4.8
+import BBfLean.Size23.Sz23_694_unofficial_656 -- author: Claude Opus 5
+import BBfLean.Size23.Sz23_694_unofficial_657 -- author: Claude Opus 5
+import BBfLean.Size23.Sz23_694_unofficial_658 -- author: Claude Opus 5
 import BBfLean.Size23.Sz23_694_unofficial_659 -- author: Claude Opus 5
 import BBfLean.Size23.Sz23_694_unofficial_660 -- author: Claude Opus 4.8
 import BBfLean.Size23.Sz23_694_unofficial_661 -- author: Claude Opus 4.8
@@ -698,9 +698,22 @@ import BBfLean.Size23.Sz23_694_unofficial_694 -- author: Claude Opus 4.8
 
 Summary of all proofs in `Size23`.
 This file provides extra confidence that the FMs are properly stated.
+
+This file has 21 remaining `sorry`s. See `CLAUDE_SZ23_21.md` for more details.
 -/
 
 /- TODO: State all the cryptids. -/
+
+-- A restatement of `nonhalt47`, so that `nonhalt10` can access it.
+-- TODO: Restate this as a cryptid, using higher-level rules.
+theorem nonhalt47b : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
+  | ⟨a+1, b+2, c, d, e⟩ => some ⟨a, b, c, d, e⟩
+  | ⟨a, b+1, c+1, d, e⟩ => some ⟨a+2, b, c, d, e⟩
+  | ⟨a+1, b, c, d, e⟩ => some ⟨a, b+1, c, d+1, e⟩
+  | ⟨a, b+1, c, d, e⟩ => some ⟨a, b, c, d, e+2⟩
+  | ⟨a, b, c, d+1, e⟩ => some ⟨a, b, c+1, d, e⟩
+  | ⟨a, b, c, d, e+1⟩ => some ⟨a+1, b, c, d, e⟩
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := sorry -- Sz23_694_unofficial_47.nonhalt
 
 /- All nonhalt theorems. -/
 
@@ -788,7 +801,7 @@ theorem nonhalt10 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ ma
   | ⟨a+1, b, c, d, e⟩ => some ⟨a, b, c, d, e+2⟩
   | ⟨a, b, c, d+1, e⟩ => some ⟨a, b, c+1, d, e⟩
   | ⟨a, b, c, d, e+1⟩ => some ⟨a, b+1, c, d, e⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := sorry -- Sz23_694_unofficial_10.nonhalt
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_10.nonhalt_47_imp_nonhalt nonhalt47b
 
 theorem nonhalt11 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a, b+3, c+1, d, e⟩ => some ⟨a, b, c, d, e⟩
@@ -913,7 +926,7 @@ theorem nonhalt25 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ ma
   | ⟨a, b, c, d+1, e+1⟩ => some ⟨a, b+3, c, d, e⟩
   | ⟨a, b, c, d+2, e⟩ => some ⟨a+1, b, c+1, d, e⟩
   | ⟨a+1, b, c, d, e⟩ => some ⟨a, b+1, c, d, e+1⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := sorry -- Sz23_694_unofficial_25.nonhalt
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_25.halts_iff_17.not.2 nonhalt17
 
 theorem nonhalt26 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a, b+1, c+1, d, e⟩ => some ⟨a, b, c, d, e⟩
@@ -1102,7 +1115,7 @@ theorem nonhalt47 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ ma
   | ⟨a, b+1, c, d, e⟩ => some ⟨a, b, c, d, e+2⟩
   | ⟨a, b, c, d+1, e⟩ => some ⟨a, b, c+1, d, e⟩
   | ⟨a, b, c, d, e+1⟩ => some ⟨a+1, b, c, d, e⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := sorry -- Sz23_694_unofficial_47.nonhalt
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := nonhalt47b
 
 theorem nonhalt48 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a+1, b+2, c, d, e⟩ => some ⟨a, b, c, d, e⟩
@@ -1146,7 +1159,7 @@ theorem nonhalt52 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ ma
   | ⟨a+1, b, c, d, e⟩ => some ⟨a, b, c, d, e+1⟩
   | ⟨a, b, c, d+1, e⟩ => some ⟨a, b, c+1, d, e⟩
   | ⟨a, b, c, d, e+1⟩ => some ⟨a, b+1, c, d, e⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := sorry -- Sz23_694_unofficial_52.nonhalt
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_52.halts_iff_11.not.2 nonhalt11
 
 theorem nonhalt53 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a+1, b+3, c+1, d⟩ => some ⟨a, b, c, d⟩
@@ -1310,7 +1323,7 @@ theorem nonhalt72 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ ma
   | ⟨a, b+1, c, d, e⟩ => some ⟨a+2, b, c, d, e⟩
   | ⟨a, b, c, d, e+1⟩ => some ⟨a, b, c, d+1, e⟩
   | ⟨a+1, b, c, d, e⟩ => some ⟨a, b, c+1, d, e⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := sorry -- Sz23_694_unofficial_72.nonhalt
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_72.halts_iff_47.not.2 nonhalt47
 
 theorem nonhalt73 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a, b+2, c+1, d, e⟩ => some ⟨a, b, c, d, e⟩
@@ -1343,7 +1356,7 @@ theorem nonhalt76 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ ma
   | ⟨a, b+1, c, d, e⟩ => some ⟨a, b, c, d, e+1⟩
   | ⟨a, b, c, d+1, e⟩ => some ⟨a, b, c+1, d, e⟩
   | ⟨a, b, c, d, e+1⟩ => some ⟨a+1, b, c, d, e⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := sorry -- Sz23_694_unofficial_76.nonhalt
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_76.halts_iff_11.not.2 nonhalt11
 
 theorem nonhalt77 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a+1, b+3, c, d, e⟩ => some ⟨a, b, c, d, e⟩
@@ -1990,7 +2003,7 @@ theorem nonhalt153 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ m
   | ⟨a, b+1, c, d, e⟩ => some ⟨a, b, c, d, e+1⟩
   | ⟨a, b, c, d+1, e⟩ => some ⟨a, b, c+1, d, e⟩
   | ⟨a, b, c, d, e+1⟩ => some ⟨a+1, b, c, d, e⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := sorry -- Sz23_694_unofficial_153.nonhalt
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_153.halts_iff_151.not.2 nonhalt151
 
 theorem nonhalt154 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a, b+1, c+1, d, e⟩ => some ⟨a+1, b, c, d+1, e⟩
@@ -1999,7 +2012,7 @@ theorem nonhalt154 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ m
   | ⟨a, b+1, c, d, e⟩ => some ⟨a, b, c, d, e+1⟩
   | ⟨a, b, c, d+1, e⟩ => some ⟨a, b, c+1, d, e⟩
   | ⟨a, b, c, d, e+1⟩ => some ⟨a, b+1, c, d, e⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := sorry -- Sz23_694_unofficial_154.nonhalt
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_154.halts_iff_152.not.2 nonhalt152
 
 theorem nonhalt155 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a, b+1, c+1, d, e⟩ => some ⟨a+1, b, c, d+1, e⟩
@@ -2017,7 +2030,7 @@ theorem nonhalt156 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ m
   | ⟨a+1, b, c, d, e⟩ => some ⟨a, b+2, c, d+1, e⟩
   | ⟨a, b, c, d+1, e⟩ => some ⟨a, b, c+1, d, e⟩
   | ⟨a, b, c, d, e+1⟩ => some ⟨a, b+1, c, d, e⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := sorry -- Sz23_694_unofficial_156.nonhalt
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_156.nonhalt_77_imp_nonhalt nonhalt77
 
 theorem nonhalt157 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a, b+1, c+1, d, e⟩ => some ⟨a+1, b, c, d+1, e⟩
@@ -2026,7 +2039,7 @@ theorem nonhalt157 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ m
   | ⟨a, b+1, c, d, e⟩ => some ⟨a, b, c, d, e+1⟩
   | ⟨a, b, c, d+1, e⟩ => some ⟨a, b, c+1, d, e⟩
   | ⟨a, b, c, d, e+1⟩ => some ⟨a+1, b, c, d, e⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := sorry -- Sz23_694_unofficial_157.nonhalt
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_157.halts_iff_155.not.2 nonhalt155
 
 theorem nonhalt158 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a, b+1, c+1, d, e⟩ => some ⟨a+1, b, c, d+1, e⟩
@@ -2035,7 +2048,7 @@ theorem nonhalt158 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ m
   | ⟨a, b+1, c, d, e⟩ => some ⟨a, b, c, d, e+1⟩
   | ⟨a, b, c, d+1, e⟩ => some ⟨a, b, c+1, d, e⟩
   | ⟨a, b, c, d, e+1⟩ => some ⟨a, b+1, c, d, e⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := sorry -- Sz23_694_unofficial_158.nonhalt
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_158.halts_iff_156.not.2 nonhalt156
 
 theorem nonhalt159 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a, b+1, c+1, d, e⟩ => some ⟨a+1, b, c, d+1, e⟩
@@ -2053,7 +2066,7 @@ theorem nonhalt160 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ m
   | ⟨a+1, b, c, d, e⟩ => some ⟨a, b+2, c, d+1, e⟩
   | ⟨a, b, c, d+1, e⟩ => some ⟨a, b, c+1, d, e⟩
   | ⟨a, b, c, d, e+1⟩ => some ⟨a, b+1, c, d, e⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := sorry -- Sz23_694_unofficial_160.nonhalt
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_160.nonhalt_48_imp_nonhalt nonhalt48
 
 theorem nonhalt161 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a, b+1, c+1, d, e⟩ => some ⟨a+1, b, c, d+1, e⟩
@@ -2062,7 +2075,7 @@ theorem nonhalt161 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ m
   | ⟨a, b+1, c, d, e⟩ => some ⟨a, b, c, d, e+2⟩
   | ⟨a, b, c, d+1, e⟩ => some ⟨a, b, c+1, d, e⟩
   | ⟨a, b, c, d, e+1⟩ => some ⟨a+1, b, c, d, e⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := sorry -- Sz23_694_unofficial_161.nonhalt
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_161.halts_iff_159.not.2 nonhalt159
 
 theorem nonhalt162 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a, b+1, c+1, d, e⟩ => some ⟨a+1, b, c, d+1, e⟩
@@ -2071,7 +2084,7 @@ theorem nonhalt162 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ m
   | ⟨a, b+1, c, d, e⟩ => some ⟨a, b, c, d, e+2⟩
   | ⟨a, b, c, d+1, e⟩ => some ⟨a, b, c+1, d, e⟩
   | ⟨a, b, c, d, e+1⟩ => some ⟨a, b+1, c, d, e⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := sorry -- Sz23_694_unofficial_162.nonhalt
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_162.halts_iff_160.not.2 nonhalt160
 
 theorem nonhalt163 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a, b+1, c+1, d, e⟩ => some ⟨a+1, b, c, d+1, e⟩
@@ -2452,7 +2465,7 @@ theorem nonhalt209 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ m
   | ⟨a+1, b, c, d, e⟩ => some ⟨a, b+2, c, d, e+2⟩
   | ⟨a, b, c, d, e+1⟩ => some ⟨a, b, c+1, d, e⟩
   | ⟨a, b, c, d+1, e⟩ => some ⟨a+1, b, c, d, e⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := sorry -- Sz23_694_unofficial_209.nonhalt
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_209.halts_iff_207.not.2 nonhalt207
 
 theorem nonhalt210 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a, b+1, c+1, d, e⟩ => some ⟨a+1, b, c, d, e⟩
@@ -2461,7 +2474,7 @@ theorem nonhalt210 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ m
   | ⟨a+1, b, c, d, e⟩ => some ⟨a, b+2, c, d, e+1⟩
   | ⟨a, b, c, d, e+1⟩ => some ⟨a, b, c+2, d, e⟩
   | ⟨a, b, c, d+1, e⟩ => some ⟨a+1, b, c, d, e⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := sorry -- Sz23_694_unofficial_210.nonhalt
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_210.halts_iff_208.not.2 nonhalt208
 
 theorem nonhalt211 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a, b+1, c+1, d, e, f⟩ => some ⟨a+1, b, c, d, e, f⟩
@@ -2542,7 +2555,7 @@ theorem nonhalt219 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ m
   | ⟨a+1, b, c, d, e⟩ => some ⟨a, b+2, c, d, e+2⟩
   | ⟨a, b, c, d, e+1⟩ => some ⟨a, b, c+1, d, e⟩
   | ⟨a, b, c, d+1, e⟩ => some ⟨a+1, b, c, d, e⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := sorry -- Sz23_694_unofficial_219.nonhalt
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_219.halts_iff_218.not.2 nonhalt218
 
 theorem nonhalt220 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a, b+1, c+1, d, e⟩ => some ⟨a+1, b, c, d, e⟩
@@ -2560,7 +2573,7 @@ theorem nonhalt221 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ m
   | ⟨a, b+1, c, d, e⟩ => some ⟨a, b, c, d, e+2⟩
   | ⟨a, b, c, d+1, e⟩ => some ⟨a, b, c+2, d, e⟩
   | ⟨a, b, c, d, e+1⟩ => some ⟨a+1, b, c, d, e⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := sorry -- Sz23_694_unofficial_221.nonhalt
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_221.halts_iff_220.not.2 nonhalt220
 
 theorem nonhalt222 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a, b+1, c+1, d, e⟩ => some ⟨a+1, b, c, d, e⟩
@@ -2770,7 +2783,7 @@ theorem nonhalt247 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ m
   | ⟨a, b+1, c, d, e⟩ => some ⟨a, b, c+2, d, e⟩
   | ⟨a, b, c+2, d, e⟩ => some ⟨a+1, b, c, d, e+1⟩
   | ⟨a+1, b, c, d, e⟩ => some ⟨a, b+1, c, d+1, e⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := sorry -- Sz23_694_unofficial_247.nonhalt
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_247.halts_iff_17.not.2 nonhalt17
 
 theorem nonhalt248 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a, b, c+1, d+1, e⟩ => some ⟨a, b+3, c, d, e⟩
@@ -2979,7 +2992,7 @@ theorem nonhalt273 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ m
   | ⟨a, b, c+1, d, e⟩ => some ⟨a+2, b, c, d+1, e⟩
   | ⟨a, b, c, d+1, e⟩ => some ⟨a, b+1, c, d, e⟩
   | ⟨a, b, c, d, e+1⟩ => some ⟨a, b, c+1, d, e⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := sorry -- Sz23_694_unofficial_273.nonhalt
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_273.nonhalt_159_imp_nonhalt nonhalt159
 
 theorem nonhalt274 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a+1, b+1, c, d, e⟩ => some ⟨a, b, c+1, d+1, e⟩
@@ -2988,7 +3001,7 @@ theorem nonhalt274 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ m
   | ⟨a+1, b, c, d, e⟩ => some ⟨a, b, c, d, e+2⟩
   | ⟨a, b, c, d+1, e⟩ => some ⟨a, b+1, c, d, e⟩
   | ⟨a, b, c, d, e+1⟩ => some ⟨a, b, c+1, d, e⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := sorry -- Sz23_694_unofficial_274.nonhalt
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_274.halts_iff_273.not.2 nonhalt273
 
 theorem nonhalt275 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a+1, b+1, c, d, e⟩ => some ⟨a, b, c+1, d+1, e⟩
@@ -3005,7 +3018,7 @@ theorem nonhalt276 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ m
   | ⟨a, b, c+1, d, e⟩ => some ⟨a+2, b, c, d+1, e⟩
   | ⟨a, b, c, d+1, e⟩ => some ⟨a, b+1, c, d, e⟩
   | ⟨a, b, c, d, e+1⟩ => some ⟨a, b, c+1, d, e⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := sorry -- Sz23_694_unofficial_276.nonhalt
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_276.halts_iff_155.not.2 nonhalt155
 
 theorem nonhalt277 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a+1, b+1, c, d, e⟩ => some ⟨a, b, c+1, d+1, e⟩
@@ -3014,7 +3027,7 @@ theorem nonhalt277 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ m
   | ⟨a+1, b, c, d, e⟩ => some ⟨a, b, c, d, e+1⟩
   | ⟨a, b, c, d+1, e⟩ => some ⟨a, b+1, c, d, e⟩
   | ⟨a, b, c, d, e+1⟩ => some ⟨a, b, c+1, d, e⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := sorry -- Sz23_694_unofficial_277.nonhalt
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_277.halts_iff_157.not.2 nonhalt157
 
 theorem nonhalt278 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a+1, b+1, c, d, e⟩ => some ⟨a, b, c+1, d+1, e⟩
@@ -3023,7 +3036,7 @@ theorem nonhalt278 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ m
   | ⟨a, b, c+1, d, e⟩ => some ⟨a+2, b, c, d+1, e⟩
   | ⟨a, b, c, d+1, e⟩ => some ⟨a, b+1, c, d, e⟩
   | ⟨a, b, c, d, e+1⟩ => some ⟨a, b, c+1, d, e⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := sorry -- Sz23_694_unofficial_278.nonhalt
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_278.halts_iff_151.not.2 nonhalt151
 
 theorem nonhalt279 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a+1, b+1, c, d, e⟩ => some ⟨a, b, c+1, d+1, e⟩
@@ -3032,7 +3045,7 @@ theorem nonhalt279 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ m
   | ⟨a+1, b, c, d, e⟩ => some ⟨a, b, c, d, e+1⟩
   | ⟨a, b, c, d+1, e⟩ => some ⟨a, b+1, c, d, e⟩
   | ⟨a, b, c, d, e+1⟩ => some ⟨a, b, c+1, d, e⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := sorry -- Sz23_694_unofficial_279.nonhalt
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_279.halts_iff_153.not.2 nonhalt153
 
 theorem nonhalt280 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a+1, b+1, c, d, e⟩ => some ⟨a, b, c+1, d+1, e⟩
@@ -3242,7 +3255,7 @@ theorem nonhalt305 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ m
   | ⟨a+1, b, c, d, e⟩ => some ⟨a, b+1, c, d, e+1⟩
   | ⟨a, b, c, d, e+1⟩ => some ⟨a, b, c+1, d, e⟩
   | ⟨a, b, c, d+1, e⟩ => some ⟨a+1, b, c, d, e⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := sorry -- Sz23_694_unofficial_305.nonhalt
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_305.halts_iff_304.not.2 nonhalt304
 
 theorem nonhalt306 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a, b+1, c+1, d, e⟩ => some ⟨a+2, b, c, d, e⟩
@@ -3328,7 +3341,7 @@ theorem nonhalt315 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ m
   | ⟨a, b+1, c, d, e⟩ => some ⟨a, b, c, d, e+2⟩
   | ⟨a, b, c, d+1, e⟩ => some ⟨a, b, c+1, d, e⟩
   | ⟨a, b, c, d, e+1⟩ => some ⟨a+1, b, c, d, e⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := sorry -- Sz23_694_unofficial_315.nonhalt
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_315.halts_iff_47.not.2 nonhalt47
 
 theorem nonhalt316 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a, b+1, c+1, d, e⟩ => some ⟨a+2, b, c, d, e⟩
@@ -3337,7 +3350,7 @@ theorem nonhalt316 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ m
   | ⟨a, b+1, c, d, e⟩ => some ⟨a, b, c, d, e+2⟩
   | ⟨a, b, c, d+1, e⟩ => some ⟨a, b, c+1, d, e⟩
   | ⟨a, b, c, d, e+1⟩ => some ⟨a, b+1, c, d, e⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := sorry -- Sz23_694_unofficial_316.nonhalt
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_316.halts_iff_48.not.2 nonhalt48
 
 theorem nonhalt317 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a, b+1, c+1, d, e⟩ => some ⟨a+2, b, c, d, e⟩
@@ -3355,7 +3368,7 @@ theorem nonhalt318 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ m
   | ⟨a+1, b, c, d, e⟩ => some ⟨a, b+2, c, d, e+1⟩
   | ⟨a, b, c, d, e+1⟩ => some ⟨a, b, c+1, d, e⟩
   | ⟨a, b, c, d+1, e⟩ => some ⟨a+1, b, c, d, e⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := sorry -- Sz23_694_unofficial_318.nonhalt
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_318.halts_iff_317.not.2 nonhalt317
 
 theorem nonhalt319 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a, b+1, c+1, d, e⟩ => some ⟨a+2, b, c, d, e⟩
@@ -3373,7 +3386,7 @@ theorem nonhalt320 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ m
   | ⟨a+1, b, c, d, e⟩ => some ⟨a, b+1, c, d, e+1⟩
   | ⟨a, b, c, d, e+1⟩ => some ⟨a, b, c+1, d, e⟩
   | ⟨a, b, c, d+1, e⟩ => some ⟨a, b+1, c, d, e⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := sorry -- Sz23_694_unofficial_320.nonhalt
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_320.halts_iff_319.not.2 nonhalt319
 
 theorem nonhalt321 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a, b+1, c+1, d, e⟩ => some ⟨a+2, b, c, d, e⟩
@@ -3382,7 +3395,7 @@ theorem nonhalt321 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ m
   | ⟨a, b+1, c, d, e⟩ => some ⟨a, b, c, d, e+1⟩
   | ⟨a, b, c, d+1, e⟩ => some ⟨a, b, c+1, d, e⟩
   | ⟨a, b, c, d, e+1⟩ => some ⟨a+1, b, c, d, e⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := sorry -- Sz23_694_unofficial_321.nonhalt
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_321.halts_iff_11.not.2 nonhalt11
 
 theorem nonhalt322 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a, b+1, c+1, d, e⟩ => some ⟨a+2, b, c, d, e⟩
@@ -3391,7 +3404,7 @@ theorem nonhalt322 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ m
   | ⟨a, b+1, c, d, e⟩ => some ⟨a, b, c, d, e+1⟩
   | ⟨a, b, c, d+1, e⟩ => some ⟨a, b, c+1, d, e⟩
   | ⟨a, b, c, d, e+1⟩ => some ⟨a, b+1, c, d, e⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := sorry -- Sz23_694_unofficial_322.nonhalt
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_322.halts_iff_77.not.2 nonhalt77
 
 theorem nonhalt323 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a, b+1, c+1, d, e⟩ => some ⟨a+2, b, c, d, e⟩
@@ -3409,7 +3422,7 @@ theorem nonhalt324 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ m
   | ⟨a+1, b, c, d, e⟩ => some ⟨a, b+1, c, d, e+1⟩
   | ⟨a, b, c, d, e+1⟩ => some ⟨a, b, c+1, d, e⟩
   | ⟨a, b, c, d+1, e⟩ => some ⟨a+1, b, c, d, e⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := sorry -- Sz23_694_unofficial_324.nonhalt
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_324.halts_iff_323.not.2 nonhalt323
 
 theorem nonhalt325 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a, b+1, c+1, d, e⟩ => some ⟨a+2, b, c, d, e⟩
@@ -3695,7 +3708,7 @@ theorem nonhalt359 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ m
   | ⟨a+1, b, c, d, e⟩ => some ⟨a, b, c, d, e+2⟩
   | ⟨a, b, c, d+1, e⟩ => some ⟨a, b+1, c, d, e⟩
   | ⟨a, b, c, d, e+1⟩ => some ⟨a, b, c+1, d, e⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := sorry -- Sz23_694_unofficial_359.nonhalt
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_359.nonhalt_218_imp_nonhalt nonhalt218
 
 theorem nonhalt360 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a+1, b+1, c, d, e⟩ => some ⟨a, b, c+1, d, e⟩
@@ -3704,7 +3717,7 @@ theorem nonhalt360 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ m
   | ⟨a+1, b, c, d, e⟩ => some ⟨a, b, c, d, e+2⟩
   | ⟨a, b, c, d+1, e⟩ => some ⟨a, b+2, c, d, e⟩
   | ⟨a, b, c, d, e+1⟩ => some ⟨a, b, c+1, d, e⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := sorry -- Sz23_694_unofficial_360.nonhalt
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_360.nonhalt_220_imp_nonhalt nonhalt220
 
 theorem nonhalt361 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a+1, b+1, c, d, e⟩ => some ⟨a, b, c+1, d, e⟩
@@ -3713,7 +3726,7 @@ theorem nonhalt361 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ m
   | ⟨a, b, c+1, d, e⟩ => some ⟨a+2, b, c, d, e+1⟩
   | ⟨a, b, c, d, e+1⟩ => some ⟨a, b+2, c, d, e⟩
   | ⟨a, b, c, d+1, e⟩ => some ⟨a, b, c+1, d, e⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := sorry -- Sz23_694_unofficial_361.nonhalt
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_361.halts_iff_360.not.2 nonhalt360
 
 theorem nonhalt362 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a+1, b+1, c, d, e⟩ => some ⟨a, b, c+1, d, e⟩
@@ -3722,7 +3735,7 @@ theorem nonhalt362 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ m
   | ⟨a, b, c+1, d, e⟩ => some ⟨a+2, b, c, d, e+2⟩
   | ⟨a, b, c, d, e+1⟩ => some ⟨a, b+1, c, d, e⟩
   | ⟨a, b, c, d+1, e⟩ => some ⟨a, b, c+1, d, e⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := sorry -- Sz23_694_unofficial_362.nonhalt
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_362.halts_iff_359.not.2 nonhalt359
 
 theorem nonhalt363 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a+1, b+1, c, d, e⟩ => some ⟨a, b, c+1, d, e⟩
@@ -3731,7 +3744,7 @@ theorem nonhalt363 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ m
   | ⟨a+1, b, c, d, e⟩ => some ⟨a, b, c, d, e+1⟩
   | ⟨a, b, c, d+1, e⟩ => some ⟨a, b+1, c, d, e⟩
   | ⟨a, b, c, d, e+1⟩ => some ⟨a, b, c+1, d, e⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := sorry -- Sz23_694_unofficial_363.nonhalt
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_363.halts_iff_207.not.2 nonhalt207
 
 theorem nonhalt364 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a+1, b+1, c, d, e⟩ => some ⟨a, b, c+1, d, e⟩
@@ -3740,7 +3753,7 @@ theorem nonhalt364 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ m
   | ⟨a+1, b, c, d, e⟩ => some ⟨a, b, c, d, e+1⟩
   | ⟨a, b, c, d+1, e⟩ => some ⟨a, b+2, c, d, e⟩
   | ⟨a, b, c, d, e+1⟩ => some ⟨a, b, c+1, d, e⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := sorry -- Sz23_694_unofficial_364.nonhalt
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_364.halts_iff_208.not.2 nonhalt208
 
 theorem nonhalt365 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a+1, b+1, c, d, e⟩ => some ⟨a, b, c+1, d, e⟩
@@ -3749,7 +3762,7 @@ theorem nonhalt365 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ m
   | ⟨a, b, c+1, d, e⟩ => some ⟨a+2, b, c, d, e+1⟩
   | ⟨a, b, c, d, e+1⟩ => some ⟨a, b+2, c, d, e⟩
   | ⟨a, b, c, d+1, e⟩ => some ⟨a, b, c+1, d, e⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := sorry -- Sz23_694_unofficial_365.nonhalt
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_365.halts_iff_210.not.2 nonhalt210
 
 theorem nonhalt366 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a+1, b+1, c, d, e⟩ => some ⟨a, b, c+1, d, e⟩
@@ -3758,7 +3771,7 @@ theorem nonhalt366 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ m
   | ⟨a, b, c+1, d, e⟩ => some ⟨a+2, b, c, d, e+2⟩
   | ⟨a, b, c, d, e+1⟩ => some ⟨a, b+1, c, d, e⟩
   | ⟨a, b, c, d+1, e⟩ => some ⟨a, b, c+1, d, e⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := sorry -- Sz23_694_unofficial_366.nonhalt
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_366.halts_iff_209.not.2 nonhalt209
 
 theorem nonhalt367 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a+1, b+1, c, d, e⟩ => some ⟨a, b, c+1, d, e⟩
@@ -4516,7 +4529,7 @@ theorem nonhalt460 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ m
   | ⟨a, b+1, c, d, e⟩ => some ⟨a+1, b, c, d, e⟩
   | ⟨a, b, c, d, e+1⟩ => some ⟨a, b, c+1, d, e⟩
   | ⟨a+1, b, c, d, e⟩ => some ⟨a, b, c, d+1, e⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := sorry -- Sz23_694_unofficial_460.nonhalt
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_460.halts_iff_207.not.2 nonhalt207
 
 theorem nonhalt461 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a, b+1, c+1, d, e⟩ => some ⟨a, b, c, d+1, e⟩
@@ -4525,7 +4538,7 @@ theorem nonhalt461 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ m
   | ⟨a, b, c, d+1, e⟩ => some ⟨a, b+2, c, d, e+2⟩
   | ⟨a, b, c, d, e+1⟩ => some ⟨a, b, c+1, d, e⟩
   | ⟨a+1, b, c, d, e⟩ => some ⟨a, b, c, d+1, e⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := sorry -- Sz23_694_unofficial_461.nonhalt
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_461.halts_iff_209.not.2 nonhalt209
 
 theorem nonhalt462 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a, b+1, c+1, d, e⟩ => some ⟨a, b, c, d+1, e⟩
@@ -4534,7 +4547,7 @@ theorem nonhalt462 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ m
   | ⟨a, b, c, d+1, e⟩ => some ⟨a, b+2, c, d, e+1⟩
   | ⟨a, b, c, d, e+1⟩ => some ⟨a, b, c+2, d, e⟩
   | ⟨a+1, b, c, d, e⟩ => some ⟨a, b, c, d+1, e⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := sorry -- Sz23_694_unofficial_462.nonhalt
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_462.halts_iff_210.not.2 nonhalt210
 
 theorem nonhalt463 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a, b+1, c+1, d, e⟩ => some ⟨a, b, c, d+1, e⟩
@@ -4543,7 +4556,7 @@ theorem nonhalt463 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ m
   | ⟨a, b+1, c, d, e⟩ => some ⟨a+1, b, c, d, e⟩
   | ⟨a, b, c, d, e+1⟩ => some ⟨a, b, c+2, d, e⟩
   | ⟨a+1, b, c, d, e⟩ => some ⟨a, b, c, d+1, e⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := sorry -- Sz23_694_unofficial_463.nonhalt
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_463.halts_iff_208.not.2 nonhalt208
 
 theorem nonhalt464 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a, b+1, c+1, d, e⟩ => some ⟨a, b, c, d+1, e⟩
@@ -4560,7 +4573,7 @@ theorem nonhalt465 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ m
   | ⟨a, b+1, c, d, e⟩ => some ⟨a+2, b, c, d, e⟩
   | ⟨a, b, c, d, e+1⟩ => some ⟨a, b, c+1, d, e⟩
   | ⟨a+1, b, c, d, e⟩ => some ⟨a, b, c, d+1, e⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := sorry -- Sz23_694_unofficial_465.nonhalt
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_465.halts_iff_218.not.2 nonhalt218
 
 theorem nonhalt466 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a, b+1, c+1, d, e⟩ => some ⟨a, b, c, d+1, e⟩
@@ -4569,7 +4582,7 @@ theorem nonhalt466 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ m
   | ⟨a, b, c, d+1, e⟩ => some ⟨a, b+2, c, d, e+2⟩
   | ⟨a, b, c, d, e+1⟩ => some ⟨a, b, c+1, d, e⟩
   | ⟨a+1, b, c, d, e⟩ => some ⟨a, b, c, d+1, e⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := sorry -- Sz23_694_unofficial_466.nonhalt
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_466.halts_iff_218.not.2 nonhalt218
 
 theorem nonhalt467 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a, b+1, c+1, d, e⟩ => some ⟨a, b, c, d+1, e⟩
@@ -4578,7 +4591,7 @@ theorem nonhalt467 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ m
   | ⟨a, b, c, d+1, e⟩ => some ⟨a, b+2, c, d, e+1⟩
   | ⟨a, b, c, d, e+1⟩ => some ⟨a, b, c+2, d, e⟩
   | ⟨a+1, b, c, d, e⟩ => some ⟨a, b, c, d+1, e⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := sorry -- Sz23_694_unofficial_467.nonhalt
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_467.halts_iff_220.not.2 nonhalt220
 
 theorem nonhalt468 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a, b+1, c+1, d, e⟩ => some ⟨a, b, c, d+1, e⟩
@@ -4596,7 +4609,7 @@ theorem nonhalt469 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ m
   | ⟨a, b+1, c, d, e⟩ => some ⟨a+2, b, c, d, e⟩
   | ⟨a, b, c, d, e+1⟩ => some ⟨a, b, c+2, d, e⟩
   | ⟨a+1, b, c, d, e⟩ => some ⟨a, b, c, d+1, e⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := sorry -- Sz23_694_unofficial_469.nonhalt
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_469.halts_iff_220.not.2 nonhalt220
 
 theorem nonhalt470 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a, b+1, c+1, d, e⟩ => some ⟨a, b, c, d+1, e⟩
@@ -5272,7 +5285,7 @@ theorem nonhalt552 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ m
   | ⟨a, b, c, d+1, e⟩ => some ⟨a, b+2, c, d, e+1⟩
   | ⟨a, b, c, d, e+1⟩ => some ⟨a, b, c+1, d, e⟩
   | ⟨a+1, b, c, d, e⟩ => some ⟨a, b, c, d+1, e⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := sorry -- Sz23_694_unofficial_552.nonhalt
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_552.halts_iff_151.not.2 nonhalt151
 
 theorem nonhalt553 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a, b+1, c+1, d, e⟩ => some ⟨a, b, c, d+1, e+1⟩
@@ -5281,7 +5294,7 @@ theorem nonhalt553 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ m
   | ⟨a, b+1, c, d, e⟩ => some ⟨a+1, b, c, d, e⟩
   | ⟨a, b, c, d, e+1⟩ => some ⟨a, b, c+1, d, e⟩
   | ⟨a+1, b, c, d, e⟩ => some ⟨a, b, c, d+1, e⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := sorry -- Sz23_694_unofficial_553.nonhalt
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_553.halts_iff_153.not.2 nonhalt153
 
 theorem nonhalt554 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a, b+1, c+1, d, e⟩ => some ⟨a, b, c, d+1, e+1⟩
@@ -5290,7 +5303,7 @@ theorem nonhalt554 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ m
   | ⟨a, b, c, d+1, e⟩ => some ⟨a, b+2, c, d, e+1⟩
   | ⟨a, b, c, d, e+1⟩ => some ⟨a, b, c+1, d, e⟩
   | ⟨a+1, b, c, d, e⟩ => some ⟨a, b, c, d+1, e⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := sorry -- Sz23_694_unofficial_554.nonhalt
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_554.halts_iff_159.not.2 nonhalt159
 
 theorem nonhalt555 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a, b+1, c+1, d, e⟩ => some ⟨a, b, c, d+1, e+1⟩
@@ -5299,7 +5312,7 @@ theorem nonhalt555 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ m
   | ⟨a, b+1, c, d, e⟩ => some ⟨a+2, b, c, d, e⟩
   | ⟨a, b, c, d, e+1⟩ => some ⟨a, b, c+1, d, e⟩
   | ⟨a+1, b, c, d, e⟩ => some ⟨a, b, c, d+1, e⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := sorry -- Sz23_694_unofficial_555.nonhalt
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_555.halts_iff_159.not.2 nonhalt159
 
 theorem nonhalt556 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a, b+1, c+1, d, e⟩ => some ⟨a, b, c, d+1, e+1⟩
@@ -5308,7 +5321,7 @@ theorem nonhalt556 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ m
   | ⟨a, b, c, d+1, e⟩ => some ⟨a, b+2, c, d, e+1⟩
   | ⟨a, b, c, d, e+1⟩ => some ⟨a, b, c+1, d, e⟩
   | ⟨a+1, b, c, d, e⟩ => some ⟨a, b, c, d+1, e⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := sorry -- Sz23_694_unofficial_556.nonhalt
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_556.halts_iff_155.not.2 nonhalt155
 
 theorem nonhalt557 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a, b+1, c+1, d, e⟩ => some ⟨a, b, c, d+1, e+1⟩
@@ -5317,7 +5330,7 @@ theorem nonhalt557 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ m
   | ⟨a, b+1, c, d, e⟩ => some ⟨a+1, b, c, d, e⟩
   | ⟨a, b, c, d, e+1⟩ => some ⟨a, b, c+1, d, e⟩
   | ⟨a+1, b, c, d, e⟩ => some ⟨a, b, c, d+1, e⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := sorry -- Sz23_694_unofficial_557.nonhalt
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_557.halts_iff_157.not.2 nonhalt157
 
 theorem nonhalt558 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a, b+1, c+1, d, e, f⟩ => some ⟨a, b, c, d+1, e+1, f⟩
@@ -5549,7 +5562,7 @@ theorem nonhalt586 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ m
   | ⟨a, b+1, c, d, e⟩ => some ⟨a, b, c+2, d, e⟩
   | ⟨a, b, c+2, d, e⟩ => some ⟨a+1, b, c, d, e+1⟩
   | ⟨a+1, b, c, d, e⟩ => some ⟨a, b+1, c, d+1, e⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := sorry -- Sz23_694_unofficial_586.nonhalt
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_586.halts_iff_30.not.2 nonhalt30
 
 theorem nonhalt587 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a+1, b, c+1, d, e⟩ => some ⟨a, b+2, c, d, e⟩
@@ -5558,7 +5571,7 @@ theorem nonhalt587 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ m
   | ⟨a+1, b, c, d, e⟩ => some ⟨a, b, c, d, e+2⟩
   | ⟨a, b, c, d+1, e⟩ => some ⟨a, b, c+1, d, e⟩
   | ⟨a, b, c, d, e+1⟩ => some ⟨a, b+1, c, d, e⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := sorry -- Sz23_694_unofficial_587.nonhalt
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_587.halts_iff_10.not.2 nonhalt10
 
 theorem nonhalt588 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a+1, b, c+1, d, e⟩ => some ⟨a, b+2, c, d, e⟩
@@ -5567,7 +5580,7 @@ theorem nonhalt588 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ m
   | ⟨a+1, b, c, d, e⟩ => some ⟨a, b, c, d, e+1⟩
   | ⟨a, b, c, d+1, e⟩ => some ⟨a, b, c+1, d, e⟩
   | ⟨a, b, c, d, e+1⟩ => some ⟨a, b+1, c, d, e⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := sorry -- Sz23_694_unofficial_588.nonhalt
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_588.halts_iff_317.not.2 nonhalt317
 
 theorem nonhalt589 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a+1, b, c+1, d, e⟩ => some ⟨a, b+2, c, d, e⟩
@@ -5576,7 +5589,7 @@ theorem nonhalt589 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ m
   | ⟨a, b+1, c, d, e⟩ => some ⟨a+2, b, c, d, e+1⟩
   | ⟨a, b, c, d, e+1⟩ => some ⟨a, b, c+1, d, e⟩
   | ⟨a, b, c, d+1, e⟩ => some ⟨a, b+1, c, d, e⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := sorry -- Sz23_694_unofficial_589.nonhalt
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_589.halts_iff_318.not.2 nonhalt318
 
 theorem nonhalt590 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a+1, b, c+1, d, e⟩ => some ⟨a, b+2, c, d, e⟩
@@ -5602,7 +5615,7 @@ theorem nonhalt592 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ m
   | ⟨a+1, b, c, d, e⟩ => some ⟨a, b, c, d, e+2⟩
   | ⟨a, b, c, d+1, e⟩ => some ⟨a, b, c+1, d, e⟩
   | ⟨a, b, c, d, e+1⟩ => some ⟨a, b+1, c, d, e⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := sorry -- Sz23_694_unofficial_592.nonhalt
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_592.nonhalt_304_imp_nonhalt nonhalt304
 
 theorem nonhalt593 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a+1, b, c+1, d, e⟩ => some ⟨a, b+2, c, d, e⟩
@@ -5611,7 +5624,7 @@ theorem nonhalt593 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ m
   | ⟨a, b+1, c, d, e⟩ => some ⟨a+1, b, c, d, e+1⟩
   | ⟨a, b, c, d, e+1⟩ => some ⟨a, b, c+1, d, e⟩
   | ⟨a, b, c, d+1, e⟩ => some ⟨a, b+1, c, d, e⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := sorry -- Sz23_694_unofficial_593.nonhalt
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_593.halts_iff_592.not.2 nonhalt592
 
 theorem nonhalt594 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a+1, b, c+1, d, e⟩ => some ⟨a, b+2, c, d, e⟩
@@ -5672,7 +5685,7 @@ theorem nonhalt600 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ m
   | ⟨a+1, b, c, d, e⟩ => some ⟨a, b, c, d, e+1⟩
   | ⟨a, b, c, d+1, e⟩ => some ⟨a, b, c+1, d, e⟩
   | ⟨a, b, c, d, e+1⟩ => some ⟨a, b+1, c, d, e⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := sorry -- Sz23_694_unofficial_600.nonhalt
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_600.halts_iff_321.not.2 nonhalt321
 
 theorem nonhalt601 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a+1, b, c+1, d, e⟩ => some ⟨a, b+2, c, d, e⟩
@@ -5690,7 +5703,7 @@ theorem nonhalt602 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ m
   | ⟨a+1, b, c, d, e⟩ => some ⟨a, b, c, d, e+3⟩
   | ⟨a, b, c, d+1, e⟩ => some ⟨a, b, c+1, d, e⟩
   | ⟨a, b, c, d, e+1⟩ => some ⟨a, b+1, c, d, e⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := sorry -- Sz23_694_unofficial_602.nonhalt
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_602.nonhalt_323_imp_nonhalt nonhalt323
 
 theorem nonhalt603 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a+1, b, c+1, d, e⟩ => some ⟨a, b+2, c, d, e⟩
@@ -5699,7 +5712,7 @@ theorem nonhalt603 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ m
   | ⟨a, b+1, c, d, e⟩ => some ⟨a+1, b, c, d, e+1⟩
   | ⟨a, b, c, d, e+1⟩ => some ⟨a, b, c+1, d, e⟩
   | ⟨a, b, c, d+1, e⟩ => some ⟨a, b+1, c, d, e⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := sorry -- Sz23_694_unofficial_603.nonhalt
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_603.halts_iff_602.not.2 nonhalt602
 
 theorem nonhalt604 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a+1, b, c+1, d, e⟩ => some ⟨a, b+2, c, d, e⟩
@@ -6015,7 +6028,7 @@ theorem nonhalt642 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ m
   | ⟨a, b, c+1, d, e⟩ => some ⟨a+3, b, c, d, e⟩
   | ⟨a, b, c, d, e+1⟩ => some ⟨a, b, c, d+1, e⟩
   | ⟨a+1, b, c, d, e⟩ => some ⟨a, b+1, c, d, e⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := sorry -- Sz23_694_unofficial_642.nonhalt
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_642.halts_iff_323.not.2 nonhalt323
 
 theorem nonhalt643 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a, b, c+1, d+1, e⟩ => some ⟨a, b+2, c, d, e⟩
@@ -6024,7 +6037,7 @@ theorem nonhalt643 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ m
   | ⟨a, b+1, c, d, e⟩ => some ⟨a, b, c+1, d, e+1⟩
   | ⟨a, b, c, d, e+1⟩ => some ⟨a, b, c, d+1, e⟩
   | ⟨a+1, b, c, d, e⟩ => some ⟨a, b+1, c, d, e⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := sorry -- Sz23_694_unofficial_643.nonhalt
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_643.halts_iff_323.not.2 nonhalt323
 
 theorem nonhalt644 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a, b, c+1, d+1, e⟩ => some ⟨a, b+2, c, d, e⟩
@@ -6069,7 +6082,7 @@ theorem nonhalt648 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ m
   | ⟨a, b, c+1, d, e⟩ => some ⟨a+1, b, c, d, e⟩
   | ⟨a, b, c, d, e+1⟩ => some ⟨a, b, c, d+1, e⟩
   | ⟨a+1, b, c, d, e⟩ => some ⟨a, b+1, c, d, e⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := sorry -- Sz23_694_unofficial_648.nonhalt
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_648.halts_iff_321.not.2 nonhalt321
 
 theorem nonhalt649 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a, b, c+1, d+1, e, f⟩ => some ⟨a, b+2, c, d, e, f⟩
@@ -6086,7 +6099,7 @@ theorem nonhalt650 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ m
   | ⟨a, b+1, c, d, e⟩ => some ⟨a, b, c+1, d, e+1⟩
   | ⟨a, b, c, d, e+1⟩ => some ⟨a, b, c, d+1, e⟩
   | ⟨a+1, b, c, d, e⟩ => some ⟨a, b+1, c, d, e⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := sorry -- Sz23_694_unofficial_650.nonhalt
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_650.halts_iff_305.not.2 nonhalt305
 
 theorem nonhalt651 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a, b, c+1, d+1, e⟩ => some ⟨a, b+2, c, d, e⟩
@@ -6095,7 +6108,7 @@ theorem nonhalt651 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ m
   | ⟨a, b, c+1, d, e⟩ => some ⟨a+2, b, c, d, e⟩
   | ⟨a, b, c, d, e+1⟩ => some ⟨a, b, c, d+1, e⟩
   | ⟨a+1, b, c, d, e⟩ => some ⟨a, b+1, c, d, e⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := sorry -- Sz23_694_unofficial_651.nonhalt
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_651.halts_iff_304.not.2 nonhalt304
 
 theorem nonhalt652 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a, b, c+1, d+1, e⟩ => some ⟨a, b+2, c, d, e⟩
@@ -6140,7 +6153,7 @@ theorem nonhalt656 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ m
   | ⟨a, b+1, c, d, e⟩ => some ⟨a, b, c+2, d, e+1⟩
   | ⟨a, b, c, d, e+1⟩ => some ⟨a, b, c, d+1, e⟩
   | ⟨a+1, b, c, d, e⟩ => some ⟨a, b+1, c, d, e⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := sorry -- Sz23_694_unofficial_656.nonhalt
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_656.halts_iff_318.not.2 nonhalt318
 
 theorem nonhalt657 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a, b, c+1, d+1, e⟩ => some ⟨a, b+2, c, d, e⟩
@@ -6149,7 +6162,7 @@ theorem nonhalt657 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ m
   | ⟨a, b, c+1, d, e⟩ => some ⟨a+1, b, c, d, e⟩
   | ⟨a, b, c, d, e+1⟩ => some ⟨a, b, c, d+1, e⟩
   | ⟨a+1, b, c, d, e⟩ => some ⟨a, b+1, c, d, e⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := sorry -- Sz23_694_unofficial_657.nonhalt
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_657.halts_iff_317.not.2 nonhalt317
 
 theorem nonhalt658 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a, b, c+1, d+1, e⟩ => some ⟨a, b+2, c, d, e⟩
@@ -6158,7 +6171,7 @@ theorem nonhalt658 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ m
   | ⟨a, b, c+1, d, e⟩ => some ⟨a+2, b, c, d, e⟩
   | ⟨a, b, c, d, e+1⟩ => some ⟨a, b, c, d+1, e⟩
   | ⟨a+1, b, c, d, e⟩ => some ⟨a, b+1, c, d, e⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := sorry -- Sz23_694_unofficial_658.nonhalt
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_658.halts_iff_47.not.2 nonhalt47
 
 theorem nonhalt659 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a, b, c+1, d+1, e⟩ => some ⟨a, b+2, c, d, e⟩

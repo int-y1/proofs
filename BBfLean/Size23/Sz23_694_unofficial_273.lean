@@ -1,5 +1,6 @@
 import BBfLean.FM
 import Mathlib.Tactic.Ring
+import BBfLean.Size23.Sz23_694_unofficial_159
 
 /-!
 # sz23_694_unofficial #273: [35/6, 1/10, 121/2, 28/5, 3/7, 5/11]
@@ -14,68 +15,18 @@ Vector representation:
  0  0  1  0 -1
 ```
 
-This Fractran program may be a Cryptid. It most likely does NOT halt.
+This Fractran program may be a Cryptid.
 
-This machine is register-relabelled from the proven Cryptids #159 / #161
-(`Sz23_694_unofficial_159` / `_161`): applying the register permutation
-`a↦c, b↦a, c↦b` (with `d`, `e` fixed) to #161's rule set reproduces #273's rule
-set exactly, and the two rules that end up out of order (`⟨a+1,b,c,d,e⟩` and
-`⟨a,b,c+1,d,e⟩`) fire on mutually-exclusive states, so the dynamics are conjugate.
-The orbit, canonical family, and macro table therefore carry over verbatim.
+It has the same high-level macro table as #159 — see that file for the canonical family,
+the growth engine, and the Collatz-like positivity invariant that is the reason both are
+Cryptids.  The two differ only in their starting counter, which is `1` higher here, so
+their orbits never meet and they remain separate open questions.
 
-## Orbit structure
+What does transfer is an implication: `nonhalt_159_imp_nonhalt` below says that if #159
+never halts then neither does this machine.  The phase and macro lemmas are retained
+because that proof needs them on this side.
 
-The orbit runs through a single canonical family `(0, b, 0, 0, e)` carrying an
-exponentially growing "size" register `b` (register `2`) and a slowly-growing
-"carry"/counter register `e` (register `5`). Every canonical state maps to the
-next by a clean macro-step whose branch depends only on `b mod 3`:
-
-* `b = 3m`   : `(0,3m,  0,0,e) ⊢⁺ (0,5m+1,0,0,e+3)`  (`b ↦ (5b+3)/3`, `e += 3`)
-* `b = 3m+1` : `(0,3m+1,0,0,e) ⊢⁺ (0,5m+2,0,0,e-1)`  (`b ↦ (5b+1)/3`, `e -= 1`)
-* `b = 3m+2` : `(0,3m+2,0,0,e) ⊢⁺ (0,5m+4,0,0,e+1)`  (`b ↦ (5b+2)/3`, `e += 1`)
-
-So `b` is transformed by a "multiply-by-5/3" odometer and grows by a factor of
-about `5/3` at every macro-step, while the carry `e` accumulates the increments
-`+3 / -1 / +1` selected by `b mod 3`. The machine HALTS iff it ever reaches a
-canonical state with `e = 0`, because then the kick-off rule `R6` (which needs
-`e ≥ 1`) cannot fire and the orbit gets stuck at `(0,b,0,0,0)`.
-
-## Why it is a Cryptid
-
-Because `b` grows by a factor `5/3` at every step, `b → ∞` and the orbit almost
-certainly never halts; the only halting route is for the carry `e` to hit `0` on a
-`b ≡ 1 (mod 3)` step (the sole step that decreases `e`). Which residue class the
-current `b` falls into is governed by the base-`3` digits produced by a `5/3`-map
-orbit — number-theoretically as unpredictable as a Collatz orbit, with no
-elementary invariant. Empirically the residues `b mod 3` equidistribute, so `e`
-has a positive average drift of about `+1` per macro-step; simulating `2·10^5`
-macro-steps (during which `b` grows past `44000` decimal digits) `e` climbs
-steadily to about `2·10^5` and never drops below its initial minimum `3`. The
-program therefore most likely does NOT halt, but a rigorous non-halting proof
-would require controlling the residue distribution of a `5/3`-map orbit, which is
-intractable, so it is treated as a Cryptid.
-
-## What is proven (essentially complete high-level rules)
-
-The macro-steps below are stated by `b mod 6` (a refinement of the `b mod 3` table
-above, needed because the internal draining phase splits on the parity of `b`).
-Together they cover EVERY canonical state (all residue classes of `b`), so they
-simulate the machine canonical-to-canonical for arbitrarily long; the only thing
-left unproven is that the carry `e` stays positive on `b ≡ 1 (mod 3)` steps forever.
-
-* `bootstrap` : `c₀ ⊢* (0,1,0,0,5)`, the first canonical state (covered by `macro_c1`).
-* `macro_c0 … macro_c5` : the canonical → next-canonical macro-steps for
-  `b ≡ 0,1,2,3,4,5 (mod 6)` respectively — the complete transition table, each
-  written so the carry is `e = f + 1 ≥ 1`.
-
-The macro-steps are assembled from the reusable phase lemmas `grind` (the `R3,R1,R1`
-super-round draining two units of `b` per round while building `c` and `d`),
-`oddtail` (the `R3,R1,R2` finish that consumes the last unit of `b` when `b` is
-odd), `bdrain` (the `R4,R3,R3` super-round draining three units of the carry `c`),
-and `drain5` (the `R5` register-transfer draining `d` back into `b`).
-
-Author: Claude Opus 4.8
-Tokens used: 67129
+Author: Claude Opus 4.8, Claude Opus 5
 -/
 
 namespace Sz23_694_unofficial_273
@@ -214,5 +165,85 @@ theorem macro_c5 : ∀ j f, (⟨0, 6*j+5,0, 0, f+1⟩ : Q) [fm]⊢⁺ ⟨0, 10*j
 /-- Opening: `c₀` reaches the first canonical state `(0,1,0,0,5)`. -/
 theorem bootstrap : c₀ [fm]⊢* (⟨0, 1, 0, 0, 5⟩ : Q) := by
   execute fm 6
+
+/-!
+## Relation to #159
+
+#159 has the same high-level macro table as this machine, over the same canonical family
+with size `S` and counter `C`.  The two differ only in where their bootstraps land: this
+machine's counter starts `1` above #159's at the same size.
+
+Because the counter increment depends on the size alone, that gap of `1` is preserved by
+every macro-step, so #159's counter is always `1` below this machine's.  Hence #159
+running forever forces this machine to run forever — the counter here can never be the
+first to reach `0`.  The converse does not follow, and the two orbits never meet, so this
+is an implication and not an equivalence.
+-/
+
+/-- Machine #159. -/
+abbrev fm159 := Sz23_694_unofficial_159.fm
+
+/-- The start configuration of #159. -/
+abbrev c159₀ := Sz23_694_unofficial_159.c₀
+
+/-- A canonical state of #159 whose counter has hit `0` is dead. -/
+theorem halts159_of_counter_zero : ∀ S, halts fm159 (⟨0, 0, S, 0, 0⟩ : Sz23_694_unofficial_159.Q) := by
+  intro S
+  exact halted_halts (by rcases S with _ | S <;> rfl)
+
+/-- **If #159 never halts then neither does this machine.** -/
+theorem nonhalt_159_imp_nonhalt : ¬halts fm159 c159₀ → ¬halts fm c₀ := by
+  intro h159
+  have hstart : ¬halts fm159 (⟨0, 0, 0+1, 0, 3+1⟩ : Sz23_694_unofficial_159.Q) := fun hc ↦
+    h159 (stepStar_halts Sz23_694_unofficial_159.bootstrap hc)
+  apply stepStar_not_halts_not_halts bootstrap
+  refine progress_nonhalt
+    (fun q ↦ ∃ m e, q = (⟨0, m+1, 0, 0, e+1+1⟩ : Q) ∧
+      ¬halts fm159 (⟨0, 0, m+1, 0, e+1⟩ : Sz23_694_unofficial_159.Q)) ?_ ⟨0, 3, rfl, hstart⟩
+  rintro q ⟨m, e, rfl, hm⟩
+  obtain ⟨t, h0 | h1 | h2 | h3 | h4 | h5 ⟩ : ∃ t, m = 6*t ∨ m = 6*t+1 ∨ m = 6*t+2 ∨ m = 6*t+3 ∨ m = 6*t+4 ∨ m = 6*t+5 := ⟨m/6, by omega⟩
+  · subst h0
+    rcases e with _ | f
+    · have hz := Sz23_694_unofficial_159.macro_c1 t 0
+      exact absurd (stepPlus_halts hz (halts159_of_counter_zero (10*t+2))) hm
+    · have hlo := Sz23_694_unofficial_159.macro_c1 t (f+1)
+      rw [show 10*t+2 = 10*t+1+1 from by ring] at hlo
+      have hhi := macro_c1 t (f+1+1)
+      rw [show 10*t+2 = 10*t+1+1 from by ring] at hhi
+      exact ⟨_, ⟨10*t+1, f, rfl, fun hc ↦ hm (stepPlus_halts hlo hc)⟩, hhi⟩
+  · subst h1
+    have hlo := Sz23_694_unofficial_159.macro_c2 t e
+    rw [show 6*t+2 = 6*t+1+1 from by ring, show 10*t+4 = 10*t+3+1 from by ring, show e+2 = e+1+1 from by ring] at hlo
+    have hhi := macro_c2 t (e+1)
+    rw [show 6*t+2 = 6*t+1+1 from by ring, show 10*t+4 = 10*t+3+1 from by ring, show e+1+2 = e+1+1+1 from by ring] at hhi
+    exact ⟨_, ⟨10*t+3, e+1, rfl, fun hc ↦ hm (stepPlus_halts hlo hc)⟩, hhi⟩
+  · subst h2
+    have hlo := Sz23_694_unofficial_159.macro_c3 t e
+    rw [show 6*t+3 = 6*t+2+1 from by ring, show 10*t+6 = 10*t+5+1 from by ring, show e+4 = e+3+1 from by ring] at hlo
+    have hhi := macro_c3 t (e+1)
+    rw [show 6*t+3 = 6*t+2+1 from by ring, show 10*t+6 = 10*t+5+1 from by ring, show e+1+4 = e+3+1+1 from by ring] at hhi
+    exact ⟨_, ⟨10*t+5, e+3, rfl, fun hc ↦ hm (stepPlus_halts hlo hc)⟩, hhi⟩
+  · subst h3
+    rcases e with _ | f
+    · have hz := Sz23_694_unofficial_159.macro_c4 t 0
+      rw [show 6*t+4 = 6*t+3+1 from by ring] at hz
+      exact absurd (stepPlus_halts hz (halts159_of_counter_zero (10*t+7))) hm
+    · have hlo := Sz23_694_unofficial_159.macro_c4 t (f+1)
+      rw [show 6*t+4 = 6*t+3+1 from by ring, show 10*t+7 = 10*t+6+1 from by ring] at hlo
+      have hhi := macro_c4 t (f+1+1)
+      rw [show 6*t+4 = 6*t+3+1 from by ring, show 10*t+7 = 10*t+6+1 from by ring] at hhi
+      exact ⟨_, ⟨10*t+6, f, rfl, fun hc ↦ hm (stepPlus_halts hlo hc)⟩, hhi⟩
+  · subst h4
+    have hlo := Sz23_694_unofficial_159.macro_c5 t e
+    rw [show 6*t+5 = 6*t+4+1 from by ring, show 10*t+9 = 10*t+8+1 from by ring, show e+2 = e+1+1 from by ring] at hlo
+    have hhi := macro_c5 t (e+1)
+    rw [show 6*t+5 = 6*t+4+1 from by ring, show 10*t+9 = 10*t+8+1 from by ring, show e+1+2 = e+1+1+1 from by ring] at hhi
+    exact ⟨_, ⟨10*t+8, e+1, rfl, fun hc ↦ hm (stepPlus_halts hlo hc)⟩, hhi⟩
+  · subst h5
+    have hlo := Sz23_694_unofficial_159.macro_c0 t e
+    rw [show 6*t+6 = 6*t+5+1 from by ring, show 10*t+11 = 10*t+10+1 from by ring, show e+4 = e+3+1 from by ring] at hlo
+    have hhi := macro_c0 t (e+1)
+    rw [show 6*t+6 = 6*t+5+1 from by ring, show 10*t+11 = 10*t+10+1 from by ring, show e+1+4 = e+3+1+1 from by ring] at hhi
+    exact ⟨_, ⟨10*t+10, e+3, rfl, fun hc ↦ hm (stepPlus_halts hlo hc)⟩, hhi⟩
 
 end Sz23_694_unofficial_273

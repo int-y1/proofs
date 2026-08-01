@@ -1,5 +1,7 @@
 import BBfLean.FM
 import Mathlib.Tactic.Ring
+import BBfLean.Size23.Conjugacy
+import BBfLean.Size23.Sz23_694_unofficial_152
 
 /-!
 # sz23_694_unofficial #154: [14/15, 1/12, 63/2, 11/3, 5/7, 3/11]
@@ -16,62 +18,17 @@ Vector representation:
 
 This Fractran program may be a Cryptid.
 
-## Orbit structure
+It is proven equivalent to #152: `halts_iff_152 : halts fm c₀ ↔ halts fm152 c152₀`.  The two
+machines have the same high-level macro table, so this one halts exactly when #152 does and
+carries no independent open question.  The analysis of the family — canonical form, growth
+engine, and the Collatz-like positivity invariant that is the reason it is a Cryptid —
+belongs to #152.
 
-The orbit runs through a single canonical family `(0, 0, C, 0, e)` carrying an
-exponentially growing "size" register `C` and a slowly-moving counter `e`. Each
-canonical state with `e ≥ 1` maps to the next canonical state by a clean macro-step
-whose behaviour depends only on `C mod 5` (a "multiply-by-8/5 base-5 odometer"). A
-parity split makes the intermediate register arithmetic uniform, so the ten rules
-below are indexed by `C mod 10` (writing `C = 10j + s`):
+The phase and macro lemmas below are retained only because the equivalence proof needs them
+on this side; the `Equivalence with #152` section further down assembles them into a shared
+driver.
 
-* `s = 0` : `C ↦ 16j`,      `e += 0`
-* `s = 1` : `C ↦ 16j+2`,    `e += 1`
-* `s = 2` : `C ↦ 16j+4`,    `e += 2`
-* `s = 3` : `C ↦ 16j+6`,    `e += 3`
-* `s = 4` : `C ↦ 16j+6`,    `e -= 1`
-* `s = 5` : `C ↦ 16j+8`,    `e += 0`
-* `s = 6` : `C ↦ 16j+10`,   `e += 1`
-* `s = 7` : `C ↦ 16j+12`,   `e += 2`
-* `s = 8` : `C ↦ 16j+14`,   `e += 3`
-* `s = 9` : `C ↦ 16j+14`,   `e -= 1`
-
-So `C` grows like `(8/5)ⁿ`, while `e` accumulates increments `+1, +2, +3, -1, 0`
-selected by the current base-5 digit `C mod 5`. The machine HALTS iff it ever
-reaches a canonical state `(0,0,C,0,0)`, i.e. iff the counter `e` ever hits `0`
-(then `R5` empties `d` and no rule can fire).
-
-## Why it is a Cryptid
-
-Whether `e` ever reaches `0` is governed by the base-5 digit sequence of an
-exponentially growing orbit, a Collatz-like statement with no elementary
-invariant. Averaged over `C mod 5`, `e` has drift `(1+2+3-1+0)/5 = +1` per
-macro-step; simulating `2·10⁵` macro-steps (during which `C` grows past `130000`
-bits) `e` climbs steadily to about `2·10⁵` and never once drops below its initial
-value `2`. The program therefore most likely does NOT halt, but a rigorous
-non-halting proof would require controlling the base-5 digit distribution of the
-orbit, which is intractable, so it is treated as a Cryptid.
-
-## What is proven (essentially complete high-level rules)
-
-The macros below cover EVERY canonical state (all five residue classes `C mod 5`,
-via a parity split into ten `C mod 10` cases), so they simulate the machine
-canonical-to-canonical for arbitrarily long. Each is written with a strictly
-positive input counter `e+1`; the only thing left unproven is that the counter `e`
-stays positive forever (the `s = 4` / `s = 9` rules are the ones that decrement it,
-so they are the potential `halt:` boundary when the counter reaches `1`).
-
-* `bootstrap` : `c₀ ⊢* (0,0,1,0,2)`, the first canonical state (`C = 1`, `e = 2`).
-* `macro0 … macro9` and `macroC2` : the canonical → next-canonical macro-steps —
-  the complete transition table.
-
-The macros are assembled from the reusable phase lemmas `engineChain` (the
-`R3,R1,R1` growth super-round), `evenTail`/`evenR2` (parity fix-up), `drainRound`
-+ `bdrainJ` (the `R3,R2,R2` drain super-round) with residue tails `tail0…tail4`,
-`tail1b`, and `ddrain` (the `R5` register-transfer that reloads `C`).
-
-Author: Claude Opus 4.8
-Tokens used: 182783
+Author: Claude Opus 4.8, Claude Opus 5
 -/
 
 namespace Sz23_694_unofficial_154
@@ -325,5 +282,154 @@ theorem macroC2 : ∀ e, (⟨0, 0, 2, 0, e+1⟩ : Q) [fm]⊢⁺ ⟨0, 0, 4, 0, e
   apply stepStar_trans (tail1b (1+2) e)
   apply stepStar_trans (ddrain ((1+2)+1) 0 (e+3))
   rw [show 0+((1+2)+1) = 4 from by ring]; finish
+
+/-!
+## Equivalence with #152
+
+#154 and #152 are not register relabelings, but their proven macro tables are the *same*
+abstract map on `(size, counter)`: #152 covers only the even sizes, and on those #154's
+table agrees with it entry for entry.  Their canonical orbits coincide from the third
+state on, so a shared driver compares them (see `BBfLean/Size23/Conjugacy.lean`).
+
+The size stays even and `≥ 4`, which is why the driver carries `V` with size `2V + 4`;
+that is exactly the range #152's five macros cover.  A canonical state with counter `0`
+is immediately dead in both machines.
+-/
+
+/-- Machine #152. -/
+abbrev fm152 := Sz23_694_unofficial_152.fm
+
+/-- The start configuration of #152. -/
+abbrev c152₀ := Sz23_694_unofficial_152.c₀
+
+/-- The shared abstract driver: `(V, C)` is the size `2V + 4` and the counter `C`. -/
+def dstep : ℕ × ℕ → ℕ × ℕ := fun p ↦
+  if p.1 % 5 = 0 then (8*(p.1/5)+1, p.2 - 1)
+  else if p.1 % 5 = 1 then (8*(p.1/5)+3, p.2 + 1)
+  else if p.1 % 5 = 2 then (8*(p.1/5)+5, p.2 + 3)
+  else if p.1 % 5 = 3 then (8*(p.1/5)+6, p.2)
+  else (8*(p.1/5)+8, p.2 + 2)
+
+/-- The driver is dead exactly when the counter has hit `0`. -/
+def Dead : ℕ × ℕ → Prop := fun p ↦ p.2 = 0
+
+/-- The driver state as a canonical state of #154. -/
+def emb : ℕ × ℕ → Q := fun p ↦ ⟨0, 0, 2*p.1 + 4, 0, p.2⟩
+
+/-- The driver state as a canonical state of #152. -/
+def emb152 : ℕ × ℕ → Sz23_694_unofficial_152.Q := fun p ↦ ⟨0, 0, 2*p.1 + 4, 0, p.2⟩
+
+theorem dstep0 (q C : ℕ) : dstep (5*q, C+1) = (8*q+1, C) := by
+  simp only [dstep]; rw [if_pos (by omega)]
+  congr 1
+  omega
+
+theorem dstep1 (q C : ℕ) : dstep (5*q+1, C+1) = (8*q+3, C+2) := by
+  simp only [dstep]; rw [if_neg (by omega), if_pos (by omega)]
+  congr 1
+  omega
+
+theorem dstep2 (q C : ℕ) : dstep (5*q+2, C+1) = (8*q+5, C+4) := by
+  simp only [dstep]; rw [if_neg (by omega), if_neg (by omega), if_pos (by omega)]
+  congr 1
+  omega
+
+theorem dstep3 (q C : ℕ) : dstep (5*q+3, C+1) = (8*q+6, C+1) := by
+  simp only [dstep]; rw [if_neg (by omega), if_neg (by omega), if_neg (by omega), if_pos (by omega)]
+  congr 1
+  omega
+
+theorem dstep4 (q C : ℕ) : dstep (5*q+4, C+1) = (8*q+8, C+3) := by
+  simp only [dstep]; rw [if_neg (by omega), if_neg (by omega), if_neg (by omega), if_neg (by omega)]
+  congr 1
+  omega
+
+theorem drive : ∀ p, ¬ Dead p → (emb p) [fm]⊢⁺ (emb (dstep p)) := by
+  rintro ⟨V, C⟩ hD
+  obtain ⟨C, rfl⟩ : ∃ C', C = C'+1 := ⟨C-1, by simp only [Dead] at hD; omega⟩
+  obtain ⟨q, h0 | h1 | h2 | h3 | h4⟩ :
+      ∃ q, V = 5*q ∨ V = 5*q+1 ∨ V = 5*q+2 ∨ V = 5*q+3 ∨ V = 5*q+4 := ⟨V/5, by omega⟩
+  · subst h0
+    have h := macro4 q C
+    rw [show 10*q+4 = 2*(5*q)+4 from by ring, show 16*q+6 = 2*(8*q+1)+4 from by ring] at h
+    rw [dstep0]
+    simpa only [emb] using h
+  · subst h1
+    have h := macro6 q C
+    rw [show 10*q+6 = 2*(5*q+1)+4 from by ring, show 16*q+10 = 2*(8*q+3)+4 from by ring] at h
+    rw [dstep1]
+    simpa only [emb] using h
+  · subst h2
+    have h := macro8 q C
+    rw [show 10*q+8 = 2*(5*q+2)+4 from by ring, show 16*q+14 = 2*(8*q+5)+4 from by ring] at h
+    rw [dstep2]
+    simpa only [emb] using h
+  · subst h3
+    have h := macro0 q C
+    rw [show 10*q+10 = 2*(5*q+3)+4 from by ring, show 16*q+16 = 2*(8*q+6)+4 from by ring] at h
+    rw [dstep3]
+    simpa only [emb] using h
+  · subst h4
+    have h := macro2 q C
+    rw [show 10*q+12 = 2*(5*q+4)+4 from by ring, show 16*q+20 = 2*(8*q+8)+4 from by ring] at h
+    rw [dstep4]
+    simpa only [emb] using h
+
+theorem drive152 : ∀ p, ¬ Dead p → (emb152 p) [fm152]⊢⁺ (emb152 (dstep p)) := by
+  rintro ⟨V, C⟩ hD
+  obtain ⟨C, rfl⟩ : ∃ C', C = C'+1 := ⟨C-1, by simp only [Dead] at hD; omega⟩
+  obtain ⟨q, h0 | h1 | h2 | h3 | h4⟩ :
+      ∃ q, V = 5*q ∨ V = 5*q+1 ∨ V = 5*q+2 ∨ V = 5*q+3 ∨ V = 5*q+4 := ⟨V/5, by omega⟩
+  · subst h0
+    have h := Sz23_694_unofficial_152.macro4 q C
+    rw [show 10*q+4 = 2*(5*q)+4 from by ring, show 16*q+6 = 2*(8*q+1)+4 from by ring] at h
+    rw [dstep0]
+    simpa only [emb152] using h
+  · subst h1
+    have h := Sz23_694_unofficial_152.macro6 q C
+    rw [show 10*q+6 = 2*(5*q+1)+4 from by ring, show 16*q+10 = 2*(8*q+3)+4 from by ring] at h
+    rw [dstep1]
+    simpa only [emb152] using h
+  · subst h2
+    have h := Sz23_694_unofficial_152.macro8 q C
+    rw [show 10*q+8 = 2*(5*q+2)+4 from by ring, show 16*q+14 = 2*(8*q+5)+4 from by ring] at h
+    rw [dstep2]
+    simpa only [emb152] using h
+  · subst h3
+    have h := Sz23_694_unofficial_152.macro0 q C
+    rw [show 10*q+10 = 2*(5*q+3)+4 from by ring, show 16*q+16 = 2*(8*q+6)+4 from by ring] at h
+    rw [dstep3]
+    simpa only [emb152] using h
+  · subst h4
+    have h := Sz23_694_unofficial_152.macro2 q C
+    rw [show 10*q+12 = 2*(5*q+4)+4 from by ring, show 16*q+20 = 2*(8*q+8)+4 from by ring] at h
+    rw [dstep4]
+    simpa only [emb152] using h
+
+theorem dead_halts : ∀ p, Dead p → halts fm (emb p) := by
+  rintro ⟨V, C⟩ hD
+  simp only [Dead] at hD
+  subst hD
+  simp only [emb]
+  exact halted_halts (by rfl)
+
+theorem dead_halts152 : ∀ p, Dead p → halts fm152 (emb152 p) := by
+  rintro ⟨V, C⟩ hD
+  simp only [Dead] at hD
+  subst hD
+  simp only [emb152]
+  exact halted_halts (by rfl)
+
+/-- **#154 halts iff #152 halts.** -/
+theorem halts_iff_152 : halts fm c₀ ↔ halts fm152 c152₀ := by
+  have p154 : c₀ [fm]⊢* (emb (0, 5)) := by
+    have h₁ := macro1 0 1
+    rw [show 10*0+1 = 1 from by ring, show 16*0+2 = 2 from by ring] at h₁
+    have h₂ := macroC2 2
+    refine stepStar_trans bootstrap (stepPlus_stepStar (stepPlus_trans h₁ ?_))
+    simpa only [emb] using h₂
+  exact (Conj.halts_iff_of_stepStar p154).trans
+    ((Conj.halts_iff_of_driver drive drive152 dead_halts dead_halts152 (0, 5)).trans
+      (Conj.halts_iff_of_stepStar Sz23_694_unofficial_152.bootstrap).symm)
 
 end Sz23_694_unofficial_154

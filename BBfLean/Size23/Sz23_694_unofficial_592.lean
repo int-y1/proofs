@@ -1,5 +1,6 @@
 import BBfLean.FM
 import Mathlib.Tactic.Ring
+import BBfLean.Size23.Sz23_694_unofficial_304
 
 /-!
 # sz23_694_unofficial #592: [9/10, 1/18, 14/3, 121/2, 5/7, 3/11]
@@ -16,57 +17,16 @@ Vector representation:
 
 This Fractran program may be a Cryptid.
 
-This machine is the register-relabel of #304 obtained by swapping registers `a`
-and `b` (identical rule order, so rule priority is preserved and every macro-step
-matches #304 positionally).
+It has the same high-level macro table as #304 — see that file for the canonical family,
+the growth engine, and the Collatz-like positivity invariant that is the reason both are
+Cryptids.  The two differ only in their starting counter, which is `1` higher here, so
+their orbits never meet and they remain separate open questions.
 
-## Orbit structure
+What does transfer is an implication: `nonhalt_304_imp_nonhalt` below says that if #304
+never halts then neither does this machine.  The phase and macro lemmas are retained
+because that proof needs them on this side.
 
-The orbit runs through a single canonical family `(0, 0, 0, d, e)` carrying a
-growing "size" `d` and a slowly-moving counter `e`. From `(0,0,0,d,e)` register
-`d` is first moved into `c` (`R5`), one `R6` pulls a unit into `b`, an `R3,R1`
-growth chain rebuilds `b` up to `d+1` while emptying `c`, and finally an `R3,R2`
-drain empties `b` back into `d`. The net map depends only on `d mod 3`:
-
-* `d ≡ 0` : `(0,0,0,3m+3,e+1) ⊢⁺ (0,0,0,4m+5,e+2)`  (`d ↦ (4d)/3+1`, `e += 1`)
-* `d ≡ 1` : `(0,0,0,3m+1,e+1) ⊢⁺ (0,0,0,4m+3,e+4)`  (`d ↦ (4d+5)/3`, `e += 3`)
-* `d ≡ 2` : `(0,0,0,3m+2,e+1) ⊢⁺ (0,0,0,4m+3,e)`    (`d ↦ (4d+1)/3`, `e -= 1`)
-
-So `d` is transformed by a "multiply-by-4/3 base-3 odometer" and grows like
-`(4/3)ⁿ`, while `e` accumulates increments `+1 / +3 / -1` selected by the current
-base-3 digit of `d`. The machine HALTS iff it reaches a state `(0,0,0,d,0)`, i.e.
-iff the counter `e` ever hits `0` (then `R5` empties `d` into `c` and `(0,0,c,0,0)`
-is dead).
-
-## Why it is a Cryptid
-
-Whether `e` ever reaches `0` is governed by the base-3 digit sequence of an
-exponentially growing orbit — a Collatz-like statement with no elementary
-invariant. Empirically the residues `d mod 3` equidistribute over `{0,1,2}`, so
-`e` has average drift `(+1+3-1)/3 = +1` per macro-step; simulating `6·10⁶` FM
-steps (during which `d` climbs past `520000`) `e` rises steadily and never once
-drops below its initial value `2`. The program therefore most likely does NOT
-halt, but a rigorous non-halting proof would require controlling the base-3 digit
-distribution of the orbit, which is intractable, so it is treated as a Cryptid.
-
-## What is proven (essentially complete high-level rules)
-
-The lemmas below cover EVERY canonical state (all three residue classes `d mod 3`,
-each written so the counter is `≥ 1`), so they simulate the machine
-canonical-to-canonical for arbitrarily long; the only thing left unproven is that
-the counter `e` stays positive forever.
-
-* `bootstrap` : `c₀ ⊢* (0,0,0,1,3)`, the first canonical state (`d ≡ 1`, `m = 0`).
-* `macro0` / `macro1` / `macro2` : the canonical → next-canonical macro-steps for
-  `d ≡ 0, 1, 2 (mod 3)` respectively — the complete transition table.
-
-The macro-steps are assembled from the reusable phase lemmas `transferR5` (the
-`R5` register-transfer of `d` into `c`), `growth` (the `R3,R1` growth chain that
-rebuilds `b` while emptying `c`) and `drain` (the `R3,R2` super-round draining `b`
-back into `d`).
-
-Author: Claude
-Tokens used: 54023
+Author: Claude, Claude Opus 5
 -/
 
 namespace Sz23_694_unofficial_592
@@ -157,5 +117,66 @@ theorem macro2 : ∀ m e, (⟨0, 0, 0, 3*m+2, e+1⟩ : Q) [fm]⊢⁺ ⟨0, 0, 0,
       show (0:ℕ)+(3*m+2) = 3*m+2 from by ring]
   apply stepStar_trans (drain (m+1) 0 (3*m+2) e)
   rw [show (3*m+2)+(m+1) = 4*m+3 from by ring]; finish
+
+/-!
+## Relation to #304
+
+#304 has the same high-level macro table as this machine, over the same canonical family
+with size `S` and counter `C`.  The two differ only in where their bootstraps land: this
+machine's counter starts `1` above #304's at the same size.
+
+Because the counter increment depends on the size alone, that gap of `1` is preserved by
+every macro-step, so #304's counter is always `1` below this machine's.  Hence #304
+running forever forces this machine to run forever — the counter here can never be the
+first to reach `0`.  The converse does not follow, and the two orbits never meet, so this
+is an implication and not an equivalence.
+-/
+
+/-- Machine #304. -/
+abbrev fm304 := Sz23_694_unofficial_304.fm
+
+/-- The start configuration of #304. -/
+abbrev c304₀ := Sz23_694_unofficial_304.c₀
+
+/-- A canonical state of #304 whose counter has hit `0` is dead. -/
+theorem halts304_of_counter_zero : ∀ S, halts fm304 (⟨0, 0, 0, S, 0⟩ : Sz23_694_unofficial_304.Q) := by
+  intro S
+  have h := Sz23_694_unofficial_304.transferR5 S 0 0
+  rw [show (0:ℕ)+S = S from by ring] at h
+  exact stepStar_halts h (halted_halts (by rcases S with _ | S <;> rfl))
+
+/-- **If #304 never halts then neither does this machine.** -/
+theorem nonhalt_304_imp_nonhalt : ¬halts fm304 c304₀ → ¬halts fm c₀ := by
+  intro h304
+  have hstart : ¬halts fm304 (⟨0, 0, 0, 0+1, 1+1⟩ : Sz23_694_unofficial_304.Q) := fun hc ↦
+    h304 (stepStar_halts Sz23_694_unofficial_304.bootstrap hc)
+  apply stepStar_not_halts_not_halts bootstrap
+  refine progress_nonhalt
+    (fun q ↦ ∃ m e, q = (⟨0, 0, 0, m+1, e+1+1⟩ : Q) ∧
+      ¬halts fm304 (⟨0, 0, 0, m+1, e+1⟩ : Sz23_694_unofficial_304.Q)) ?_ ⟨0, 1, rfl, hstart⟩
+  rintro q ⟨m, e, rfl, hm⟩
+  obtain ⟨t, h0 | h1 | h2 ⟩ : ∃ t, m = 3*t ∨ m = 3*t+1 ∨ m = 3*t+2 := ⟨m/3, by omega⟩
+  · subst h0
+    have hlo := Sz23_694_unofficial_304.macro1 t e
+    rw [show 4*t+3 = 4*t+2+1 from by ring, show e+4 = e+3+1 from by ring] at hlo
+    have hhi := macro1 t (e+1)
+    rw [show 4*t+3 = 4*t+2+1 from by ring, show e+1+4 = e+3+1+1 from by ring] at hhi
+    exact ⟨_, ⟨4*t+2, e+3, rfl, fun hc ↦ hm (stepPlus_halts hlo hc)⟩, hhi⟩
+  · subst h1
+    rcases e with _ | f
+    · have hz := Sz23_694_unofficial_304.macro2 t 0
+      rw [show 3*t+2 = 3*t+1+1 from by ring] at hz
+      exact absurd (stepPlus_halts hz (halts304_of_counter_zero (4*t+3))) hm
+    · have hlo := Sz23_694_unofficial_304.macro2 t (f+1)
+      rw [show 3*t+2 = 3*t+1+1 from by ring, show 4*t+3 = 4*t+2+1 from by ring] at hlo
+      have hhi := macro2 t (f+1+1)
+      rw [show 3*t+2 = 3*t+1+1 from by ring, show 4*t+3 = 4*t+2+1 from by ring] at hhi
+      exact ⟨_, ⟨4*t+2, f, rfl, fun hc ↦ hm (stepPlus_halts hlo hc)⟩, hhi⟩
+  · subst h2
+    have hlo := Sz23_694_unofficial_304.macro0 t e
+    rw [show 3*t+3 = 3*t+2+1 from by ring, show 4*t+5 = 4*t+4+1 from by ring, show e+2 = e+1+1 from by ring] at hlo
+    have hhi := macro0 t (e+1)
+    rw [show 3*t+3 = 3*t+2+1 from by ring, show 4*t+5 = 4*t+4+1 from by ring, show e+1+2 = e+1+1+1 from by ring] at hhi
+    exact ⟨_, ⟨4*t+4, e+1, rfl, fun hc ↦ hm (stepPlus_halts hlo hc)⟩, hhi⟩
 
 end Sz23_694_unofficial_592

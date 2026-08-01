@@ -1,5 +1,6 @@
 import BBfLean.FM
-import Mathlib.Tactic.Ring
+import BBfLean.Size23.Conjugacy
+import BBfLean.Size23.Sz23_694_unofficial_209
 
 /-!
 # sz23_694_unofficial #366: [5/6, 1/50, 7/2, 484/5, 3/11, 5/7]
@@ -14,68 +15,19 @@ Vector representation:
  0  0  1 -1  0
 ```
 
-This Fractran program may be a Cryptid. It most likely does NOT halt.
+This Fractran program may be a Cryptid.
 
-## Orbit structure
+It is a register relabeling of #209: with `σ⟨a,b,c,d,e⟩ = ⟨c, a, b, d, e⟩`, the conjugacy
+`fm209 ∘ σ = σ ∘ fm` holds as an identity of *total* functions (`conj`), which is what makes
+it transport halting rather than merely orbits. Here `σ c₀ ≠ c209₀`, but `c₀` reaches
+`⟨0, 0, 1, 0, 0⟩` in 2 steps and `σ⟨0, 0, 1, 0, 0⟩ = c209₀`, so a finite prefix is discarded
+with `Conj.halts_iff_of_stepStar`.
 
-The orbit runs through a single canonical family `(0, 0, 0, D, E)` carrying an
-exponentially growing "size" register `E` (register `5`) and a slowly-walking
-"counter" register `D` (register `4`). This machine is the mirror image of the
-proven Cryptid #363 with registers `4` and `5` swapped, but the fraction order
-flips the priority of the two `a`/`c`-consuming rules, so the odometer tail is
-derived independently here. Every reachable canonical state has `E ≡ 2 (mod 4)`
-with `E ≥ 2`, and maps to the next canonical state by a clean macro-step whose
-branch depends only on `E mod 20`. Writing `E = 20j+s`, the reachable residues
-are exactly `s ∈ {2,6,10,14,18}`:
+Hence `halts_iff_209 : halts fm c₀ ↔ halts fm209 c209₀`, and **all** of the analysis of this
+machine — the canonical family, the complete macro table, and the Collatz-like positivity
+invariant that is the reason it is a Cryptid — lives in #209. Nothing is duplicated here.
 
-* `E = 20j+2`  : `(0,0,0,D,20j+2) ⊢⁺ (0,0,0,D+3,24j+6)`    (`D += 3`)
-* `E = 20j+6`  : `(0,0,0,D,20j+6) ⊢⁺ (0,0,0,D+2,24j+10)`   (`D += 2`)
-* `E = 20j+10` : `(0,0,0,D,20j+10)⊢⁺ (0,0,0,D+1,24j+14)`   (`D += 1`)
-* `E = 20j+14` : `(0,0,0,D,20j+14)⊢⁺ (0,0,0,D,  24j+18)`   (`D += 0`)
-* `E = 20j+18` : `(0,0,0,D,20j+18)⊢⁺ (0,0,0,D-1,24j+22)`   (`D -= 1`)
-
-So `E` is transformed by a "multiply-by-6/5" odometer and grows by a factor of
-about `6/5` at every macro-step (`E = 20j+s ↦ 24j+s+4`), while the counter `D`
-accumulates the increments `+3 / +2 / +1 / 0 / -1` selected by `E mod 20`.
-
-## Why it is a Cryptid
-
-The machine has no nontrivial linear invariant, so a pure-invariant argument is
-impossible. Because `E` grows by a factor `6/5` at every step, `E → ∞` and the
-orbit almost certainly never halts; the only halting route is for the counter `D`
-to hit `0` on a `E ≡ 18 (mod 20)` step (the sole step that decreases `D`, after
-which the kick-off rule `R6` can no longer fire and the machine dies at
-`(0,E,0,0,0)`). Which residue class the current `E` falls into is governed by the
-base-`20` digits produced by a `6/5`-map orbit — number-theoretically as
-unpredictable as a Collatz orbit, with no elementary invariant. Empirically the
-increments give `D` a strong positive average drift; simulating `2·10^5`
-macro-steps (during which `E` grows past `10^4000`) the counter `D` climbs
-steadily and never returns to `0`. The program therefore most likely does NOT
-halt, but a rigorous non-halting proof would require controlling the residue
-distribution of a `6/5`-map orbit, which is intractable, so it is treated as a
-Cryptid.
-
-## What is proven (essentially complete high-level rules)
-
-The macro-steps below are dispatched by `E mod 20` (the reachable `E` are always
-`≡ 2 (mod 4)`, so these five residues cover EVERY reachable canonical state).
-Together they simulate the machine canonical-to-canonical for arbitrarily long;
-the only thing left unproven is that the counter `D` stays positive on
-`E ≡ 18 (mod 20)` steps forever.
-
-* `bootstrap` : `c₀ ⊢* (0,0,0,2,2)`, the first canonical state (covered by `macro_s2`).
-* `macro_s2 … macro_s18` : the canonical → next-canonical macro-steps for
-  `E ≡ 2,6,10,14,18 (mod 20)` respectively — the complete transition table, each
-  written so the input counter is `D = f + 1 ≥ 1`.
-
-The macro-steps are assembled from the reusable phase lemmas `phaseA` (the `R5`
-register-transfer draining `E` into `b`), `phaseC` (the `R4,R1,R1` super-round
-draining `b` two units at a time while building `c` and `e`), and `phaseD` (the
-`R4,R2,R2` super-round draining five units of `c` per round into `e`), followed by
-a short residue-specific odometer tail whose `R3` firings advance the counter `D`.
-
-Author: Claude
-Tokens used: 92457
+Author: Claude, Claude Opus 5
 -/
 
 namespace Sz23_694_unofficial_366
@@ -91,112 +43,32 @@ def fm : Q → Option Q := fun q ↦ match q with
   | ⟨a, b, c, d+1, e⟩ => some ⟨a, b, c+1, d, e⟩
   | _ => none
 
-/-- Register-transfer drain (`R5` repeated): with `a = c = 0`, every unit of `e`
-is moved into `b` (`d` is a spectator). -/
-theorem phaseA : ∀ E b d, (⟨0, b, 0, d, E⟩ : Q) [fm]⊢* ⟨0, b+E, 0, d, 0⟩ := by
-  intro E; induction E with
-  | zero => intro b d; rw [show b+0 = b from by ring]; finish
-  | succ E ih =>
-    intro b d
-    step fm
-    apply stepStar_trans (ih (b+1) d)
-    rw [show (b+1)+E = b+(E+1) from by ring]; finish
+/-- Machine #209. -/
+abbrev fm209 := Sz23_694_unofficial_209.fm
 
-/-- `b`-drain super-round (`R4,R1,R1` repeated): with `a = 0`, every round removes
-two units of `b`, adds one to `c` and two to `e`. -/
-theorem phaseC : ∀ k C d e, (⟨0, 2*k, C+1, d, e⟩ : Q) [fm]⊢* ⟨0, 0, C+1+k, d, e+2*k⟩ := by
-  intro k; induction k with
-  | zero =>
-    intro C d e
-    rw [show (2*0:ℕ) = 0 from by ring, show C+1+0 = C+1 from by ring, show e+2*0 = e from by ring]
-    finish
-  | succ k ih =>
-    intro C d e
-    rw [show 2*(k+1) = 2*k+1+1 from by ring]
-    step fm; step fm; step fm
-    apply stepStar_trans (ih (C+1) d (e+2))
-    rw [show (C+1)+1+k = C+1+(k+1) from by ring, show (e+2)+2*k = e+2*(k+1) from by ring]
-    finish
+/-- The start configuration of #209. -/
+abbrev c209₀ := Sz23_694_unofficial_209.c₀
 
-/-- `c`-drain super-round (`R4,R2,R2` repeated): with `a = b = 0`, every round
-removes five units of `c` and adds two to `e`. -/
-theorem phaseD : ∀ k c d e, (⟨0, 0, c+5*k, d, e⟩ : Q) [fm]⊢* ⟨0, 0, c, d, e+2*k⟩ := by
-  intro k; induction k with
-  | zero => intro c d e; rw [show c+5*0 = c from by ring, show e+2*0 = e from by ring]; finish
-  | succ k ih =>
-    intro c d e
-    rw [show c+5*(k+1) = c+5*k+2+2+1 from by ring]
-    step fm; step fm; step fm
-    apply stepStar_trans (ih c d (e+2))
-    rw [show (e+2)+2*k = e+2*(k+1) from by ring]; finish
+/-- The register relabeling `⟨a,b,c,d,e⟩ ↦ ⟨c, a, b, d, e⟩`. -/
+def σ : Q → Sz23_694_unofficial_209.Q := fun q ↦ match q with
+  | ⟨a, b, c, d, e⟩ => ⟨c, a, b, d, e⟩
 
-/-- Macro-step for `E ≡ 2 (mod 20)` (`E = 20j+2`): `D += 3`. -/
-theorem macro_s2 : ∀ j f, (⟨0, 0, 0, f+1, 20*j+2⟩ : Q) [fm]⊢⁺ ⟨0, 0, 0, f+4, 24*j+6⟩ := by
-  intro j f
-  apply stepStar_stepPlus_stepPlus (phaseA (20*j+2) 0 (f+1))
-  step fm
-  rw [show (0:ℕ)+(20*j+2) = 2*(10*j+1) from by ring]
-  apply stepStar_trans (phaseC (10*j+1) 0 f 0)
-  rw [show 0+1+(10*j+1) = 2+5*(2*j) from by ring, show (0:ℕ)+2*(10*j+1) = 20*j+2 from by ring]
-  apply stepStar_trans (phaseD (2*j) 2 f (20*j+2))
-  rw [show (20*j+2)+2*(2*j) = 24*j+2 from by ring]
-  step fm; step fm; step fm; step fm; step fm; step fm
-  finish
+/-- **The conjugacy** `fm209 ∘ σ = σ ∘ fm`, as an identity of total functions. -/
+theorem conj (q : Q) : fm209 (σ q) = (fm q).map σ := by
+  obtain ⟨a, b, c, d, e⟩ := q
+  rcases a with _ | a <;>
+    rcases b with _ | b <;>
+    rcases c with _ | _ | c <;>
+    rcases d with _ | d <;>
+    rcases e with _ | e <;>
+    rfl
 
-/-- Macro-step for `E ≡ 6 (mod 20)` (`E = 20j+6`): `D += 2`. -/
-theorem macro_s6 : ∀ j f, (⟨0, 0, 0, f+1, 20*j+6⟩ : Q) [fm]⊢⁺ ⟨0, 0, 0, f+3, 24*j+10⟩ := by
-  intro j f
-  apply stepStar_stepPlus_stepPlus (phaseA (20*j+6) 0 (f+1))
-  step fm
-  rw [show (0:ℕ)+(20*j+6) = 2*(10*j+3) from by ring]
-  apply stepStar_trans (phaseC (10*j+3) 0 f 0)
-  rw [show 0+1+(10*j+3) = 4+5*(2*j) from by ring, show (0:ℕ)+2*(10*j+3) = 20*j+6 from by ring]
-  apply stepStar_trans (phaseD (2*j) 4 f (20*j+6))
-  rw [show (20*j+6)+2*(2*j) = 24*j+6 from by ring]
-  step fm; step fm; step fm; step fm; step fm; step fm
-  finish
+/-- `c₀` reaches a configuration that `σ` sends exactly to `c209₀`. -/
+theorem shift : c₀ [fm]⊢* (⟨0, 0, 1, 0, 0⟩ : Q) := by execute fm 2
 
-/-- Macro-step for `E ≡ 10 (mod 20)` (`E = 20j+10`): `D += 1`. -/
-theorem macro_s10 : ∀ j f, (⟨0, 0, 0, f+1, 20*j+10⟩ : Q) [fm]⊢⁺ ⟨0, 0, 0, f+2, 24*j+14⟩ := by
-  intro j f
-  apply stepStar_stepPlus_stepPlus (phaseA (20*j+10) 0 (f+1))
-  step fm
-  rw [show (0:ℕ)+(20*j+10) = 2*(10*j+5) from by ring]
-  apply stepStar_trans (phaseC (10*j+5) 0 f 0)
-  rw [show 0+1+(10*j+5) = 1+5*(2*j+1) from by ring, show (0:ℕ)+2*(10*j+5) = 20*j+10 from by ring]
-  apply stepStar_trans (phaseD (2*j+1) 1 f (20*j+10))
-  rw [show (20*j+10)+2*(2*j+1) = 24*j+12 from by ring]
-  step fm; step fm; step fm
-  finish
-
-/-- Macro-step for `E ≡ 14 (mod 20)` (`E = 20j+14`): `D += 0`. -/
-theorem macro_s14 : ∀ j f, (⟨0, 0, 0, f+1, 20*j+14⟩ : Q) [fm]⊢⁺ ⟨0, 0, 0, f+1, 24*j+18⟩ := by
-  intro j f
-  apply stepStar_stepPlus_stepPlus (phaseA (20*j+14) 0 (f+1))
-  step fm
-  rw [show (0:ℕ)+(20*j+14) = 2*(10*j+7) from by ring]
-  apply stepStar_trans (phaseC (10*j+7) 0 f 0)
-  rw [show 0+1+(10*j+7) = 3+5*(2*j+1) from by ring, show (0:ℕ)+2*(10*j+7) = 20*j+14 from by ring]
-  apply stepStar_trans (phaseD (2*j+1) 3 f (20*j+14))
-  rw [show (20*j+14)+2*(2*j+1) = 24*j+16 from by ring]
-  step fm; step fm; step fm
-  finish
-
-/-- Macro-step for `E ≡ 18 (mod 20)` (`E = 20j+18`): `D -= 1` (the sole decreasing
-branch — the only route to halting). -/
-theorem macro_s18 : ∀ j f, (⟨0, 0, 0, f+1, 20*j+18⟩ : Q) [fm]⊢⁺ ⟨0, 0, 0, f, 24*j+22⟩ := by
-  intro j f
-  apply stepStar_stepPlus_stepPlus (phaseA (20*j+18) 0 (f+1))
-  step fm
-  rw [show (0:ℕ)+(20*j+18) = 2*(10*j+9) from by ring]
-  apply stepStar_trans (phaseC (10*j+9) 0 f 0)
-  rw [show 0+1+(10*j+9) = 0+5*(2*j+2) from by ring, show (0:ℕ)+2*(10*j+9) = 20*j+18 from by ring]
-  apply stepStar_trans (phaseD (2*j+2) 0 f (20*j+18))
-  rw [show (20*j+18)+2*(2*j+2) = 24*j+22 from by ring]
-  finish
-
-/-- Opening: `c₀` reaches the first canonical state `(0,0,0,2,2)`. -/
-theorem bootstrap : c₀ [fm]⊢* (⟨0, 0, 0, 2, 2⟩ : Q) := by
-  execute fm 5
+/-- **#366 halts iff #209 halts.** -/
+theorem halts_iff_209 : halts fm c₀ ↔ halts fm209 c209₀ :=
+  (Conj.halts_iff_of_stepStar shift).trans
+    (Conj.halts_conj conj (⟨0, 0, 1, 0, 0⟩ : Q)).symm
 
 end Sz23_694_unofficial_366

@@ -1,5 +1,6 @@
 import BBfLean.FM
 import Mathlib.Tactic.Ring
+import BBfLean.Size23.Sz23_694_unofficial_77
 
 /-!
 # sz23_694_unofficial #156: [14/15, 1/18, 11/3, 63/2, 5/7, 3/11]
@@ -14,64 +15,18 @@ Vector representation:
  0  1  0  0 -1
 ```
 
-This Fractran program may be a Cryptid. It most likely does NOT halt.
+This Fractran program may be a Cryptid.
 
-## Orbit structure
+It has the same high-level macro table as #77 — see that file for the canonical family,
+the growth engine, and the Collatz-like positivity invariant that is the reason both are
+Cryptids.  The two differ only in their starting counter, which is `1` higher here, so
+their orbits never meet and they remain separate open questions.
 
-The orbit runs through a single canonical family `(0, 0, 0, D, e)` carrying an
-exponentially growing "size" register `D` (register `4`) and a slowly-growing
-"carry" counter `e` (register `5`). Every canonical state maps to the next by a
-clean macro-step whose branch depends only on `D mod 4` — a base-`4` *odometer*
-that multiplies `D` by `7/4` (rounding half up):
+What does transfer is an implication: `nonhalt_77_imp_nonhalt` below says that if #77
+never halts then neither does this machine.  The phase and macro lemmas are retained
+because that proof needs them on this side.
 
-* `D = 4j+1` : `(0,0,0,4j+1,e) ⊢⁺ (0,0,0,7j+2, e+1)`  (`D ↦ (7D+1)/4`, `e += 1`)
-* `D = 4j+2` : `(0,0,0,4j+2,e) ⊢⁺ (0,0,0,7j+4, e+2)`  (`D ↦ (7D+2)/4`, `e += 2`)
-* `D = 4j+3` : `(0,0,0,4j+3,e) ⊢⁺ (0,0,0,7j+5, e-1)`  (`D ↦ (7D-1)/4`, `e -= 1`)
-* `D = 4j+4` : `(0,0,0,4j+4,e) ⊢⁺ (0,0,0,7j+7, e  )`  (`D ↦ 7D/4`,     `e += 0`)
-
-So `D` grows by a factor of about `7/4` at every macro-step, while the carry `e`
-accumulates the increments `+1 / +2 / -1 / 0` selected by `D mod 4`. The machine
-HALTS iff it ever reaches a canonical state with `e = 0`, because then, after `R5`
-drains `D` into `c`, the kick-off rule `R6` (which needs `e ≥ 1`) cannot fire and
-the orbit gets stuck at `(0, 0, D, 0, 0)`.
-
-## Why it is a Cryptid
-
-Because `D` grows by a factor `7/4` every step, `D → ∞` and the orbit almost
-certainly never halts; the only halting route is for the carry `e` to hit `0` on a
-`D ≡ 3 (mod 4)` step, the sole step that decreases `e`. Which residue class the
-current `D` falls into is governed by the base-`4` digits produced by a `7/4`-map
-orbit — number-theoretically as unpredictable as a Collatz orbit, with no
-elementary (linear) invariant (one checks directly that the only functional linear
-combination of the five registers preserved by all six rules is the zero one).
-Empirically the residues `D mod 4` equidistribute (`≈ 0.248 / 0.251 / 0.252 /
-0.248` over `6000` macro-steps), so `e` has a positive average drift of about
-`+0.5` per macro-step; simulating `6000` macro-steps (during which `D` grows past
-`1450` decimal digits) `e` climbs steadily to about `3000`, the longest run of
-consecutive `D ≡ 3` steps is `5`, and `e` never drops below its initial value `2`.
-The program therefore most likely does NOT halt, but a rigorous non-halting proof
-would require controlling the residue distribution of a `7/4`-map orbit, which is
-intractable, so it is treated as a Cryptid.
-
-## What is proven (essentially complete high-level rules)
-
-The lemmas below cover EVERY canonical state (all four residue classes of `D`), so
-they simulate the machine canonical-to-canonical for arbitrarily long; the only
-thing left unproven is that the carry `e` stays positive on `D ≡ 3` steps forever.
-
-* `bootstrap` : `c₀ ⊢* (0,0,0,1,2)`, the first canonical state covered by the macros.
-* `macro1` / `macro2` / `macro3` / `macro0` : the canonical → next-canonical
-  macro-steps for `D ≡ 1, 2, 3, 0 (mod 4)` respectively — the complete transition
-  table. Each is stated with the counter `≥ 1` (parameter `f+1`).
-
-The macro-steps are assembled from the reusable phase lemmas `drain5` (the `R5`
-register-transfer draining `D` into `c`), `phaseA` (the `R4,R1,R1` super-round that
-consumes two units of `c`, adding one to `a` and three to `d`) and `phaseB` (the
-`R4,R2` super-round that drains the carry `a` two units at a time, adding one to
-`d`), plus short residue-specific `R4,R1,R3` / `R4,R3,R3` tails.
-
-Author: Claude Opus 4.8
-Tokens used: 122983
+Author: Claude Opus 4.8, Claude Opus 5
 -/
 
 namespace Sz23_694_unofficial_156
@@ -180,5 +135,70 @@ theorem macro0 : ∀ j f, (⟨0, 0, 0, 4*j+4, f+1⟩ : Q) [fm]⊢⁺ ⟨0, 0, 0,
 /-- Opening: `c₀` reaches the first canonical state `(0,0,0,1,2)`. -/
 theorem bootstrap : c₀ [fm]⊢* (⟨0, 0, 0, 1, 2⟩ : Q) := by
   execute fm 3
+
+/-!
+## Relation to #77
+
+#77 has the same high-level macro table as this machine, over the same canonical family
+with size `S` and counter `C`.  The two differ only in where their bootstraps land: this
+machine's counter starts `1` above #77's at the same size.
+
+Because the counter increment depends on the size alone, that gap of `1` is preserved by
+every macro-step, so #77's counter is always `1` below this machine's.  Hence #77
+running forever forces this machine to run forever — the counter here can never be the
+first to reach `0`.  The converse does not follow, and the two orbits never meet, so this
+is an implication and not an equivalence.
+-/
+
+/-- Machine #77. -/
+abbrev fm77 := Sz23_694_unofficial_77.fm
+
+/-- The start configuration of #77. -/
+abbrev c77₀ := Sz23_694_unofficial_77.c₀
+
+/-- A canonical state of #77 whose counter has hit `0` is dead. -/
+theorem halts77_of_counter_zero : ∀ S, halts fm77 (⟨0, 0, S, 0, 0⟩ : Sz23_694_unofficial_77.Q) := by
+  intro S
+  exact halted_halts (by rcases S with _ | S <;> rfl)
+
+/-- **If #77 never halts then neither does this machine.** -/
+theorem nonhalt_77_imp_nonhalt : ¬halts fm77 c77₀ → ¬halts fm c₀ := by
+  intro h77
+  have hstart : ¬halts fm77 (⟨0, 0, 0+1, 0, 0+1⟩ : Sz23_694_unofficial_77.Q) := fun hc ↦
+    h77 (stepStar_halts Sz23_694_unofficial_77.bootstrap hc)
+  apply stepStar_not_halts_not_halts bootstrap
+  refine progress_nonhalt
+    (fun q ↦ ∃ m e, q = (⟨0, 0, 0, m+1, e+1+1⟩ : Q) ∧
+      ¬halts fm77 (⟨0, 0, m+1, 0, e+1⟩ : Sz23_694_unofficial_77.Q)) ?_ ⟨0, 0, rfl, hstart⟩
+  rintro q ⟨m, e, rfl, hm⟩
+  obtain ⟨t, h0 | h1 | h2 | h3 ⟩ : ∃ t, m = 4*t ∨ m = 4*t+1 ∨ m = 4*t+2 ∨ m = 4*t+3 := ⟨m/4, by omega⟩
+  · subst h0
+    have hlo := Sz23_694_unofficial_77.macro1 t e
+    rw [show 7*t+2 = 7*t+1+1 from by ring, show e+2 = e+1+1 from by ring] at hlo
+    have hhi := macro1 t (e+1)
+    rw [show 7*t+2 = 7*t+1+1 from by ring, show e+1+2 = e+1+1+1 from by ring] at hhi
+    exact ⟨_, ⟨7*t+1, e+1, rfl, fun hc ↦ hm (stepPlus_halts hlo hc)⟩, hhi⟩
+  · subst h1
+    have hlo := Sz23_694_unofficial_77.macro2 t e
+    rw [show 4*t+2 = 4*t+1+1 from by ring, show 7*t+4 = 7*t+3+1 from by ring, show e+3 = e+2+1 from by ring] at hlo
+    have hhi := macro2 t (e+1)
+    rw [show 4*t+2 = 4*t+1+1 from by ring, show 7*t+4 = 7*t+3+1 from by ring, show e+1+3 = e+2+1+1 from by ring] at hhi
+    exact ⟨_, ⟨7*t+3, e+2, rfl, fun hc ↦ hm (stepPlus_halts hlo hc)⟩, hhi⟩
+  · subst h2
+    rcases e with _ | f
+    · have hz := Sz23_694_unofficial_77.macro3 t 0
+      rw [show 4*t+3 = 4*t+2+1 from by ring] at hz
+      exact absurd (stepPlus_halts hz (halts77_of_counter_zero (7*t+5))) hm
+    · have hlo := Sz23_694_unofficial_77.macro3 t (f+1)
+      rw [show 4*t+3 = 4*t+2+1 from by ring, show 7*t+5 = 7*t+4+1 from by ring] at hlo
+      have hhi := macro3 t (f+1+1)
+      rw [show 4*t+3 = 4*t+2+1 from by ring, show 7*t+5 = 7*t+4+1 from by ring] at hhi
+      exact ⟨_, ⟨7*t+4, f, rfl, fun hc ↦ hm (stepPlus_halts hlo hc)⟩, hhi⟩
+  · subst h3
+    have hlo := Sz23_694_unofficial_77.macro0 t e
+    rw [show 4*t+4 = 4*t+3+1 from by ring, show 7*t+7 = 7*t+6+1 from by ring] at hlo
+    have hhi := macro0 t (e+1)
+    rw [show 4*t+4 = 4*t+3+1 from by ring, show 7*t+7 = 7*t+6+1 from by ring] at hhi
+    exact ⟨_, ⟨7*t+6, e, rfl, fun hc ↦ hm (stepPlus_halts hlo hc)⟩, hhi⟩
 
 end Sz23_694_unofficial_156

@@ -1,5 +1,7 @@
 import BBfLean.FM
 import Mathlib.Tactic.Ring
+import BBfLean.Size23.Conjugacy
+import BBfLean.Size23.Sz23_694_unofficial_17
 
 /-!
 # sz23_694_unofficial #247: [27/35, 1/33, 25/3, 22/25, 21/2]
@@ -15,62 +17,17 @@ Vector representation:
 
 This Fractran program may be a Cryptid.
 
-## Orbit structure
+It is proven equivalent to #17: `halts_iff_17 : halts fm c₀ ↔ halts fm17 c17₀`.  The two
+machines have the same high-level macro table, so this one halts exactly when #17 does and
+carries no independent open question.  The analysis of the family — canonical form, growth
+engine, and the Collatz-like positivity invariant that is the reason it is a Cryptid —
+belongs to #17.
 
-The orbit runs through a single canonical family `(a, 0, c, 0, 0)` carrying a small
-"carry" counter `a` (register `1`) and an exponentially growing counter `c`
-(register `3`). Every canonical state maps to the next by a clean macro-step whose
-branch depends only on the parity of `c`:
+The phase and macro lemmas below are retained only because the equivalence proof needs them
+on this side; the `Equivalence with #17` section further down assembles them into a shared
+driver.
 
-* `c` odd  (`c = 2n+11`) : `(a,0,2n+11,0,0) ⊢⁺ (a+2,0,5n+12,0,0)`  (`c ↦ (5c-31)/2`, `a += 2`)
-* `c` even (`c = 2m+2`)  : `(a+1,0,2m+2,0,0) ⊢⁺ (a,0,5m+12,0,0)`  (`c ↦ 5c/2+7`, `a -= 1`)
-
-So `c` is transformed by a "multiply-by-5/2" Collatz-like map and grows by a factor
-of about `5/2` every macro-step, while the carry `a` accumulates the increments
-`+2 / -1` selected by the parity of the current `c`. The machine HALTS iff it ever
-reaches a canonical state with `a = 0` and `c` even, since then the `A4`/`A5`/`A2`
-drain empties both `a` and `c` and the orbit gets stuck at `(0,0,0,d,0)`.
-
-This is exactly the matrix-similar mirror of the accepted Cryptid #17 (a register
-relabel `c₁₇↦e, d₁₇↦c, e₁₇↦d`, which swaps the priority of the two two-register
-rules); the induced `5/2`-Collatz map on the size register and the `±` carry walk
-are identical.
-
-## Why it is a Cryptid
-
-Because `c` grows by a factor `5/2` at every step, `c → ∞` and the orbit almost
-certainly never halts; the only halting route is for the carry `a` to hit `0`
-exactly on an even-`c` step. `a` decreases (by one) precisely on even-`c` steps and
-increases (by two) on odd-`c` steps, so a maximal run of consecutive decreases has
-length equal to the number of leading even steps, governed by the `2`-adic
-structure of a `5/2`-Collatz orbit — number-theoretically unpredictable, with no
-elementary invariant. Empirically the parities of `c` equidistribute, so `a` has
-average drift `+1/2` per macro-step; simulating `2·10⁵` macro-steps (during which
-`c` grows past `2.6·10⁵` bits) `a` climbs steadily, never reaching `0` on an even
-step, and no uncovered residue is ever visited. The program therefore most likely
-does NOT halt, but a rigorous non-halting proof would require controlling the parity
-distribution of a `5/2`-Collatz orbit, which is intractable, so it is treated as a
-Cryptid.
-
-## What is proven (essentially complete high-level rules)
-
-The lemmas below cover EVERY reachable canonical state (both parity classes: every
-odd `c ≥ 11` and every even `c ≥ 2`), so they simulate the machine
-canonical-to-canonical for arbitrarily long; the only thing left unproven is that
-the carry `a` stays positive on even-`c` steps forever.
-
-* `bootstrap` : `c₀ ⊢* (2,0,2,0,0)`, the first canonical state covered by the macros.
-* `oddmacro` / `evenmacro` : the canonical → next-canonical macro-steps for odd and
-  even `c` respectively — the complete transition table.
-
-The macro-steps are assembled from the reusable phase lemmas `a4drain` (the `A4`
-register-transfer draining `c` into `a` and `e`), `a3drain` (the `A3` drain moving
-`b` into `c`), `a2drain` (the `A2` drain pairing off `b` against `e`), `a5a2drain`
-(the `A5,A2` super-round moving `a` into `d`), `loopd` (the `A3,A1,A1` growth loop
-preserving `2b+c+5d`) and `loopentry` (the loop entry from `(a,0,2,d+2,0)`).
-
-Author: Claude Opus 4.8
-Tokens used: 101122
+Author: Claude Opus 4.8, Claude Opus 5
 -/
 
 namespace Sz23_694_unofficial_247
@@ -186,5 +143,116 @@ theorem evenmacro : ∀ A m, (⟨A+1, 0, 2*m+2, 0, 0⟩ : Q) [fm]⊢⁺ ⟨A, 0,
 /-- Opening: `c₀` reaches the first canonical state `(2,0,2,0,0)`. -/
 theorem bootstrap : c₀ [fm]⊢* (⟨2, 0, 2, 0, 0⟩ : Q) := by
   execute fm 15
+
+/-!
+## Equivalence with #17
+
+#17 and #247 are *not* register relabelings: the docstring's relabel
+`c₁₇↦e, d₁₇↦c, e₁₇↦d` swaps the priority of two rules whose guards overlap, and the
+resulting conjugacy genuinely fails (on states with `b,c,d,e ≥ 1`, which the orbit does
+visit). But their proven macro tables are the *same* abstract map, so they can be
+compared with a shared driver instead — see `BBfLean/Size23/Conjugacy.lean`.
+
+The driver state `(a, X)` stands for carry `a` and size `X + 12`; `X + 12 ≥ 12` is exactly
+what makes both machines' macro-steps applicable at both parities (`#17` covers odd sizes
+`≥ 9`, `#247` odd sizes `≥ 11`), and the driver is closed because every macro output is
+`≥ 12`.  Both orbits reach `(a, X) = (1, 0)` after their bootstrap plus one even macro.
+-/
+
+/-- Machine #17. -/
+abbrev fm17 := Sz23_694_unofficial_17.fm
+
+/-- The start configuration of #17. -/
+abbrev c17₀ := Sz23_694_unofficial_17.c₀
+
+/-- The halting route for #247: carry `a = 0` with the size even. -/
+theorem halts_even : ∀ m, halts fm (⟨0, 0, 2*m+2, 0, 0⟩ : Q) := by
+  intro m
+  have h₁ := a4drain (m+1) 0 0 0
+  rw [show (0:ℕ)+2*(m+1) = 2*m+2 from by ring, show (0:ℕ)+(m+1) = m+1 from by ring] at h₁
+  have h₂ := a5a2drain (m+1) 0 0
+  rw [show (0:ℕ)+(m+1) = m+1 from by ring] at h₂
+  exact stepStar_halts (stepStar_trans h₁ h₂) (halted_halts (by rfl))
+
+/-- The shared abstract driver: carry `a`, size `X + 12`. -/
+def dstep : ℕ × ℕ → ℕ × ℕ := fun p ↦
+  if p.2 % 2 = 0 then (p.1 - 1, 5*(p.2/2) + 25) else (p.1 + 2, 5*(p.2/2) + 5)
+
+/-- The driver is dead exactly when the carry has hit `0` on an even size. -/
+def Dead : ℕ × ℕ → Prop := fun p ↦ p.2 % 2 = 0 ∧ p.1 = 0
+
+/-- The driver state as a canonical state of #247. -/
+def emb : ℕ × ℕ → Q := fun p ↦ ⟨p.1, 0, p.2 + 12, 0, 0⟩
+
+/-- The driver state as a canonical state of #17. -/
+def emb17 : ℕ × ℕ → Sz23_694_unofficial_17.Q := fun p ↦ ⟨p.1, 0, 0, p.2 + 12, 0⟩
+
+theorem dstep_even (A j : ℕ) : dstep (A+1, 2*j) = (A, 5*j+25) := by
+  simp only [dstep]; rw [if_pos (by omega)]; simp only [Prod.mk.injEq]; omega
+
+theorem dstep_odd (a j : ℕ) : dstep (a, 2*j+1) = (a+2, 5*j+5) := by
+  simp only [dstep]; rw [if_neg (by omega)]; simp only [Prod.mk.injEq, true_and]; omega
+
+theorem drive : ∀ p, ¬ Dead p → (emb p) [fm]⊢⁺ (emb (dstep p)) := by
+  rintro ⟨a, X⟩ hD
+  obtain ⟨j, hj | hj⟩ : ∃ j, X = 2*j ∨ X = 2*j+1 := ⟨X/2, by omega⟩
+  · obtain ⟨A, rfl⟩ : ∃ A, a = A+1 := ⟨a-1, by simp only [Dead, hj] at hD; omega⟩
+    subst hj
+    have h := evenmacro A (j+5)
+    rw [show 2*(j+5)+2 = 2*j+12 from by ring, show 5*(j+5)+12 = 5*j+25+12 from by ring] at h
+    rw [dstep_even]; simp only [emb]; exact h
+  · subst hj
+    have h := oddmacro a (j+1)
+    rw [show 2*(j+1)+11 = (2*j+1)+12 from by ring,
+        show 5*(j+1)+12 = (5*j+5)+12 from by ring] at h
+    rw [dstep_odd]; simp only [emb]; exact h
+
+theorem drive17 : ∀ p, ¬ Dead p → (emb17 p) [fm17]⊢⁺ (emb17 (dstep p)) := by
+  rintro ⟨a, X⟩ hD
+  obtain ⟨j, hj | hj⟩ : ∃ j, X = 2*j ∨ X = 2*j+1 := ⟨X/2, by omega⟩
+  · obtain ⟨A, rfl⟩ : ∃ A, a = A+1 := ⟨a-1, by simp only [Dead, hj] at hD; omega⟩
+    subst hj
+    have h := Sz23_694_unofficial_17.evenmacro A (j+5)
+    rw [show 2*(j+5)+2 = 2*j+12 from by ring, show 5*(j+5)+12 = 5*j+25+12 from by ring] at h
+    rw [dstep_even]; simp only [emb17]; exact h
+  · subst hj
+    have h := Sz23_694_unofficial_17.oddmacro a (j+2)
+    rw [show 2*(j+2)+9 = (2*j+1)+12 from by ring,
+        show 5*(j+2)+7 = (5*j+5)+12 from by ring] at h
+    rw [dstep_odd]; simp only [emb17]; exact h
+
+theorem dead_halts : ∀ p, Dead p → halts fm (emb p) := by
+  rintro ⟨a, X⟩ ⟨hX, ha⟩
+  simp only at hX ha
+  subst ha
+  obtain ⟨j, rfl⟩ : ∃ j, X = 2*j := ⟨X/2, by omega⟩
+  have h := halts_even (j+5)
+  rw [show 2*(j+5)+2 = 2*j+12 from by ring] at h
+  simpa only [emb] using h
+
+theorem dead_halts17 : ∀ p, Dead p → halts fm17 (emb17 p) := by
+  rintro ⟨a, X⟩ ⟨hX, ha⟩
+  simp only at hX ha
+  subst ha
+  obtain ⟨j, rfl⟩ : ∃ j, X = 2*j := ⟨X/2, by omega⟩
+  have h := Sz23_694_unofficial_17.halts_even (j+5)
+  rw [show 2*(j+5)+2 = 2*j+12 from by ring] at h
+  simpa only [emb17] using h
+
+/-- **#247 halts iff #17 halts.** -/
+theorem halts_iff_17 : halts fm c₀ ↔ halts fm17 c17₀ := by
+  have p247 : c₀ [fm]⊢* (emb (1, 0)) := by
+    refine stepStar_trans bootstrap (stepPlus_stepStar ?_)
+    have h := evenmacro 1 0
+    rw [show 2*0+2 = 2 from by ring, show 5*0+12 = 12 from by ring] at h
+    simpa only [emb] using h
+  have p17 : c17₀ [fm17]⊢* (emb17 (1, 0)) := by
+    refine stepStar_trans Sz23_694_unofficial_17.bootstrap (stepPlus_stepStar ?_)
+    have h := Sz23_694_unofficial_17.evenmacro 1 0
+    rw [show 2*0+2 = 2 from by ring, show 5*0+12 = 12 from by ring] at h
+    simpa only [emb17] using h
+  exact (Conj.halts_iff_of_stepStar p247).trans
+    ((Conj.halts_iff_of_driver drive drive17 dead_halts dead_halts17 (1, 0)).trans
+      (Conj.halts_iff_of_stepStar p17).symm)
 
 end Sz23_694_unofficial_247

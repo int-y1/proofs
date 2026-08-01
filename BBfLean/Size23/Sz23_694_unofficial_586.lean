@@ -1,5 +1,7 @@
 import BBfLean.FM
 import Mathlib.Tactic.Ring
+import BBfLean.Size23.Conjugacy
+import BBfLean.Size23.Sz23_694_unofficial_30
 
 /-!
 # sz23_694_unofficial #586: [81/35, 1/33, 25/3, 22/25, 21/2]
@@ -15,55 +17,17 @@ Vector representation:
 
 This Fractran program may be a Cryptid.
 
-## Orbit structure
+It is proven equivalent to #30: `halts_iff_30 : halts fm c₀ ↔ halts fm30 c30₀`.  The two
+machines have the same high-level macro table, so this one halts exactly when #30 does and
+carries no independent open question.  The analysis of the family — canonical form, growth
+engine, and the Collatz-like positivity invariant that is the reason it is a Cryptid —
+belongs to #30.
 
-The orbit runs through a single canonical family `(a, 0, c, 0, 0)` carrying a
-small bounded "carry" counter `a` (register `1`) and an exponentially growing
-"size" register `c` (register `3`). Every canonical state maps to the next by a
-clean macro-step whose branch depends only on the parity of `c`:
+The phase and macro lemmas below are retained only because the equivalence proof needs them
+on this side; the `Equivalence with #30` section further down assembles them into a shared
+driver.
 
-* `c` even (`c = 2k+2`) : `(a+1,0,2k+2,0,0) ⊢⁺ (a,0,7k+16,0,0)`  (`c ↦ 7c/2+9`, `a -= 1`)
-* `c` odd  (`c = 2m+13`): `(a,0,2m+13,0,0) ⊢⁺ (a+3,0,7m+16,0,0)`  (`c ↦ (7c-59)/2`, `a += 3`)
-
-So `c` is transformed by a "multiply-by-7/2" Collatz-like map and grows by a factor
-of about `7/2` every macro-step, while the carry `a` accumulates the increments
-`-1 / +3` selected by the parity of the current `c`. The machine HALTS only if it
-reaches a canonical state with `a = 0` and `c` even, since then the `R4`/`R5`/`R2`
-drain empties `a` and `c` simultaneously and the orbit gets stuck at `(0,0,0,d,e)`.
-On odd-`c` steps `a` grows (`+3`) so `a = 0` there is harmless.
-
-## Why it is a Cryptid
-
-Because `c` grows by a factor `7/2` at every step, `c → ∞` and the orbit almost
-certainly never halts; the only halting route is for the carry `a` to hit `0`
-exactly on an even-`c` step. `a` decreases (by one) precisely on even-`c` steps and
-increases (by three) on odd-`c` steps, so the sign of the drift is governed by the
-`2`-adic structure of a `7/2`-Collatz orbit — number-theoretically unpredictable,
-with no elementary invariant. Empirically the parities equidistribute so `a` has
-positive average drift; simulating `6·10⁶` raw steps (during which `c` grows past
-`10⁶`) `a` always coincides with `0` only on odd-`c` states, never landing on the
-halting even-`c` case. The program therefore most likely does NOT halt, but a
-rigorous non-halting proof would require controlling the parity distribution of a
-`7/2`-Collatz orbit, which is intractable, so it is treated as a Cryptid.
-
-## What is proven (essentially complete high-level rules)
-
-The lemmas below cover EVERY canonical state (both parity classes), so they
-simulate the machine canonical-to-canonical for arbitrarily long; the only thing
-left unproven is that the carry `a` stays positive on even-`c` steps forever.
-
-* `bootstrap` : `c₀ ⊢* (3,0,2,0,0)`, the first canonical state covered by the macros.
-* `evenmacro` / `oddmacro` : the canonical → next-canonical macro-steps for even and
-  odd `c` respectively — the complete transition table.
-
-The macro-steps are assembled from the reusable phase lemmas `r4drain` (the `R4`
-register-transfer peeling `c` into `a` and `e`), `r2drain` (the `R2` drain of `b`
-against `e`), `r5r2drain` (the `R5,R2` drain moving `e` into `d`), `rdrain` (the
-`R3` drain moving `b` into `c`) and `growthloop` (the `R3,R1,R1` growth super-round
-conserving `2b+c+7d`).
-
-Author: Claude Opus 4.8
-Tokens used: 121103
+Author: Claude Opus 4.8, Claude Opus 5
 -/
 
 namespace Sz23_694_unofficial_586
@@ -173,5 +137,124 @@ theorem oddmacro : ∀ a m, (⟨a, 0, 2*m+13, 0, 0⟩ : Q) [fm]⊢⁺ ⟨a+3, 0,
 /-- Opening: `c₀` reaches the first canonical state `(3,0,2,0,0)`. -/
 theorem bootstrap : c₀ [fm]⊢* (⟨3, 0, 2, 0, 0⟩ : Q) := by
   execute fm 18
+
+/-!
+## Equivalence with #30
+
+#586 and #30 are not register relabelings, but their proven macro tables are the *same*
+abstract map on `(counter, size)` — #30 states the even rule as `2*m` where #586 states it
+as `2*(k+1)`, and the two agree wherever both apply — so a shared driver compares them
+(see `BBfLean/Size23/Conjugacy.lean`).
+
+Here the counter is register `a` and the machine dies only on an *even* size, so `Dead`
+carries the parity.  Every macro output is `≥ 16`, so the driver carries `V` with size
+`V + 16`; that is what keeps both rules applicable (#586's odd rule needs size `≥ 13`,
+and #30 has a one-off `macro9` for size `9` that the driver never needs).  Both machines
+reach the driver state `(C, V) = (2, 0)`, i.e. carry `2` at size `16`.
+-/
+
+/-- Machine #30. -/
+abbrev fm30 := Sz23_694_unofficial_30.fm
+
+/-- The start configuration of #30. -/
+abbrev c30₀ := Sz23_694_unofficial_30.c₀
+
+/-- The shared abstract driver: `(C, V)` is the carry `C` together with the size `V + 16`. -/
+def dstep : ℕ × ℕ → ℕ × ℕ := fun p ↦
+  if p.2 % 2 = 0 then (p.1 - 1, 7*(p.2/2) + 49) else (p.1 + 3, 7*(p.2/2) + 14)
+
+/-- The driver is dead when the carry hits `0` on an even size. -/
+def Dead : ℕ × ℕ → Prop := fun p ↦ p.2 % 2 = 0 ∧ p.1 = 0
+
+/-- The driver state as a canonical state of #586. -/
+def emb : ℕ × ℕ → Q := fun p ↦ ⟨p.1, 0, p.2 + 16, 0, 0⟩
+
+/-- The driver state as a canonical state of #30. -/
+def emb30 : ℕ × ℕ → Sz23_694_unofficial_30.Q := fun p ↦ ⟨p.1, 0, 0, p.2 + 16, 0⟩
+
+theorem dstep_even (A j : ℕ) : dstep (A+1, 2*j) = (A, 7*j+49) := by
+  simp only [dstep]; rw [if_pos (by omega)]
+  congr 1
+  omega
+
+theorem dstep_odd (C j : ℕ) : dstep (C, 2*j+1) = (C+3, 7*j+14) := by
+  simp only [dstep]; rw [if_neg (by omega)]
+  congr 1
+  omega
+
+theorem drive : ∀ p, ¬ Dead p → (emb p) [fm]⊢⁺ (emb (dstep p)) := by
+  rintro ⟨C, V⟩ hD
+  obtain ⟨j, hj | hj⟩ : ∃ j, V = 2*j ∨ V = 2*j+1 := ⟨V/2, by omega⟩
+  · obtain ⟨A, rfl⟩ : ∃ A, C = A+1 := ⟨C-1, by simp only [Dead, hj] at hD; omega⟩
+    subst hj
+    have h := evenmacro A (j+7)
+    rw [show 2*((j+7)+1) = 2*j+16 from by ring,
+        show 7*(j+7)+16 = 7*j+49+16 from by ring] at h
+    rw [dstep_even]
+    simpa only [emb] using h
+  · subst hj
+    have h := oddmacro C (j+2)
+    rw [show 2*(j+2)+13 = 2*j+1+16 from by ring,
+        show 7*(j+2)+16 = 7*j+14+16 from by ring] at h
+    rw [dstep_odd]
+    simpa only [emb] using h
+
+theorem drive30 : ∀ p, ¬ Dead p → (emb30 p) [fm30]⊢⁺ (emb30 (dstep p)) := by
+  rintro ⟨C, V⟩ hD
+  obtain ⟨j, hj | hj⟩ : ∃ j, V = 2*j ∨ V = 2*j+1 := ⟨V/2, by omega⟩
+  · obtain ⟨A, rfl⟩ : ∃ A, C = A+1 := ⟨C-1, by simp only [Dead, hj] at hD; omega⟩
+    subst hj
+    have h := Sz23_694_unofficial_30.macro_even (j+8) A
+    rw [show 2*(j+8) = 2*j+16 from by ring,
+        show 7*(j+8)+9 = 7*j+49+16 from by ring] at h
+    rw [dstep_even]
+    simpa only [emb30] using h
+  · subst hj
+    have h := Sz23_694_unofficial_30.macro_odd (j+2) C
+    rw [show 2*(j+2)+13 = 2*j+1+16 from by ring,
+        show 7*(j+2)+16 = 7*j+14+16 from by ring] at h
+    rw [dstep_odd]
+    simpa only [emb30] using h
+
+theorem dead_halts : ∀ p, Dead p → halts fm (emb p) := by
+  rintro ⟨C, V⟩ ⟨hV, hC⟩
+  simp only at hV hC
+  subst hC
+  obtain ⟨j, rfl⟩ : ∃ j, V = 2*j := ⟨V/2, by omega⟩
+  simp only [emb]
+  have h₁ := r4drain (j+8) 0 0 0
+  rw [show (0:ℕ)+2*(j+8) = 2*j+16 from by ring, show (0:ℕ)+(j+8) = j+8 from by ring] at h₁
+  have h₂ := r5r2drain (j+8) 0 0
+  rw [show (0:ℕ)+(j+8) = j+8 from by ring] at h₂
+  exact stepStar_halts (stepStar_trans h₁ h₂) (halted_halts (by rfl))
+
+theorem dead_halts30 : ∀ p, Dead p → halts fm30 (emb30 p) := by
+  rintro ⟨C, V⟩ ⟨hV, hC⟩
+  simp only at hV hC
+  subst hC
+  obtain ⟨j, rfl⟩ : ∃ j, V = 2*j := ⟨V/2, by omega⟩
+  simp only [emb30]
+  have h₁ := Sz23_694_unofficial_30.up (j+8) 0 0 0
+  rw [show (0:ℕ)+2*(j+8) = 2*j+16 from by ring, show (0:ℕ)+(j+8) = j+8 from by ring] at h₁
+  have h₂ := Sz23_694_unofficial_30.cdrain (j+8) 0 0 0
+  rw [show (0:ℕ)+(j+8) = j+8 from by ring] at h₂
+  exact stepStar_halts (stepStar_trans h₁ h₂) (halted_halts (by rfl))
+
+/-- **#586 halts iff #30 halts.** -/
+theorem halts_iff_30 : halts fm c₀ ↔ halts fm30 c30₀ := by
+  have p586 : c₀ [fm]⊢* (emb (2, 0)) := by
+    have h := evenmacro 2 0
+    rw [show 2*(0+1) = 2 from by ring, show 7*0+16 = 0+16 from by ring] at h
+    exact stepStar_trans bootstrap (stepPlus_stepStar h)
+  have p30 : c30₀ [fm30]⊢* (emb30 (2, 0)) := by
+    have h₁ := Sz23_694_unofficial_30.macro_even 0 0
+    rw [show 2*0 = 0 from by ring, show 7*0+9 = 9 from by ring] at h₁
+    have h₂ := Sz23_694_unofficial_30.macro9 0
+    have h₃ := Sz23_694_unofficial_30.macro_even 1 2
+    rw [show 2*1 = 2 from by ring, show 7*1+9 = 0+16 from by ring] at h₃
+    exact stepPlus_stepStar (stepPlus_trans h₁ (stepPlus_trans h₂ h₃))
+  exact (Conj.halts_iff_of_stepStar p586).trans
+    ((Conj.halts_iff_of_driver drive drive30 dead_halts dead_halts30 (2, 0)).trans
+      (Conj.halts_iff_of_stepStar p30).symm)
 
 end Sz23_694_unofficial_586

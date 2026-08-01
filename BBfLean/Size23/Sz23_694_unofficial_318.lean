@@ -1,5 +1,7 @@
 import BBfLean.FM
 import Mathlib.Tactic.Ring
+import BBfLean.Size23.Conjugacy
+import BBfLean.Size23.Sz23_694_unofficial_317
 
 /-!
 # sz23_694_unofficial #318: [4/15, 1/18, 7/3, 99/2, 5/11, 2/7]
@@ -16,58 +18,17 @@ Vector representation:
 
 This Fractran program may be a Cryptid.
 
-## Orbit structure
+It is proven equivalent to #317: `halts_iff_317 : halts fm c₀ ↔ halts fm317 c317₀`.  The two
+machines have the same high-level macro table, so this one halts exactly when #317 does and
+carries no independent open question.  The analysis of the family — canonical form, growth
+engine, and the Collatz-like positivity invariant that is the reason it is a Cryptid —
+belongs to #317.
 
-The orbit runs through a single canonical family `(0, 0, 0, d, e)` carrying an
-exponentially growing "size" `e` and a slowly-moving counter `d`. This machine is
-the exact dual of #317: the fraction reordering swaps the roles of `d` and `e`, so
-here `e` is the odometer register and `d` is the counter. Every canonical state
-with `d ≥ 1` maps to the next canonical state by a clean macro-step whose behaviour
-depends only on `e mod 4` (writing `e = 4m + r`):
+The phase and macro lemmas below are retained only because the equivalence proof needs them
+on this side; the `Equivalence with #317` section further down assembles them into a shared
+driver.
 
-* `r = 0` : `(0,0,0,d+1,4m)  ⊢⁺ (0,0,0,d+2,5m+1)`  (`e ↦ 5m+1`, `d += 1`)
-* `r = 1` : `(0,0,0,d+1,4m+1) ⊢⁺ (0,0,0,d+1,5m+2)`  (`e ↦ 5m+2`, `d += 0`)
-* `r = 2` : `(0,0,0,d+1,4m+2) ⊢⁺ (0,0,0,d,5m+3)`    (`e ↦ 5m+3`, `d -= 1`)
-* `r = 3` : `(0,0,0,d+1,4m+3) ⊢⁺ (0,0,0,d+3,5m+5)`  (`e ↦ 5m+5`, `d += 2`)
-
-So `e` is transformed by a "multiply-by-5/4 base-4 odometer" and grows like
-`(5/4)ⁿ`, while `d` accumulates increments `+1 / +0 / -1 / +2` selected by the
-current base-4 digit of `e`. The `e`-recurrence is autonomous (independent of `d`);
-`d` is a pure accumulator over the digit sequence of the `e`-orbit. The machine
-HALTS iff it ever reaches a canonical state `(0,0,0,0,e)`, i.e. iff the counter `d`
-ever hits `0`.
-
-## Why it is a Cryptid
-
-Whether `d` ever reaches `0` is governed by the base-4 digit sequence of an
-exponentially growing orbit, a Collatz-like statement with no elementary
-invariant: the obvious lower-bound induction on `d` fails exactly at the
-`e ≡ 2 (mod 4)` digits (where `d` decreases), and any finite-state potential is
-defeated because the digit at step `n+1` depends on `e mod 4ⁿ`, so the residues
-are not eventually periodic. Empirically `d` has positive average drift (`≈ +0.5`
-per macro-step); simulating `2·10⁵` macro-steps (during which `e` grows past
-`10⁴` decimal digits) `d` climbs steadily, starting at `2` and never once hitting
-`0`. The program therefore most likely does NOT halt, but a rigorous non-halting
-proof would require controlling the base-4 digit distribution of the orbit, which
-is intractable, so it is treated as a Cryptid.
-
-## What is proven (essentially complete high-level rules)
-
-The lemmas below cover EVERY canonical state (all four residue classes), so they
-simulate the machine canonical-to-canonical for arbitrarily long; the only thing
-left unproven is that the counter `d` stays positive forever.
-
-* `bootstrap` : `c₀ ⊢* (0,0,0,2,1)`, the first canonical state.
-* `macro0` / `macro1` / `macro2` / `macro3` : the canonical → next-canonical
-  macro-steps for `e ≡ 0, 1, 2, 3 (mod 4)` respectively — the complete table.
-
-The macro-steps are assembled from the reusable phase lemmas `edrain` (the `R5`
-register-transfer `e → c`), `srchain` (the `R4,R1,R1` growth super-round),
-`drain0` (the `R4,R2` drain super-round) and `leftover` (the odd-`c` finish that
-routes the final unit of `c` into `d`).
-
-Author: Claude
-Tokens used: 103768
+Author: Claude, Claude Opus 5
 -/
 
 namespace Sz23_694_unofficial_318
@@ -206,5 +167,123 @@ theorem macro3 : ∀ m d, (⟨0, 0, 0, d+1, 4*m+3⟩ : Q) [fm]⊢⁺ ⟨0, 0, 0,
   apply stepStar_trans hb
   step fm; step fm; step fm
   finish
+
+/-!
+## Equivalence with #317
+
+#318 and #317 are not register relabelings, but their proven macro tables are the *same*
+abstract map on `(size, counter)` and their bootstraps land on the same driver state, so a
+shared driver compares them (see `BBfLean/Size23/Conjugacy.lean`).  A canonical state with
+counter `0` simply drains the size register and dies, on both sides.
+-/
+
+/-- Machine #317. -/
+abbrev fm317 := Sz23_694_unofficial_317.fm
+
+/-- The start configuration of #317. -/
+abbrev c317₀ := Sz23_694_unofficial_317.c₀
+
+/-- The shared abstract driver: `(V, C)` stands for the size `V` together with the
+counter `C`, which is the register that can die. -/
+def dstep : ℕ × ℕ → ℕ × ℕ := fun p ↦
+  if p.1 % 4 = 0 then (5*(p.1/4)+1, p.2 + 1)
+  else if p.1 % 4 = 1 then (5*(p.1/4)+2, p.2)
+  else if p.1 % 4 = 2 then (5*(p.1/4)+3, p.2 - 1)
+  else (5*(p.1/4)+5, p.2 + 2)
+
+/-- The driver is dead exactly when the counter has hit `0`. -/
+def Dead : ℕ × ℕ → Prop := fun p ↦ p.2 = 0
+
+/-- The driver state as a canonical state of #318. -/
+def emb : ℕ × ℕ → Q := fun p ↦ ⟨0, 0, 0, p.2, p.1⟩
+
+/-- The driver state as a canonical state of #317. -/
+def emb317 : ℕ × ℕ → Sz23_694_unofficial_317.Q := fun p ↦ ⟨0, 0, 0, p.1, p.2⟩
+
+theorem dstep0 (q C : ℕ) : dstep (4*q, C+1) = (5*q+1, C+2) := by
+  simp only [dstep]; rw [if_pos (by omega)]
+  congr 1
+  omega
+
+theorem dstep1 (q C : ℕ) : dstep (4*q+1, C+1) = (5*q+2, C+1) := by
+  simp only [dstep]; rw [if_neg (by omega), if_pos (by omega)]
+  congr 1
+  omega
+
+theorem dstep2 (q C : ℕ) : dstep (4*q+2, C+1) = (5*q+3, C) := by
+  simp only [dstep]; rw [if_neg (by omega), if_neg (by omega), if_pos (by omega)]
+  congr 1
+  omega
+
+theorem dstep3 (q C : ℕ) : dstep (4*q+3, C+1) = (5*q+5, C+3) := by
+  simp only [dstep]; rw [if_neg (by omega), if_neg (by omega), if_neg (by omega)]
+  congr 1
+  omega
+
+theorem drive : ∀ p, ¬ Dead p → (emb p) [fm]⊢⁺ (emb (dstep p)) := by
+  rintro ⟨V, C⟩ hD
+  obtain ⟨C, rfl⟩ : ∃ C', C = C'+1 := ⟨C-1, by simp only [Dead] at hD; omega⟩
+  obtain ⟨q, h0 | h1 | h2 | h3 ⟩ : ∃ q, V = 4*q ∨ V = 4*q+1 ∨ V = 4*q+2 ∨ V = 4*q+3 := ⟨V/4, by omega⟩
+  · subst h0
+    have h := macro0 q C
+    rw [dstep0]
+    simpa only [emb] using h
+  · subst h1
+    have h := macro1 q C
+    rw [dstep1]
+    simpa only [emb] using h
+  · subst h2
+    have h := macro2 q C
+    rw [dstep2]
+    simpa only [emb] using h
+  · subst h3
+    have h := macro3 q C
+    rw [dstep3]
+    simpa only [emb] using h
+
+theorem drive317 : ∀ p, ¬ Dead p → (emb317 p) [fm317]⊢⁺ (emb317 (dstep p)) := by
+  rintro ⟨V, C⟩ hD
+  obtain ⟨C, rfl⟩ : ∃ C', C = C'+1 := ⟨C-1, by simp only [Dead] at hD; omega⟩
+  obtain ⟨q, h0 | h1 | h2 | h3 ⟩ : ∃ q, V = 4*q ∨ V = 4*q+1 ∨ V = 4*q+2 ∨ V = 4*q+3 := ⟨V/4, by omega⟩
+  · subst h0
+    have h := Sz23_694_unofficial_317.macro0 q C
+    rw [dstep0]
+    simpa only [emb317] using h
+  · subst h1
+    have h := Sz23_694_unofficial_317.macro1 q C
+    rw [dstep1]
+    simpa only [emb317] using h
+  · subst h2
+    have h := Sz23_694_unofficial_317.macro2 q C
+    rw [dstep2]
+    simpa only [emb317] using h
+  · subst h3
+    have h := Sz23_694_unofficial_317.macro3 q C
+    rw [dstep3]
+    simpa only [emb317] using h
+
+theorem dead_halts : ∀ p, Dead p → halts fm (emb p) := by
+  rintro ⟨V, C⟩ hD
+  simp only [Dead] at hD
+  subst hD
+  simp only [emb]
+  have h := edrain (V) 0 0
+  rw [show (0:ℕ)+(V) = (V) from by ring] at h
+  exact stepStar_halts h (halted_halts (by rcases V with _ | V <;> rfl))
+
+theorem dead_halts317 : ∀ p, Dead p → halts fm317 (emb317 p) := by
+  rintro ⟨V, C⟩ hD
+  simp only [Dead] at hD
+  subst hD
+  simp only [emb317]
+  have h := Sz23_694_unofficial_317.ddrain (V) 0 0
+  rw [show (0:ℕ)+(V) = (V) from by ring] at h
+  exact stepStar_halts h (halted_halts (by rcases V with _ | V <;> rfl))
+
+/-- **#318 halts iff #317 halts.** -/
+theorem halts_iff_317 : halts fm c₀ ↔ halts fm317 c317₀ :=
+  (Conj.halts_iff_of_stepStar bootstrap).trans
+    ((Conj.halts_iff_of_driver drive drive317 dead_halts dead_halts317 (1, 2)).trans
+      (Conj.halts_iff_of_stepStar Sz23_694_unofficial_317.bootstrap).symm)
 
 end Sz23_694_unofficial_318

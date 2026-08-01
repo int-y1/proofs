@@ -1,5 +1,7 @@
 import BBfLean.FM
 import Mathlib.Tactic.Ring
+import BBfLean.Size23.Conjugacy
+import BBfLean.Size23.Sz23_694_unofficial_304
 
 /-!
 # sz23_694_unofficial #305: [4/15, 1/12, 49/3, 33/2, 5/11, 2/7]
@@ -16,55 +18,17 @@ Vector representation:
 
 This Fractran program may be a Cryptid.
 
-## Orbit structure
+It is proven equivalent to #304: `halts_iff_304 : halts fm c₀ ↔ halts fm304 c304₀`.  The two
+machines have the same high-level macro table, so this one halts exactly when #304 does and
+carries no independent open question.  The analysis of the family — canonical form, growth
+engine, and the Collatz-like positivity invariant that is the reason it is a Cryptid —
+belongs to #304.
 
-The orbit runs through a single canonical family `(0, 0, 0, d, e)` carrying a
-slowly-moving counter `d` and a growing "size" `e`. From `(0,0,0,d,e)` register
-`e` is first moved into `c` (`R5`), one `R6` pulls a unit into `a`, an `R4,R1`
-growth chain rebuilds `a` up to `e+1` while emptying `c`, and finally an `R4,R2`
-drain (with an `R4,R3` odometer tail) empties `a` back, feeding `d` and `e`. The
-net map depends only on `e mod 3`:
+The phase and macro lemmas below are retained only because the equivalence proof needs them
+on this side; the `Equivalence with #304` section further down assembles them into a shared
+driver.
 
-* `e ≡ 1` : `(0,0,0,d+1,3m+1) ⊢⁺ (0,0,0,d+4,4m+3)`  (`e ↦ (4e+5)/3`, `d += 3`)
-* `e ≡ 2` : `(0,0,0,d+1,3m+2) ⊢⁺ (0,0,0,d,4m+3)`    (`e ↦ (4e+1)/3`, `d -= 1`)
-* `e ≡ 0` : `(0,0,0,d+1,3m+3) ⊢⁺ (0,0,0,d+2,4m+5)`  (`e ↦ (4e+3)/3`, `d += 1`)
-
-So `e` is transformed by a "multiply-by-4/3 base-3 odometer" and grows like
-`(4/3)ⁿ`, while `d` accumulates increments `+3 / -1 / +1` selected by the current
-base-3 digit of `e`. The machine HALTS iff it reaches a state `(0,0,0,0,e)`, i.e.
-iff the counter `d` ever hits `0` (then `R5` empties `e` into `c` and `(0,0,c,0,0)`
-is dead).
-
-## Why it is a Cryptid
-
-Whether `d` ever reaches `0` is governed by the base-3 digit sequence of an
-exponentially growing orbit — a Collatz-like statement with no elementary
-invariant. Empirically the residues `e mod 3` equidistribute over `{0,1,2}`, so
-`d` has average drift `(+3-1+1)/3 = +1` per macro-step; simulating `2·10⁵`
-macro-steps (during which `e` climbs past `2^83000`) `d` rises steadily and never
-once drops below its initial value `2`. The program therefore most likely does
-NOT halt, but a rigorous non-halting proof would require controlling the base-3
-digit distribution of the orbit, which is intractable, so it is treated as a
-Cryptid.
-
-## What is proven (essentially complete high-level rules)
-
-The lemmas below cover EVERY canonical state (all three residue classes `e mod 3`,
-each written so the counter `d` is `≥ 1` via the input `d+1`), so they simulate
-the machine canonical-to-canonical for arbitrarily long; the only thing left
-unproven is that the counter `d` stays positive forever.
-
-* `bootstrap` : `c₀ ⊢* (0,0,0,2,1)`, the first canonical state (`e ≡ 1`, `m = 0`).
-* `macro0` / `macro1` / `macro2` : the canonical → next-canonical macro-steps for
-  `e ≡ 0, 1, 2 (mod 3)` respectively — the complete transition table.
-
-The macro-steps are assembled from the reusable phase lemmas `transferR5` (the
-`R5` register-transfer of `e` into `c`), `growth` (the `R4,R1` growth chain that
-rebuilds `a` while emptying `c`), `drain` (the `R4,R2` super-round draining `a`)
-and the odometer tails `tail1` / `tail2` (the `R4,R3` finishes for `a ≡ 1, 2`).
-
-Author: Claude
-Tokens used: 78100
+Author: Claude, Claude Opus 5
 -/
 
 namespace Sz23_694_unofficial_305
@@ -163,5 +127,115 @@ theorem macro2 : ∀ m d, (⟨0, 0, 0, d+1, 3*m+2⟩ : Q) [fm]⊢⁺ ⟨0, 0, 0,
   rw [show (0:ℕ)+(3*m+2)+1 = 0+3*(m+1) from by ring, show (0:ℕ)+(3*m+2) = 3*m+2 from by ring]
   apply stepStar_trans (drain (m+1) 0 d (3*m+2))
   rw [show (3*m+2)+(m+1) = 4*m+3 from by ring]; finish
+
+/-!
+## Equivalence with #304
+
+#305 and #304 are not register relabelings, but their proven macro tables are the *same*
+abstract map on `(size, counter)` and their bootstraps land on the same driver state, so a
+shared driver compares them (see `BBfLean/Size23/Conjugacy.lean`).  A canonical state with
+counter `0` simply drains the size register and dies, on both sides.
+-/
+
+/-- Machine #304. -/
+abbrev fm304 := Sz23_694_unofficial_304.fm
+
+/-- The start configuration of #304. -/
+abbrev c304₀ := Sz23_694_unofficial_304.c₀
+
+/-- The shared abstract driver: `(V, C)` stands for the size `V + 1` together with the
+counter `C`, which is the register that can die. -/
+def dstep : ℕ × ℕ → ℕ × ℕ := fun p ↦
+  if p.1 % 3 = 0 then (4*(p.1/3)+2, p.2 + 3)
+  else if p.1 % 3 = 1 then (4*(p.1/3)+2, p.2 - 1)
+  else (4*(p.1/3)+4, p.2 + 1)
+
+/-- The driver is dead exactly when the counter has hit `0`. -/
+def Dead : ℕ × ℕ → Prop := fun p ↦ p.2 = 0
+
+/-- The driver state as a canonical state of #305. -/
+def emb : ℕ × ℕ → Q := fun p ↦ ⟨0, 0, 0, p.2, p.1 + 1⟩
+
+/-- The driver state as a canonical state of #304. -/
+def emb304 : ℕ × ℕ → Sz23_694_unofficial_304.Q := fun p ↦ ⟨0, 0, 0, p.1 + 1, p.2⟩
+
+theorem dstep0 (q C : ℕ) : dstep (3*q, C+1) = (4*q+2, C+4) := by
+  simp only [dstep]; rw [if_pos (by omega)]
+  congr 1
+  omega
+
+theorem dstep1 (q C : ℕ) : dstep (3*q+1, C+1) = (4*q+2, C) := by
+  simp only [dstep]; rw [if_neg (by omega), if_pos (by omega)]
+  congr 1
+  omega
+
+theorem dstep2 (q C : ℕ) : dstep (3*q+2, C+1) = (4*q+4, C+2) := by
+  simp only [dstep]; rw [if_neg (by omega), if_neg (by omega)]
+  congr 1
+  omega
+
+theorem drive : ∀ p, ¬ Dead p → (emb p) [fm]⊢⁺ (emb (dstep p)) := by
+  rintro ⟨V, C⟩ hD
+  obtain ⟨C, rfl⟩ : ∃ C', C = C'+1 := ⟨C-1, by simp only [Dead] at hD; omega⟩
+  obtain ⟨q, h0 | h1 | h2 ⟩ : ∃ q, V = 3*q ∨ V = 3*q+1 ∨ V = 3*q+2 := ⟨V/3, by omega⟩
+  · subst h0
+    have h := macro1 q C
+    rw [show 4*q+3 = 4*q+2+1 from by ring] at h
+    rw [dstep0]
+    simpa only [emb] using h
+  · subst h1
+    have h := macro2 q C
+    rw [show 3*q+2 = 3*q+1+1 from by ring, show 4*q+3 = 4*q+2+1 from by ring] at h
+    rw [dstep1]
+    simpa only [emb] using h
+  · subst h2
+    have h := macro0 q C
+    rw [show 3*q+3 = 3*q+2+1 from by ring, show 4*q+5 = 4*q+4+1 from by ring] at h
+    rw [dstep2]
+    simpa only [emb] using h
+
+theorem drive304 : ∀ p, ¬ Dead p → (emb304 p) [fm304]⊢⁺ (emb304 (dstep p)) := by
+  rintro ⟨V, C⟩ hD
+  obtain ⟨C, rfl⟩ : ∃ C', C = C'+1 := ⟨C-1, by simp only [Dead] at hD; omega⟩
+  obtain ⟨q, h0 | h1 | h2 ⟩ : ∃ q, V = 3*q ∨ V = 3*q+1 ∨ V = 3*q+2 := ⟨V/3, by omega⟩
+  · subst h0
+    have h := Sz23_694_unofficial_304.macro1 q C
+    rw [show 4*q+3 = 4*q+2+1 from by ring] at h
+    rw [dstep0]
+    simpa only [emb304] using h
+  · subst h1
+    have h := Sz23_694_unofficial_304.macro2 q C
+    rw [show 3*q+2 = 3*q+1+1 from by ring, show 4*q+3 = 4*q+2+1 from by ring] at h
+    rw [dstep1]
+    simpa only [emb304] using h
+  · subst h2
+    have h := Sz23_694_unofficial_304.macro0 q C
+    rw [show 3*q+3 = 3*q+2+1 from by ring, show 4*q+5 = 4*q+4+1 from by ring] at h
+    rw [dstep2]
+    simpa only [emb304] using h
+
+theorem dead_halts : ∀ p, Dead p → halts fm (emb p) := by
+  rintro ⟨V, C⟩ hD
+  simp only [Dead] at hD
+  subst hD
+  simp only [emb]
+  have h := transferR5 (V + 1) 0 0
+  rw [show (0:ℕ)+(V + 1) = (V + 1) from by ring] at h
+  exact stepStar_halts h (halted_halts (by rcases V with _ | V <;> rfl))
+
+theorem dead_halts304 : ∀ p, Dead p → halts fm304 (emb304 p) := by
+  rintro ⟨V, C⟩ hD
+  simp only [Dead] at hD
+  subst hD
+  simp only [emb304]
+  have h := Sz23_694_unofficial_304.transferR5 (V + 1) 0 0
+  rw [show (0:ℕ)+(V + 1) = (V + 1) from by ring] at h
+  exact stepStar_halts h (halted_halts (by rcases V with _ | V <;> rfl))
+
+/-- **#305 halts iff #304 halts.** -/
+theorem halts_iff_304 : halts fm c₀ ↔ halts fm304 c304₀ :=
+  (Conj.halts_iff_of_stepStar bootstrap).trans
+    ((Conj.halts_iff_of_driver drive drive304 dead_halts dead_halts304 (0, 2)).trans
+      (Conj.halts_iff_of_stepStar Sz23_694_unofficial_304.bootstrap).symm)
 
 end Sz23_694_unofficial_305

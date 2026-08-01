@@ -1,5 +1,6 @@
 import BBfLean.FM
 import Mathlib.Tactic.Ring
+import BBfLean.Size23.Sz23_694_unofficial_323
 
 /-!
 # sz23_694_unofficial #602: [9/10, 1/6, 14/3, 1331/2, 5/7, 3/11]
@@ -16,57 +17,16 @@ Vector representation:
 
 This Fractran program may be a Cryptid.
 
-## Orbit structure
+It has the same high-level macro table as #323 — see that file for the canonical family,
+the growth engine, and the Collatz-like positivity invariant that is the reason both are
+Cryptids.  The two differ only in their starting counter, which is `2` higher here, so
+their orbits never meet and they remain separate open questions.
 
-The orbit runs through a single canonical family `(0, 0, 0, D, e)` carrying an
-exponentially growing "size" register `D` and a slowly-moving counter `e`. Every
-canonical state with `e ≥ 1` maps to the next canonical state by a clean
-macro-step whose behaviour depends only on `D mod 2`:
+What does transfer is an implication: `nonhalt_323_imp_nonhalt` below says that if #323
+never halts then neither does this machine.  The phase and macro lemmas are retained
+because that proof needs them on this side.
 
-* `D = 2m`   : `(0,0,0,2m,e+1)   ⊢⁺ (0,0,0,3m+1,e+3)`  (`D ↦ 3m+1`, `e += 2`)
-* `D = 2m+1` : `(0,0,0,2m+1,e+1) ⊢⁺ (0,0,0,3m+2,e)`    (`D ↦ 3m+2`, `e -= 1`)
-
-So `D` is transformed by `D ↦ ⌊3D/2⌋ + 1`, a "multiply-by-3/2 base-2 odometer"
-growing like `(3/2)ⁿ`, while `e` accumulates increments `+2 / -1` selected by the
-current low bit of `D`. Each macro fires `R5` (transfer `D` into `c`), one `R6`
-(spending one unit of `e` into `b`), an `R3,R1` ascending chain and an `R3,R2`
-draining chain, the even branch finishing with one extra `R4` that returns `+3`
-to `e`. The machine HALTS iff it ever reaches `(0,0,0,D,0)` (or `(0,0,D,0,0)`),
-i.e. iff the counter `e` ever hits `0`.
-
-This machine is the register-relabel of the accepted Cryptid #323 obtained by
-swapping the first two registers `a ↔ b` (`fm₆₀₂ = σ ∘ fm₃₂₃ ∘ σ`, verified as
-total functions; the fraction/rule order is preserved so priority is unchanged),
-so its orbit is governed by the identical `D`/`e` recurrence.
-
-## Why it is a Cryptid
-
-Whether `e` ever reaches `0` is governed by the parity sequence of the
-exponentially growing `⌊3D/2⌋+1` orbit, a Collatz-like statement with no
-elementary invariant (`e_n = 5 + 3·(#even D's) − n`, so positivity needs the even
-residues to keep density above `1/3`). Empirically the low bit of `D`
-equidistributes, so `e` has average drift `+1/2` per macro-step; simulating the
-orbit for `6·10⁶` raw steps (during which `D` grows past `10³` digits) `e` never
-drops below its initial canonical value. The program therefore most likely does
-NOT halt, but a rigorous non-halting proof would require controlling the parity
-distribution of the orbit, which is intractable, so it is treated as a Cryptid.
-
-## What is proven (essentially complete high-level rules)
-
-The lemmas below cover EVERY canonical state (both parities of `D`), so they
-simulate the machine canonical-to-canonical for arbitrarily long; the only thing
-left unproven is that the counter `e` stays positive forever.
-
-* `bootstrap` : `c₀ ⊢* (0,0,0,1,5)`, the first canonical state.
-* `macro_even` / `macro_odd` : the canonical → next-canonical macro-steps for
-  `D` even / odd — the complete transition table.
-
-The macro-steps are assembled from the reusable phase lemmas `ddrain` (the `R5`
-register-transfer), `ascend` (the `R3,R1` growth chain) and `drainE` / `drainO`
-(the `R3,R2` drain super-rounds, odd length closing with an extra `R4`).
-
-Author: Claude
-Tokens used: 57055
+Author: Claude, Claude Opus 5
 -/
 
 namespace Sz23_694_unofficial_602
@@ -157,5 +117,65 @@ theorem macro_odd : ∀ m e, (⟨0, 0, 0, 2*m+1, e+1⟩ : Q) [fm]⊢⁺ ⟨0, 0,
   rw [show (0:ℕ)+1+(2*m+1) = 2*(m+1) from by ring, show (0:ℕ)+(2*m+1) = 2*m+1 from by ring]
   apply stepStar_trans (drainE (m+1) (2*m+1) e)
   rw [show (2*m+1)+(m+1) = 3*m+2 from by ring]; finish
+
+/-!
+## Relation to #323
+
+#323 has the *same* macro table as this machine — `macro_even` and `macro_odd` are
+identical statements on both sides, over the same canonical family `(0,0,0,S,C)` with size
+`S` and counter `C`.  The two differ only in where their bootstraps land: #323 reaches
+`(S,C) = (1,3)` and this machine reaches `(1,5)`.
+
+Because the counter increment depends on the size alone, that gap of `2` is preserved by
+every macro-step, so #323's counter is always `2` below this machine's at the same size.
+Hence #323 running forever forces this machine to run forever — the counter here can never
+be the first to reach `0`.  The converse does not follow, and the two orbits never meet, so
+this is an implication and not an equivalence.
+-/
+
+/-- Machine #323. -/
+abbrev fm323 := Sz23_694_unofficial_323.fm
+
+/-- The start configuration of #323. -/
+abbrev c323₀ := Sz23_694_unofficial_323.c₀
+
+/-- A canonical state of #323 whose counter has hit `0` is dead: the size register drains
+into `c` and then no rule applies. -/
+theorem halts323_of_counter_zero : ∀ S, halts fm323 (⟨0, 0, 0, S, 0⟩ : Sz23_694_unofficial_323.Q) := by
+  intro S
+  have h := Sz23_694_unofficial_323.ddrain S 0 0
+  rw [show (0:ℕ)+S = S from by ring] at h
+  exact stepStar_halts h (halted_halts (by rcases S with _ | S <;> rfl))
+
+/-- **If #323 never halts then neither does this machine.**  The two run the same macro
+table with this machine's counter permanently `2` higher, so #323's counter is the one that
+would reach `0` first. -/
+theorem nonhalt_323_imp_nonhalt : ¬halts fm323 c323₀ → ¬halts fm c₀ := by
+  intro h323
+  have hstart : ¬halts fm323 (⟨0, 0, 0, 1, 2+1⟩ : Sz23_694_unofficial_323.Q) := fun hc ↦
+    h323 (stepStar_halts Sz23_694_unofficial_323.bootstrap hc)
+  apply stepStar_not_halts_not_halts bootstrap
+  refine progress_nonhalt
+    (fun q ↦ ∃ m e, q = (⟨0, 0, 0, m, e+3⟩ : Q) ∧
+      ¬halts fm323 (⟨0, 0, 0, m, e+1⟩ : Sz23_694_unofficial_323.Q)) ?_ ⟨1, 2, rfl, hstart⟩
+  rintro q ⟨m, e, rfl, hm⟩
+  obtain ⟨k, hk | hk⟩ : ∃ k, m = 2*k ∨ m = 2*k+1 := ⟨m/2, by omega⟩
+  · subst hk
+    refine ⟨⟨0, 0, 0, 3*k+1, (e+2)+3⟩, ⟨3*k+1, e+2, rfl, ?_⟩, ?_⟩
+    · exact fun hc ↦ hm (stepPlus_halts (Sz23_694_unofficial_323.macro_even k e) hc)
+    · have h := macro_even k (e+2)
+      rw [show (e+2)+1 = e+3 from by ring] at h
+      exact h
+  · subst hk
+    obtain ⟨f, rfl⟩ : ∃ f, e = f+1 := by
+      rcases e with _ | f
+      · exact absurd (stepPlus_halts (Sz23_694_unofficial_323.macro_odd k 0)
+          (halts323_of_counter_zero (3*k+2))) hm
+      · exact ⟨f, rfl⟩
+    refine ⟨⟨0, 0, 0, 3*k+2, f+3⟩, ⟨3*k+2, f, rfl, ?_⟩, ?_⟩
+    · exact fun hc ↦ hm (stepPlus_halts (Sz23_694_unofficial_323.macro_odd k (f+1)) hc)
+    · have h := macro_odd k (f+3)
+      rw [show (f+3)+1 = (f+1)+3 from by ring] at h
+      exact h
 
 end Sz23_694_unofficial_602

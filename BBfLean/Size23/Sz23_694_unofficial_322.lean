@@ -1,5 +1,7 @@
 import BBfLean.FM
 import Mathlib.Tactic.Ring
+import BBfLean.Size23.Conjugacy
+import BBfLean.Size23.Sz23_694_unofficial_77
 
 /-!
 # sz23_694_unofficial #322: [4/15, 1/54, 21/2, 11/3, 5/7, 3/11]
@@ -14,64 +16,19 @@ Vector representation:
  0  1  0  0 -1
 ```
 
-This Fractran program may be a Cryptid. It is overwhelmingly likely NOT to halt.
+This Fractran program may be a Cryptid.
 
-## Orbit structure
+It is proven equivalent to #77: `halts_iff_77 : halts fm c₀ ↔ halts fm77 c77₀`.  The two
+machines have the same high-level macro table, so this one halts exactly when #77 does and
+carries no independent open question.  The analysis of the family — canonical form, growth
+engine, and the Collatz-like positivity invariant that is the reason it is a Cryptid —
+belongs to #77.
 
-This machine is the fraction-order swap of #77 (the first two fractions are
-exchanged, i.e. the register-transfer rule `b+1,c+1 ⊢ a+2` is given priority over
-the drain rule `a+1,b+3 ⊢ ·`). The swapped priority never actually manifests in the
-reachable orbit — the two rules only conflict when `a,b,c` are simultaneously
-positive, which never happens along the orbit — so the induced canonical dynamics
-are identical to #77.
+The phase and macro lemmas below are retained only because the equivalence proof needs them
+on this side; the `Equivalence with #77` section further down assembles them into a shared
+driver.
 
-The orbit runs through a single canonical family `(0, 0, c, 0, e)` carrying an
-exponentially growing "size" `c` and a slowly-moving counter `e`. Every canonical
-state with `e ≥ 1` maps to the next canonical state by a clean macro-step whose
-behaviour depends only on `c mod 4` (writing `c = 4q + r`):
-
-* `r = 1` : `(0,0,4q+1,0,e+1) ⊢⁺ (0,0,7q+2,0,e+2)`  (`c ↦ 7q+2`, `e += 1`)
-* `r = 2` : `(0,0,4q+2,0,e+1) ⊢⁺ (0,0,7q+4,0,e+3)`  (`c ↦ 7q+4`, `e += 2`)
-* `r = 3` : `(0,0,4q+3,0,e+1) ⊢⁺ (0,0,7q+5,0,e)`    (`c ↦ 7q+5`, `e -= 1`)
-* `r = 0` : `(0,0,4q+4,0,e+1) ⊢⁺ (0,0,7q+7,0,e+1)`  (`c ↦ 7q+7`, `e += 0`)
-
-So `c` is transformed by a "multiply-by-7/4 base-4 odometer" and grows like
-`(7/4)ⁿ`, while `e` accumulates increments `+1 / +2 / -1 / 0` selected by the
-current base-4 digit of `c`. The machine HALTS iff it ever reaches `(0,0,c,0,0)`,
-i.e. iff the counter `e` ever hits `0` (in which case no rule can fire).
-
-## Why it is a Cryptid
-
-Whether `e` ever reaches `0` is governed by the base-4 digit sequence of an
-exponentially growing orbit, a Collatz-like statement with no elementary
-invariant. Only the digits `c ≡ 3 (mod 4)` decrease the counter (by `1`), while the
-other three residues keep it flat or grow it; controlling how often those dips
-occur is exactly the Collatz-hard part. Empirically the residues `c mod 4`
-equidistribute, so `e` has average drift `+0.5` per macro-step; simulating `10⁵`
-macro-steps (during which `c` grows past `24000` digits) `e` climbs steadily to
-about `5·10⁴` and NEVER once drops below its initial value `1`. The program
-therefore most likely does NOT halt, but a rigorous non-halting proof would require
-controlling the base-4 digit distribution of the orbit, which is intractable, so it
-is treated as a Cryptid.
-
-## What is proven (essentially complete high-level rules)
-
-The lemmas below cover EVERY reachable canonical state (all four residue classes
-`c mod 4`, all with `c ≥ 1`), so they simulate the machine canonical-to-canonical
-for arbitrarily long; the only thing left unproven is that the counter `e` stays
-positive forever.
-
-* `bootstrap` : `c₀ ⊢* (0,0,1,0,1)`, the first canonical state.
-* `macro1` / `macro2` / `macro3` / `macro0` : the canonical → next-canonical
-  macro-steps for `c ≡ 1, 2, 3, 0 (mod 4)` respectively — the complete table.
-
-The macro-steps are assembled from the reusable phase lemmas `openChain` (the
-`R3,Move` growth chain that drains `c` into `a`/`d`), `acycle` (the `R3,R3,R3,Bdrain`
-four-step super-round that drains `a` by `4` while adding `3` to `d`) and
-`ddrain` (the `R5` register-transfer drain of `d` into `c`).
-
-Author: Claude
-Tokens used: 47555
+Author: Claude, Claude Opus 5
 -/
 
 namespace Sz23_694_unofficial_322
@@ -176,5 +133,129 @@ theorem macro0 : ∀ q e, (⟨0, 0, 4*q+4, 0, e+1⟩ : Q) [fm]⊢⁺ ⟨0, 0, 7*
   step fm; step fm
   apply stepStar_trans (ddrain (7*q+7) 0 (e+1))
   rw [show 0+(7*q+7) = 7*q+7 from by ring]; finish
+
+/-!
+## Equivalence with #77
+
+#322 and #77 are not register relabelings, but their proven macro tables are the *same*
+abstract map on `(size, counter)` and their bootstraps land on the same driver state, so a
+shared driver compares them (see `BBfLean/Size23/Conjugacy.lean`).  The counter is the
+register that can die, and a canonical state with counter `0` is immediately dead in both
+machines.
+-/
+
+/-- Machine #77. -/
+abbrev fm77 := Sz23_694_unofficial_77.fm
+
+/-- The start configuration of #77. -/
+abbrev c77₀ := Sz23_694_unofficial_77.c₀
+
+/-- The shared abstract driver: `(V, C)` stands for the size `V + 1` together with the
+counter `C`.  Writing the size this way is what keeps every macro-step applicable, and the
+driver is closed because every macro output has the same shape. -/
+def dstep : ℕ × ℕ → ℕ × ℕ := fun p ↦
+  if p.1 % 4 = 0 then (7*(p.1/4)+1, p.2 + 1)
+  else if p.1 % 4 = 1 then (7*(p.1/4)+3, p.2 + 2)
+  else if p.1 % 4 = 2 then (7*(p.1/4)+4, p.2 - 1)
+  else (7*(p.1/4)+6, p.2)
+
+/-- The driver is dead exactly when the counter has hit `0`. -/
+def Dead : ℕ × ℕ → Prop := fun p ↦ p.2 = 0
+
+/-- The driver state as a canonical state of #322. -/
+def emb : ℕ × ℕ → Q := fun p ↦ ⟨0, 0, p.1 + 1, 0, p.2⟩
+
+/-- The driver state as a canonical state of #77. -/
+def emb77 : ℕ × ℕ → Sz23_694_unofficial_77.Q := fun p ↦ ⟨0, 0, p.1 + 1, 0, p.2⟩
+
+theorem dstep0 (q C : ℕ) : dstep (4*q, C+1) = (7*q+1, C+2) := by
+  simp only [dstep]; rw [if_pos (by omega)]
+  congr 1
+  omega
+
+theorem dstep1 (q C : ℕ) : dstep (4*q+1, C+1) = (7*q+3, C+3) := by
+  simp only [dstep]; rw [if_neg (by omega), if_pos (by omega)]
+  congr 1
+  omega
+
+theorem dstep2 (q C : ℕ) : dstep (4*q+2, C+1) = (7*q+4, C) := by
+  simp only [dstep]; rw [if_neg (by omega), if_neg (by omega), if_pos (by omega)]
+  congr 1
+  omega
+
+theorem dstep3 (q C : ℕ) : dstep (4*q+3, C+1) = (7*q+6, C+1) := by
+  simp only [dstep]; rw [if_neg (by omega), if_neg (by omega), if_neg (by omega)]
+  congr 1
+  omega
+
+theorem drive : ∀ p, ¬ Dead p → (emb p) [fm]⊢⁺ (emb (dstep p)) := by
+  rintro ⟨V, C⟩ hD
+  obtain ⟨C, rfl⟩ : ∃ C', C = C'+1 := ⟨C-1, by simp only [Dead] at hD; omega⟩
+  obtain ⟨q, h0 | h1 | h2 | h3 ⟩ : ∃ q, V = 4*q ∨ V = 4*q+1 ∨ V = 4*q+2 ∨ V = 4*q+3 := ⟨V/4, by omega⟩
+  · subst h0
+    have h := macro1 q C
+    rw [show 4*q+1 = 4*q+1 from by ring, show 7*q+2 = 7*q+1+1 from by ring] at h
+    rw [dstep0]
+    simpa only [emb] using h
+  · subst h1
+    have h := macro2 q C
+    rw [show 4*q+2 = 4*q+1+1 from by ring, show 7*q+4 = 7*q+3+1 from by ring] at h
+    rw [dstep1]
+    simpa only [emb] using h
+  · subst h2
+    have h := macro3 q C
+    rw [show 4*q+3 = 4*q+2+1 from by ring, show 7*q+5 = 7*q+4+1 from by ring] at h
+    rw [dstep2]
+    simpa only [emb] using h
+  · subst h3
+    have h := macro0 q C
+    rw [show 4*q+4 = 4*q+3+1 from by ring, show 7*q+7 = 7*q+6+1 from by ring] at h
+    rw [dstep3]
+    simpa only [emb] using h
+
+theorem drive77 : ∀ p, ¬ Dead p → (emb77 p) [fm77]⊢⁺ (emb77 (dstep p)) := by
+  rintro ⟨V, C⟩ hD
+  obtain ⟨C, rfl⟩ : ∃ C', C = C'+1 := ⟨C-1, by simp only [Dead] at hD; omega⟩
+  obtain ⟨q, h0 | h1 | h2 | h3 ⟩ : ∃ q, V = 4*q ∨ V = 4*q+1 ∨ V = 4*q+2 ∨ V = 4*q+3 := ⟨V/4, by omega⟩
+  · subst h0
+    have h := Sz23_694_unofficial_77.macro1 q C
+    rw [show 4*q+1 = 4*q+1 from by ring, show 7*q+2 = 7*q+1+1 from by ring] at h
+    rw [dstep0]
+    simpa only [emb77] using h
+  · subst h1
+    have h := Sz23_694_unofficial_77.macro2 q C
+    rw [show 4*q+2 = 4*q+1+1 from by ring, show 7*q+4 = 7*q+3+1 from by ring] at h
+    rw [dstep1]
+    simpa only [emb77] using h
+  · subst h2
+    have h := Sz23_694_unofficial_77.macro3 q C
+    rw [show 4*q+3 = 4*q+2+1 from by ring, show 7*q+5 = 7*q+4+1 from by ring] at h
+    rw [dstep2]
+    simpa only [emb77] using h
+  · subst h3
+    have h := Sz23_694_unofficial_77.macro0 q C
+    rw [show 4*q+4 = 4*q+3+1 from by ring, show 7*q+7 = 7*q+6+1 from by ring] at h
+    rw [dstep3]
+    simpa only [emb77] using h
+
+theorem dead_halts : ∀ p, Dead p → halts fm (emb p) := by
+  rintro ⟨V, C⟩ hD
+  simp only [Dead] at hD
+  subst hD
+  simp only [emb]
+  exact halted_halts (by rcases V with _ | V <;> rfl)
+
+theorem dead_halts77 : ∀ p, Dead p → halts fm77 (emb77 p) := by
+  rintro ⟨V, C⟩ hD
+  simp only [Dead] at hD
+  subst hD
+  simp only [emb77]
+  exact halted_halts (by rcases V with _ | V <;> rfl)
+
+/-- **#322 halts iff #77 halts.** -/
+theorem halts_iff_77 : halts fm c₀ ↔ halts fm77 c77₀ :=
+  (Conj.halts_iff_of_stepStar bootstrap).trans
+    ((Conj.halts_iff_of_driver drive drive77 dead_halts dead_halts77 (0, 1)).trans
+      (Conj.halts_iff_of_stepStar Sz23_694_unofficial_77.bootstrap).symm)
 
 end Sz23_694_unofficial_322

@@ -1,5 +1,7 @@
 import BBfLean.FM
 import Mathlib.Tactic.Ring
+import BBfLean.Size23.Conjugacy
+import BBfLean.Size23.Sz23_694_unofficial_47
 
 /-!
 # sz23_694_unofficial #315: [4/15, 1/18, 21/2, 121/3, 5/7, 2/11]
@@ -16,51 +18,17 @@ Vector representation:
 
 This Fractran program may be a Cryptid.
 
-## Orbit structure
+It is proven equivalent to #47: `halts_iff_47 : halts fm c₀ ↔ halts fm47 c47₀`.  The two
+machines have the same high-level macro table, so this one halts exactly when #47 does and
+carries no independent open question.  The analysis of the family — canonical form, growth
+engine, and the Collatz-like positivity invariant that is the reason it is a Cryptid —
+belongs to #47.
 
-The orbit runs through a single canonical family `(0, 0, c, 0, e)` carrying an
-exponentially growing "size" `c` and a slowly-moving counter `e`. Every canonical
-state with `e ≥ 1` maps to the next canonical state by a clean macro-step whose
-behaviour depends only on `c mod 3` (writing `c = 3q + r`):
+The phase and macro lemmas below are retained only because the equivalence proof needs them
+on this side; the `Equivalence with #47` section further down assembles them into a shared
+driver.
 
-* `r = 0` : `(0,0,3q,0,e+1)   ⊢⁺ (0,0,5q+1,0,e+2)`  (`c ↦ 5q+1`, `e += 1`)
-* `r = 1` : `(0,0,3q+1,0,e+1) ⊢⁺ (0,0,5q+3,0,e+4)`  (`c ↦ 5q+3`, `e += 3`)
-* `r = 2` : `(0,0,3q+2,0,e+1) ⊢⁺ (0,0,5q+4,0,e)`    (`c ↦ 5q+4`, `e -= 1`)
-
-So `c` is transformed by a "multiply-by-5/3 base-3 odometer" and grows like
-`(5/3)ⁿ`, while `e` accumulates increments `+1 / +3 / -1` selected by the current
-base-3 digit of `c`. The machine HALTS iff it ever reaches `(0,0,c,0,0)`, i.e. iff
-the counter `e` ever hits `0`.
-
-## Why it is a Cryptid
-
-Whether `e` ever reaches `0` is governed by the base-3 digit sequence of an
-exponentially growing orbit, a Collatz-like statement with no elementary
-invariant. Empirically the residues `c mod 3` equidistribute over `{0,1,2}`, so
-`e` has average drift `+1` per macro-step; simulating `10⁵` macro-steps (during
-which `c` grows past `73000` bits) `e` climbs steadily to about `10⁵` and never
-once drops below its initial value `2`. The program therefore most likely does
-NOT halt, but a rigorous non-halting proof would require controlling the base-3
-digit distribution of the orbit, which is intractable, so it is treated as a
-Cryptid.
-
-## What is proven (essentially complete high-level rules)
-
-The lemmas below cover EVERY canonical state (all three residue classes), so they
-simulate the machine canonical-to-canonical for arbitrarily long; the only thing
-left unproven is that the counter `e` stays positive forever.
-
-* `bootstrap` : `c₀ ⊢* (0,0,1,0,2)`, the first canonical state.
-* `macro0` / `macro1` / `macro2` : the canonical → next-canonical macro-steps for
-  `c ≡ 0, 1, 2 (mod 3)` respectively — the complete transition table.
-
-The macro-steps are assembled from the reusable phase lemmas `chainG` (the
-`R3,R1` growth chain moving `c` into `d` while inflating `a`), `adrain` (the
-`R3,R3,R2` three-step super-round that drains `a` back to its residue) and
-`ddrain` (the `R5` register-transfer drain moving `d` into `c`).
-
-Author: Claude Opus 4.8
-Tokens used: 72500
+Author: Claude Opus 4.8, Claude Opus 5
 -/
 
 namespace Sz23_694_unofficial_315
@@ -148,5 +116,107 @@ theorem macro2 : ∀ q e, (⟨0, 0, 3*q+2, 0, e+1⟩ : Q) [fm]⊢⁺ ⟨0, 0, 5*
   rw [show (3*q+2)+2*(q+1) = 5*q+4 from by ring]
   apply stepStar_trans (ddrain (5*q+4) 0 e)
   rw [show (0:ℕ)+(5*q+4) = 5*q+4 from by ring]; finish
+
+/-!
+## Equivalence with #47
+
+#315 and #47 are not register relabelings, but their proven macro tables are the *same*
+abstract map on `(size, counter)` and their bootstraps land on the same driver state, so a
+shared driver compares them (see `BBfLean/Size23/Conjugacy.lean`).  A canonical state with
+counter `0` simply drains the size register and dies, on both sides.
+-/
+
+/-- Machine #47. -/
+abbrev fm47 := Sz23_694_unofficial_47.fm
+
+/-- The start configuration of #47. -/
+abbrev c47₀ := Sz23_694_unofficial_47.c₀
+
+/-- The shared abstract driver: `(V, C)` stands for the size `V` together with the
+counter `C`, which is the register that can die. -/
+def dstep : ℕ × ℕ → ℕ × ℕ := fun p ↦
+  if p.1 % 3 = 0 then (5*(p.1/3)+1, p.2 + 1)
+  else if p.1 % 3 = 1 then (5*(p.1/3)+3, p.2 + 3)
+  else (5*(p.1/3)+4, p.2 - 1)
+
+/-- The driver is dead exactly when the counter has hit `0`. -/
+def Dead : ℕ × ℕ → Prop := fun p ↦ p.2 = 0
+
+/-- The driver state as a canonical state of #315. -/
+def emb : ℕ × ℕ → Q := fun p ↦ ⟨0, 0, p.1, 0, p.2⟩
+
+/-- The driver state as a canonical state of #47. -/
+def emb47 : ℕ × ℕ → Sz23_694_unofficial_47.Q := fun p ↦ ⟨0, 0, 0, p.1, p.2⟩
+
+theorem dstep0 (q C : ℕ) : dstep (3*q, C+1) = (5*q+1, C+2) := by
+  simp only [dstep]; rw [if_pos (by omega)]
+  congr 1
+  omega
+
+theorem dstep1 (q C : ℕ) : dstep (3*q+1, C+1) = (5*q+3, C+4) := by
+  simp only [dstep]; rw [if_neg (by omega), if_pos (by omega)]
+  congr 1
+  omega
+
+theorem dstep2 (q C : ℕ) : dstep (3*q+2, C+1) = (5*q+4, C) := by
+  simp only [dstep]; rw [if_neg (by omega), if_neg (by omega)]
+  congr 1
+  omega
+
+theorem drive : ∀ p, ¬ Dead p → (emb p) [fm]⊢⁺ (emb (dstep p)) := by
+  rintro ⟨V, C⟩ hD
+  obtain ⟨C, rfl⟩ : ∃ C', C = C'+1 := ⟨C-1, by simp only [Dead] at hD; omega⟩
+  obtain ⟨q, h0 | h1 | h2 ⟩ : ∃ q, V = 3*q ∨ V = 3*q+1 ∨ V = 3*q+2 := ⟨V/3, by omega⟩
+  · subst h0
+    have h := macro0 q C
+    rw [dstep0]
+    simpa only [emb] using h
+  · subst h1
+    have h := macro1 q C
+    rw [dstep1]
+    simpa only [emb] using h
+  · subst h2
+    have h := macro2 q C
+    rw [dstep2]
+    simpa only [emb] using h
+
+theorem drive47 : ∀ p, ¬ Dead p → (emb47 p) [fm47]⊢⁺ (emb47 (dstep p)) := by
+  rintro ⟨V, C⟩ hD
+  obtain ⟨C, rfl⟩ : ∃ C', C = C'+1 := ⟨C-1, by simp only [Dead] at hD; omega⟩
+  obtain ⟨q, h0 | h1 | h2 ⟩ : ∃ q, V = 3*q ∨ V = 3*q+1 ∨ V = 3*q+2 := ⟨V/3, by omega⟩
+  · subst h0
+    have h := Sz23_694_unofficial_47.macro0 q C
+    rw [dstep0]
+    simpa only [emb47] using h
+  · subst h1
+    have h := Sz23_694_unofficial_47.macro1 q C
+    rw [dstep1]
+    simpa only [emb47] using h
+  · subst h2
+    have h := Sz23_694_unofficial_47.macro2 q C
+    rw [dstep2]
+    simpa only [emb47] using h
+
+theorem dead_halts : ∀ p, Dead p → halts fm (emb p) := by
+  rintro ⟨V, C⟩ hD
+  simp only [Dead] at hD
+  subst hD
+  simp only [emb]
+  exact halted_halts (by rcases V with _ | V <;> rfl)
+
+theorem dead_halts47 : ∀ p, Dead p → halts fm47 (emb47 p) := by
+  rintro ⟨V, C⟩ hD
+  simp only [Dead] at hD
+  subst hD
+  simp only [emb47]
+  have h := Sz23_694_unofficial_47.drain5 (V) 0 0
+  rw [show (0:ℕ)+(V) = (V) from by ring] at h
+  exact stepStar_halts h (halted_halts (by rcases V with _ | V <;> rfl))
+
+/-- **#315 halts iff #47 halts.** -/
+theorem halts_iff_47 : halts fm c₀ ↔ halts fm47 c47₀ :=
+  (Conj.halts_iff_of_stepStar bootstrap).trans
+    ((Conj.halts_iff_of_driver drive drive47 dead_halts dead_halts47 (1, 2)).trans
+      (Conj.halts_iff_of_stepStar Sz23_694_unofficial_47.bootstrap).symm)
 
 end Sz23_694_unofficial_315

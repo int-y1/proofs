@@ -171,4 +171,15 @@ theorem evenmacro : ∀ A m, (⟨A+1, 0, 0, 2*m+2, 0⟩ : Q) [fm]⊢⁺ ⟨A, 0,
 theorem bootstrap : c₀ [fm]⊢* (⟨2, 0, 0, 2, 0⟩ : Q) := by
   execute fm 15
 
+/-- The halting route: at a canonical state with carry `a = 0` and `d` even, the `R4`
+drain and the `R5`/`R1` drain empty `a` and `c` together and the orbit is stuck at
+`(0,0,0,0,m+1)`. -/
+theorem halts_even : ∀ m, halts fm (⟨0, 0, 0, 2*m+2, 0⟩ : Q) := by
+  intro m
+  have h₁ := r4drain (m+1) 0 0 0
+  rw [show (0:ℕ)+2*(m+1) = 2*m+2 from by ring, show (0:ℕ)+(m+1) = m+1 from by ring] at h₁
+  have h₂ := r51drain (m+1) 0 0
+  rw [show (0:ℕ)+(m+1) = m+1 from by ring] at h₂
+  exact stepStar_halts (stepStar_trans h₁ h₂) (halted_halts (by rfl))
+
 end Sz23_694_unofficial_17
