@@ -1,4 +1,5 @@
 import BBfLean.FM
+import BBfLean.Cryptid
 import Mathlib.Tactic.Ring
 
 /-!
@@ -175,5 +176,175 @@ theorem evenmacro : ∀ G m,
 /-- Opening: `c₀` reaches the first canonical state `(4,0,1,0,0)`. -/
 theorem bootstrap : c₀ [fm]⊢* (⟨4, 0, 1, 0, 0⟩ : Q) := by
   execute fm 19
+
+-- ============================================================
+-- Connecting the FM to the `Hydra` Cryptid formulation
+-- ============================================================
+
+/-- Canonical size sequence `c`: `c ↦ 7·(c/2) + (-1 if even, 8 if odd)`, starting at `c = 1`. -/
+def dseq : ℕ → ℤ
+  | 0 => 1
+  | n + 1 => 7 * (dseq n / 2) + ([-1, 8] : List ℤ).getD (dseq n % 2).toNat 0
+
+/-- Canonical random walk `y = g - 1` where `g = a - c` is the gap; starts at `y = 2` (`g = 3`).
+The machine halts exactly when the gap hits `0`, i.e. when this walk drops below `0`. -/
+def wseq : ℕ → ℤ
+  | 0 => 2
+  | n + 1 => wseq n + ([3, -1] : List ℤ).getD (dseq n % 2).toNat 0
+
+theorem dseq_step (n : ℕ) :
+    dseq (n + 1) = 7 * (dseq n / 2) + ([-1, 8] : List ℤ).getD (dseq n % 2).toNat 0 := rfl
+
+theorem wseq_step (n : ℕ) :
+    wseq (n + 1) = wseq n + ([3, -1] : List ℤ).getD (dseq n % 2).toNat 0 := rfl
+
+/-- The size stays `≥ 1`. -/
+theorem dseq_pos : ∀ n, dseq n ≥ 1 := by
+  intro n
+  induction n with
+  | zero => decide
+  | succ n ih =>
+    have hr : dseq n % 2 = 0 ∨ dseq n % 2 = 1 := by omega
+    rcases hr with h | h
+    · rw [dseq_step, show (dseq n % 2).toNat = 0 from by simp [h],
+          show ([-1, 8] : List ℤ).getD 0 0 = -1 from rfl]; omega
+    · rw [dseq_step, show (dseq n % 2).toNat = 1 from by simp [h],
+          show ([-1, 8] : List ℤ).getD 1 0 = 8 from rfl]; omega
+
+/-- Iterating `hydra_iterate 7 2 [-1,8] [3,-1]` from `(1, 2)` produces `(dseq n, wseq n)`. -/
+theorem iterate_eq : ∀ n,
+    (hydra_iterate 7 2 [-1, 8] [3, -1])^[n] (1, 2) = (dseq n, wseq n) := by
+  intro n
+  induction n with
+  | zero => rfl
+  | succ n ih => rw [Function.iterate_succ_apply', ih]; rfl
+
+/-- Canonical → next-canonical FM transition, keyed on the parity of the size `c`.
+The canonical state is `(g + c, 0, c, 0, 0)` with gap `g = (wseq n).toNat + 1` and size
+`c = (dseq n).toNat`. -/
+theorem canon_round (n : ℕ) (h0 : wseq n ≥ 0) (h1 : wseq (n + 1) ≥ 0) :
+    (⟨(wseq n).toNat + 1 + (dseq n).toNat, 0, (dseq n).toNat, 0, 0⟩ : Q) [fm]⊢⁺
+    ⟨(wseq (n + 1)).toNat + 1 + (dseq (n + 1)).toNat, 0, (dseq (n + 1)).toNat, 0, 0⟩ := by
+  have hdp := dseq_pos n
+  by_cases h : dseq n % 2 = 0
+  · -- even c: gap += 3
+    have hw1 : (wseq (n + 1)).toNat = (wseq n).toNat + 3 := by
+      rw [wseq_step, show (dseq n % 2).toNat = 0 from by simp [h],
+          show ([3, -1] : List ℤ).getD 0 0 = 3 from rfl]; omega
+    have hd1 : (dseq (n + 1)).toNat = 7 * ((dseq n).toNat / 2 - 1) + 6 := by
+      rw [dseq_step, show (dseq n % 2).toNat = 0 from by simp [h],
+          show ([-1, 8] : List ℤ).getD 0 0 = -1 from rfl]; omega
+    have e0 : (⟨(wseq n).toNat + 1 + (dseq n).toNat, 0, (dseq n).toNat, 0, 0⟩ : Q)
+        = ⟨(wseq n).toNat + 1 + (2 * ((dseq n).toNat / 2 - 1) + 2), 0,
+            2 * ((dseq n).toNat / 2 - 1) + 2, 0, 0⟩ := by
+      simp only [Prod.mk.injEq, true_and, and_true]; omega
+    have e1 : (⟨(wseq n).toNat + 4 + (7 * ((dseq n).toNat / 2 - 1) + 6), 0,
+            7 * ((dseq n).toNat / 2 - 1) + 6, 0, 0⟩ : Q)
+        = ⟨(wseq (n + 1)).toNat + 1 + (dseq (n + 1)).toNat, 0, (dseq (n + 1)).toNat, 0, 0⟩ := by
+      simp only [Prod.mk.injEq, true_and, and_true]; omega
+    rw [e0, ← e1]
+    exact evenmacro ((wseq n).toNat) ((dseq n).toNat / 2 - 1)
+  · -- odd c: gap -= 1
+    have h1' : dseq n % 2 = 1 := by omega
+    have hwv : wseq (n + 1) = wseq n - 1 := by
+      rw [wseq_step, show (dseq n % 2).toNat = 1 from by simp [h1'],
+          show ([3, -1] : List ℤ).getD 1 0 = -1 from rfl]; omega
+    have hw1 : (wseq (n + 1)).toNat + 1 = (wseq n).toNat := by rw [hwv]; omega
+    have hd1 : (dseq (n + 1)).toNat = 7 * ((dseq n).toNat / 2) + 8 := by
+      rw [dseq_step, show (dseq n % 2).toNat = 1 from by simp [h1'],
+          show ([-1, 8] : List ℤ).getD 1 0 = 8 from rfl]; omega
+    have e0 : (⟨(wseq n).toNat + 1 + (dseq n).toNat, 0, (dseq n).toNat, 0, 0⟩ : Q)
+        = ⟨(wseq n).toNat + 1 + (2 * ((dseq n).toNat / 2) + 1), 0,
+            2 * ((dseq n).toNat / 2) + 1, 0, 0⟩ := by
+      simp only [Prod.mk.injEq, true_and, and_true]; omega
+    have e1 : (⟨(wseq n).toNat + (7 * ((dseq n).toNat / 2) + 8), 0,
+            7 * ((dseq n).toNat / 2) + 8, 0, 0⟩ : Q)
+        = ⟨(wseq (n + 1)).toNat + 1 + (dseq (n + 1)).toNat, 0, (dseq (n + 1)).toNat, 0, 0⟩ := by
+      simp only [Prod.mk.injEq, true_and, and_true]; omega
+    rw [e0, ← e1]
+    exact oddmacro ((wseq n).toNat) ((dseq n).toNat / 2)
+
+/-- Reach the `n`-th canonical state from the first, provided the walk stays `≥ 0`. -/
+theorem reach_canon (n : ℕ) (hw : ∀ k, k ≤ n → wseq k ≥ 0) :
+    (⟨4, 0, 1, 0, 0⟩ : Q) [fm]⊢* ⟨(wseq n).toNat + 1 + (dseq n).toNat, 0, (dseq n).toNat, 0, 0⟩ := by
+  induction n with
+  | zero => finish
+  | succ n ih =>
+    apply stepStar_trans (ih (fun k hk => hw k (by omega)))
+    exact stepPlus_stepStar (canon_round n (hw n (by omega)) (hw (n + 1) (by omega)))
+
+/-- **Main theorem.** `#26` is non-halting iff the exact `Hydra` Cryptid
+`Hydra 7 2 [-1,8] [3,-1] (1,2)` holds — the `×7/2` gap-variant odometer whose gap-walk
+(`Δ = [+3, −1]` on even/odd `c`) never reaches `0`. -/
+theorem nonhalt_iff_hydra : ¬halts fm c₀ ↔ Hydra 7 2 [-1, 8] [3, -1] (1, 2) := by
+  have hydra_iff : Hydra 7 2 [-1, 8] [3, -1] (1, 2) ↔ ∀ n, wseq n ≥ 0 := by
+    unfold Hydra
+    simp only [show ((7 : ℕ) : ℤ) = 7 from Nat.cast_ofNat,
+      show ((2 : ℕ) : ℤ) = 2 from Nat.cast_ofNat]
+    constructor
+    · intro h n; have hn := h n; rw [iterate_eq n] at hn; exact hn
+    · intro h n; rw [iterate_eq n]; exact h n
+  rw [hydra_iff]
+  constructor
+  · -- Forward: if the machine never halts, the walk never goes negative (contrapositive).
+    intro hnh n
+    by_contra hlt
+    have hexists : ∃ m, wseq m < 0 := ⟨n, by omega⟩
+    set m := Nat.find hexists
+    have hmneg : wseq m < 0 := Nat.find_spec hexists
+    have hball : ∀ k, k < m → wseq k ≥ 0 := by
+      intro k hk; have := Nat.find_min hexists hk; omega
+    have hm1 : m ≥ 1 := by
+      by_contra hm0
+      have hm00 : m = 0 := by omega
+      rw [hm00, show wseq 0 = (2 : ℤ) from rfl] at hmneg
+      omega
+    have hbm1 : wseq (m - 1) ≥ 0 := hball (m - 1) (by omega)
+    have hmeq : (m - 1) + 1 = m := by omega
+    have hdp := dseq_pos (m - 1)
+    -- the first violation is the odd-`c` step from a state with `wseq = 0` (gap `1 → 0`)
+    have hwm : wseq m = wseq (m - 1) + ([3, -1] : List ℤ).getD (dseq (m - 1) % 2).toNat 0 := by
+      have hs := wseq_step (m - 1); rwa [hmeq] at hs
+    have hodd : dseq (m - 1) % 2 = 1 ∧ wseq (m - 1) = 0 := by
+      have hr : dseq (m - 1) % 2 = 0 ∨ dseq (m - 1) % 2 = 1 := by omega
+      rcases hr with h | h
+      · exfalso; rw [show (dseq (m - 1) % 2).toNat = 0 from by simp [h],
+          show ([3, -1] : List ℤ).getD 0 0 = 3 from rfl] at hwm; omega
+      · rw [show (dseq (m - 1) % 2).toNat = 1 from by simp [h],
+          show ([3, -1] : List ℤ).getD 1 0 = -1 from rfl] at hwm
+        exact ⟨h, by omega⟩
+    obtain ⟨hpar, hwm1z⟩ := hodd
+    -- reach the canonical state at `m-1`, which is `((dseq (m-1)).toNat + 1, 0, (dseq (m-1)).toNat, 0, 0)`
+    have hreach := reach_canon (m - 1) (fun k hk => hball k (by omega))
+    -- one more odd macro lands on the gap-0 state `(c', 0, c', 0, 0)`, then `gather` drains to dead
+    have hd : (dseq (m - 1)).toNat = 2 * ((dseq (m - 1)).toNat / 2) + 1 := by omega
+    have hdm : (dseq m).toNat = 7 * ((dseq (m - 1)).toNat / 2) + 8 := by
+      have hs := dseq_step (m - 1); rw [hmeq] at hs
+      rw [hs, show (dseq (m - 1) % 2).toNat = 1 from by simp [hpar],
+          show ([-1, 8] : List ℤ).getD 1 0 = 8 from rfl]; omega
+    have hmac := oddmacro 0 ((dseq (m - 1)).toNat / 2)
+    have hlhs : (⟨0 + 1 + (2 * ((dseq (m - 1)).toNat / 2) + 1), 0,
+        2 * ((dseq (m - 1)).toNat / 2) + 1, 0, 0⟩ : Q)
+        = ⟨(wseq (m - 1)).toNat + 1 + (dseq (m - 1)).toNat, 0, (dseq (m - 1)).toNat, 0, 0⟩ := by
+      simp only [Prod.mk.injEq, true_and, and_true]; omega
+    have hrhs : (⟨0 + (7 * ((dseq (m - 1)).toNat / 2) + 8), 0,
+        7 * ((dseq (m - 1)).toNat / 2) + 8, 0, 0⟩ : Q)
+        = ⟨(dseq m).toNat, 0, (dseq m).toNat, 0, 0⟩ := by
+      simp only [Prod.mk.injEq, true_and, and_true]; omega
+    rw [hlhs, hrhs] at hmac
+    have hgather := gather (dseq m).toNat 0 0
+    rw [Nat.zero_add] at hgather
+    have hchain : c₀ [fm]⊢* (⟨0, 0, 0, 0, (dseq m).toNat⟩ : Q) :=
+      stepStar_trans bootstrap
+        (stepStar_trans hreach (stepStar_trans (stepPlus_stepStar hmac) hgather))
+    exact hnh (stepStar_halts hchain
+      (halted_halts (show halted fm (⟨0, 0, 0, 0, (dseq m).toNat⟩ : Q) from rfl)))
+  · -- Backward: if the walk never goes negative, the machine never halts.
+    intro hw
+    apply stepStar_not_halts_not_halts bootstrap
+    apply progress_nonhalt_simple (fm := fm) (A := ℕ)
+      (fun n => (⟨(wseq n).toNat + 1 + (dseq n).toNat, 0, (dseq n).toNat, 0, 0⟩ : Q)) 0
+    intro n
+    exact ⟨n + 1, canon_round n (hw n) (hw (n + 1))⟩
 
 end Sz23_694_unofficial_26

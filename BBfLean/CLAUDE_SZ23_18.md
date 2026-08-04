@@ -1,232 +1,162 @@
-# Taxonomy of the 21 Size-23 Potential Cryptids Needing a Proof
+# Taxonomy of the 18 Size-23 Potential Cryptids Needing a Proof
 
-These **21** are the Size-23 Fractran machines for which a non-halting proof must still be
-found *independently*. For every one, we proved a complete set of canonical→canonical
-**high-level macro-transitions** covering every reachable residue class; the only thing
-left unproven is a single global positivity invariant — precisely the Collatz-like
-statement that makes it a potential Cryptid.
+This is the taxonomy expressed through the `Hydra` Cryptid predicate
+from `BBfLean/Cryptid.lean`. For **16** of the groups we proved a machine-checked
+equivalence
 
-The list has been narrowed twice, and neither pass proved anything non-halting:
-
-* **92 → 29.** Sixty-three machines were shown *equivalent* to another on the list
-  (`halts_iff_<rep> : halts fm c₀ ↔ halts fm<rep> c<rep>₀`), so they carry no independent
-  question.
-* **29 → 21.** Eight more are *implied*: `nonhalt_<lo>_imp_nonhalt` shows that if the
-  machine named in the group below never halts, then a second machine never halts either.
-  Those eight remain open problems, but settling the 21 here settles them too.
-
-Both history sections below record the details.
-
-Group labels are the machine's own number — every group here has exactly one member, so
-no two of the 21 share a high-level macro table.
-
-Everything in the Layer-2 and Layer-3 tables below was **measured** by simulating each
-machine and reading off its canonical→canonical map, not copied from the per-file
-docstrings.
-
-## The universal shape (20 of 21)
-
-Every one except `#601` is a **base-`q` odometer coupled to a walking counter**:
-
-- a **size register** `S` that grows multiplicatively each macro-step (`S ↦ ~p/q·S`,
-  realized as a base-`q` odometer), and
-- a **counter / carry register** `C` whose value is nudged each macro-step by an amount
-  selected by the current digit of `S`.
-
-The machine reaches its dead state — and halts — **iff `C` hits its floor** (`0`, or a
-gap/collision line). Non-halting is therefore equivalent to a single global positivity
-invariant "`C` never hits the floor", a Collatz-hard claim with no elementary proof.
-
-Concretely the macro map has the form
-
-```
-(S, C)  ↦  (f(S),  C + δ(S))
+```lean
+theorem nonhalt_iff_hydra : ¬halts fm c₀ ↔ Hydra r_num r_den geo_offset walk_offset init
 ```
 
-with `δ` a function of the *size alone*. This was verified by simulation over `C = 4…16`
-for the 18 machines other than `#26`, `#163` and `#601`, and down to `C = 1` for the eight
-that carry an implication; `#26` satisfies it once the gap coordinate is used, `#163` needs
-two regimes instead of one residue table, and `#601` is the Class II exception. It is the
-reason the counter can be analysed as a walk driven by the digit sequence of `S`, and it is
-also what makes the eight implications go through (see History: 29 → 21).
+reducing that machine's
+non-halting to a single Collatz-like positivity statement about a `def Hydra` odometer walk.
+The remaining **2** groups are not expressible as a `def Hydra`. That is `16 + 2 = 18`
+groups.
 
-## Layer 1 — Dynamical class (2 classes)
+`Hydra r_num r_den geo_offset walk_offset init` iterates
+
+```
+(x, y)  ↦  (r_num · (x / r_den) + geo_offset[x % r_den],   y + walk_offset[x % r_den])
+```
+
+from `init`, and asserts the walk `y` stays `≥ 0` forever. So `x` is a base-`r_den`
+odometer of ratio `r_num / r_den` (the *size*), `y` is a random walk (the *counter*) whose
+step is chosen by the current digit `x % r_den`, and the machine halts iff the walk ever
+goes negative. This is exactly the `(S, C) ↦ (f(S), C + δ(S))` shape,
+now written as a single reusable definition. Every prop below has `gcd(r_num, r_den) = 1`.
+
+The list has been narrowed three times, and no pass proved anything non-halting: **92 → 29**
+(equivalences), **29 → 21** (implications), **21 → 18** (shared Hydra props). All four
+history sections below record the details.
+
+## Layer 1 — Expressibility (3 classes)
 
 | Class | Description | Count |
 |-------|-------------|------:|
-| **I. Finite-residue odometer + bounded counter** | `S` is a clean base-`q` odometer (finite residue table); `C` does a *bounded* `±k` walk selected by the current digit. Halts iff `C` (or a gap) hits 0. | **20** |
-| **II. Race / two-regime** | `S` and `C` *race*: `C` is set by subtraction (no finite residue table) and the branch depends on which quantity is ahead. Halts iff the two collide on an exact affine line. | **1** |
+| **I. Hydra-expressible** | `¬halts fm c₀ ↔ Hydra …` proven; size is a single finite-residue odometer, counter a digit-driven walk | **16** |
+| **II. Not expressible** | size map is not a single finite-residue odometer | **1** |
+| **III. Race** | counter set by subtraction, no residue table | **1** |
 
-Two members of Class I need a coordinate change before the shape above is visible:
+Not expressible:
 
-- **`#26`** is the **gap variant**: both `a` and `c` grow, and the bounded counter is the
-  *gap* `g = a − c`. In `(c, g)` coordinates it is a clean `×7/2` odometer with
-  `δ = +3` (even `c`) / `−1` (odd `c`).
-- **`#163`** is the **mixed-base hybrid**: one `~5/3` macro is a base-2 size drain composed
-  with a base-3 carry drain, so there is no single finite residue table. It is covered
-  instead by a large-carry regime (`d mod 6`) plus a small-carry reset regime.
+- **`#163`** — the **mixed-base hybrid**: a `~5/3` macro is a base-2 size drain composed
+  with a base-3 carry drain, so there is no single finite residue table. Covered instead by
+  a large-carry regime (`d mod 6`) plus a small-carry reset regime — not a `def Hydra`.
+- **`#601`** — the **race / two-regime** exception: `S` and `C` *race*, `C` is set by
+  subtraction (no finite residue table) and the branch depends on which quantity is ahead.
+  Halts iff the two collide on an exact affine line. Its file states the residual gap as a
+  bespoke `nonhalt_iff : ¬halts fm c₀ ↔ ∀ n, ¬Fatal (orbit n)` over a two-integer
+  recurrence, not a `Hydra` prop.
 
-## Layer 2 — Growth engine (ratio `p/q` and base)
+Two Hydra-expressible members needed a coordinate change before the `Hydra` shape was
+visible:
+
+- **`#26`** is the **gap variant**: both `a` and `c` grow, and the walk is the *gap*
+  `g = a − c`. In `(c, g)` coordinates it is a clean `×7/2` odometer.
+- The parity-locked machines (`#218`, `#207`, `#152`, `#151`) keep their size in a register
+  that stays even/odd, so the `Hydra` size is the halved register (`x/2` or `(x−1)/2`); and
+  `#159`'s base-6 digit is deterministic mod 2, so its `Hydra` size is base 3.
+
+## Layer 2 — Growth engine (ratio `r_num/r_den`, base `r_den`)
 
 Ratios are measured from the size sequence over 16 canonical steps.
 
-### Class I — odometer + bounded counter (20)
+### Class I — Hydra odometer + walk (16)
 
-| Engine (size map) | Base | Count | Groups (Layer 3) |
-|-------------------|:----:|------:|------------------|
-| `×3/2` | 2 | 1 | X323 |
-| `×5/2` | 2 | 1 | X17 |
-| `×7/2` | 2 | 2 | X26, X30 |
-| `×4/3` | 3 | 3 | X218, X220, X304 |
-| `×5/3` | 3 | 3 | X47, X48, X159 |
-| `×5/4` | 4 | 2 | X317, X319 |
-| `×7/4` | 4 | 3 | X11, X77, X155 |
-| `×6/5` | 5 | 2 | X207, X208 |
-| `×8/5` | 5 | 2 | X151, X152 |
-| `×5/3` mixed-base hybrid | 2+3 | 1 | X163 |
+| Engine | Base | Count | Groups (Layer 3) |
+|--------|:----:|------:|------------------|
+| `×3/2` | 2 | 1 | #323 |
+| `×5/2` | 2 | 1 | #17 |
+| `×7/2` | 2 | 1 | #26 |
+| `×4/3` | 3 | 2 | #218, #304 |
+| `×5/3` | 3 | 3 | #47, #48, #159 |
+| `×5/4` | 4 | 2 | #317, #319 |
+| `×7/4` | 4 | 3 | #11, #77, #155 |
+| `×6/5` | 5 | 1 | #207 |
+| `×8/5` | 5 | 2 | #152, #151 |
 
-Subtotal: **20**.
+Subtotal: **16**.
 
-### Class II — race / two-regime (1)
+### Class II / III — not Hydra (2)
 
 | Engine | Base | Count | Group |
 |--------|:----:|------:|-------|
-| `×3/2` race (counter set by subtraction) | 2 | 1 | X601 |
+| `×5/3` mixed-base hybrid | 2+3 | 1 | #163 |
+| `×3/2` race (counter set by subtraction) | 2 | 1 | #601 |
 
-Subtotal: **1**.
+Subtotal: **2**.
 
-## Layer 3 — High-level macro tables (21 groups)
+## Layer 3 — Hydra props (16 groups)
 
-Each group holds the machines whose measured canonical→canonical map
-`(S, C) ↦ (f(S), C + δ(S))` is the *same function*. After the 29 → 21 pass every group is a
-singleton: **all 21 have pairwise different high-level maps**, so none can be reduced to
-another by the methods used so far.
-
-`Δ` is the counter-increment vector indexed by `S mod k`; the entry `−1` marks the digit
-that *decreases* the counter (the one that can trigger the halt). `f` is given as
-`r ↦ aq + b`, meaning `S = kq + r ↦ aq + b`. An `⟹` line records the machine outside this
-list whose non-halting follows from this one's.
+Each entry gives the machine(s), the fraction list, the size/counter registers, and the
+proven `Hydra` prop. `geo_offset` and `walk_offset` are indexed by the digit `x % r_den`.
 
 ### `×3/2`, base 2
 
-- **X323** — `k=2`, `f = [0↦3q+1, 1↦3q+2]` (i.e. `S ↦ ⌊3S/2⌋+1`), `Δ = [+2, −1]`.
-  - `#323` `[4/15, 1/6, 21/2, 1331/3, 5/7, 2/11]` — size `d`, counter `e`
-  - ⟹ `#602` (`Sz23_694_unofficial_602.nonhalt_323_imp_nonhalt`)
+- **#323** `[4/15, 1/6, 21/2, 1331/3, 5/7, 2/11]` — size `d`, counter `e`
+  - `Hydra 3 2 [1, 2] [2, -1] (1, 2)`
 
 ### `×5/2`, base 2
 
-- **X17** — `k=2`, `S ↦ (5S+14)/2` (even, `Δ −1`) / `(5S−31)/2` (odd, `Δ +2`).
-  - `#17` `[1/15, 27/77, 49/3, 10/49, 33/2]` — size `d`, counter `a`
+- **#17** `[1/15, 27/77, 49/3, 10/49, 33/2]` — size `d`, counter `a`. This is Size-23's
+  Fenrir: the machine is byte-identical to Size-22 `#29`.
+  - `Hydra 5 2 [2, 0] [-1, 2] (1, 0)`
 
 ### `×7/2`, base 2
 
-- **X26** — the **gap variant**, in `(c, g = a−c)` coordinates: `c ↦ (7c−2)/2` (even,
-  `Δg +3`) / `(7c+9)/2` (odd, `Δg −1`); halts iff the gap hits 0.
-  - `#26` `[1/15, 49/3, 81/77, 10/49, 33/2]`
-- **X30** — `k=2`, `S ↦ (7S+18)/2` (even, `Δ −1`) / `(7S−59)/2` (odd, `Δ +3`).
-  - `#30` `[1/15, 81/77, 49/3, 10/49, 33/2]` — size `d`, counter `a`
-
-`#26` and `#30` differ only in the order of two fractions, but the decrement lands on the
-opposite parity and the affine constants differ, so they are genuinely different
-high-level machines.
+- **#26** — same `Hydra` prop as #30, so their non-halting is provably equivalent (each
+  file proves `nonhalt_iff_hydra` with this identical RHS):
+  - `Hydra 7 2 [-1, 8] [3, -1] (1, 2)`
 
 ### `×4/3`, base 3
 
-- **X218** — `k=3`, `f = [0↦4q+2, 1↦4q+2, 2↦4q+4]`, `Δ = [+3, −1, +1]`.
-  - `#218` `[2/15, 1/6, 441/2, 121/3, 5/7, 2/11]` — size `d`, counter `e`
-  - ⟹ `#359` (`Sz23_694_unofficial_359.nonhalt_218_imp_nonhalt`)
-- **X220** — `k=3`, `f = [0↦4q+1, 1↦4q+2, 2↦4q+3]`, `Δ = [+3, +1, −1]`.
-  - `#220` `[2/15, 1/6, 49/3, 99/2, 25/11, 2/7]` — size `e`, counter `d`
-  - ⟹ `#360` (`Sz23_694_unofficial_360.nonhalt_220_imp_nonhalt`)
-- **X304** — `k=3`, `f = [0↦4q+1, 1↦4q+3, 2↦4q+3]`, `Δ = [+1, +3, −1]`.
-  - `#304` `[4/15, 1/12, 21/2, 121/3, 5/7, 2/11]` — size `d`, counter `e`
-  - ⟹ `#592` (`Sz23_694_unofficial_592.nonhalt_304_imp_nonhalt`)
+- **#218** — same `Hydra` prop as #220 (provably equivalent):
+  - `Hydra 4 3 [1, 2, 3] [3, 1, -1] (1, 3)`
+- **#304** `[4/15, 1/12, 21/2, 121/3, 5/7, 2/11]` — size `d`, counter `e`
+  - `Hydra 4 3 [1, 3, 3] [1, 3, -1] (1, 1)`
 
 ### `×5/3`, base 3
 
-- **X47** — `k=3`, `f = [0↦5q+1, 1↦5q+3, 2↦5q+4]`, `Δ = [+1, +3, −1]`.
-  - `#47` `[1/18, 4/15, 21/2, 121/3, 5/7, 2/11]` — size `d`, counter `e`
-  - ⟹ `#10` (`Sz23_694_unofficial_10.nonhalt_47_imp_nonhalt`)
-- **X48** — `k=3`, `f = [0↦5q, 1↦5q+2, 2↦5q+3]`, `Δ = [+1, +3, −1]`.
-  - `#48` `[1/18, 4/15, 21/2, 121/3, 5/7, 3/11]` — size `c`, counter `e`
-  - ⟹ `#160` (`Sz23_694_unofficial_160.nonhalt_48_imp_nonhalt`)
-- **X159** — `k=3`, `f = [0↦5q+1, 1↦5q+2, 2↦5q+4]`, `Δ = [+3, −1, +1]`.
-  - `#159` `[14/15, 1/6, 121/3, 63/2, 5/7, 2/11]` — size `c`, counter `e`
-  - ⟹ `#273` (`Sz23_694_unofficial_273.nonhalt_159_imp_nonhalt`)
+- **#47** `[1/18, 4/15, 21/2, 121/3, 5/7, 2/11]` — size `d`, counter `e`
+  - `Hydra 5 3 [1, 3, 4] [1, 3, -1] (1, 1)`
+- **#48** `[1/18, 4/15, 21/2, 121/3, 5/7, 3/11]` — size `c`, counter `e`
+  - `Hydra 5 3 [0, 2, 3] [1, 3, -1] (1, 1)`
+- **#159** `[14/15, 1/6, 121/3, 63/2, 5/7, 2/11]` — size `c`, counter `e`. (Register `c` is
+  mod 6, but its low bit is deterministic, so the `Hydra` size is base 3.)
+  - `Hydra 5 3 [1, 2, 4] [3, -1, 1] (1, 3)`
 
-X47 and X48 share the increment vector `[+1, +3, −1]` but differ in `f` by a constant, so
-they are different abstract machines.
+`#47` and `#48` share the walk `[1,3,-1]` but differ in `geo_offset` by a constant, so they
+are different abstract machines.
 
 ### `×5/4`, base 4
 
-- **X317** — `k=4`, `f = [0↦5q+1, 1↦5q+2, 2↦5q+3, 3↦5q+5]`, `Δ = [+1, 0, −1, +2]`.
-  - `#317` `[4/15, 1/18, 63/2, 11/3, 5/7, 2/11]` — size `d`, counter `e`
-- **X319** — `k=4`, `f = [0↦5q, 1↦5q+2, 2↦5q+4, 3↦5q+3]`, `Δ = [0, +1, +2, −1]`.
-  - `#319` `[4/15, 1/24, 21/2, 11/3, 5/7, 3/11]` — size `c`, counter `e`
+- **#317** `[4/15, 1/18, 63/2, 11/3, 5/7, 2/11]` — size `d`, counter `e`
+  - `Hydra 5 4 [1, 2, 3, 5] [1, 0, -1, 2] (1, 1)`
+- **#319** `[4/15, 1/24, 21/2, 11/3, 5/7, 3/11]` — size `c`, counter `e`
+  - `Hydra 5 4 [0, 2, 4, 3] [0, 1, 2, -1] (1, 0)`
 
 ### `×7/4`, base 4
 
-- **X11** — `k=4`, `f = [0↦7q+1, 1↦7q+3, 2↦7q+5, 3↦7q+6]`, `Δ = [0, +1, +2, −1]`.
-  - `#11` `[1/135, 25/21, 33/5, 2/3, 7/11, 5/2]` — size `e`, counter `a`
-- **X77** — `k=4`, `f = [0↦7q, 1↦7q+2, 2↦7q+4, 3↦7q+5]`, `Δ = [0, +1, +2, −1]`.
-  - `#77` `[1/54, 4/15, 21/2, 11/3, 5/7, 3/11]` — size `c`, counter `e`
-  - ⟹ `#156` (`Sz23_694_unofficial_156.nonhalt_77_imp_nonhalt`)
-- **X155** — `k=4`, `f = [0↦7q+1, 1↦7q+3, 2↦7q+4, 3↦7q+6]`, `Δ = [+1, +2, −1, 0]`.
-  - `#155` `[14/15, 1/18, 11/3, 63/2, 5/7, 2/11]` — size `c`, counter `e`
+- **#11** `[1/135, 25/21, 33/5, 2/3, 7/11, 5/2]` — size `e`, counter `a`
+  - `Hydra 7 4 [1, 3, 5, 6] [0, 1, 2, -1] (1, 0)`
+- **#77** `[1/54, 4/15, 21/2, 11/3, 5/7, 3/11]` — size `c`, counter `e`
+  - `Hydra 7 4 [0, 2, 4, 5] [0, 1, 2, -1] (1, 0)`
+- **#155** `[14/15, 1/18, 11/3, 63/2, 5/7, 2/11]` — size `c`, counter `e`
+  - `Hydra 7 4 [1, 3, 4, 6] [1, 2, -1, 0] (1, 1)`
 
-X11 and X77 again share `Δ` but differ in `f` by a constant.
+`#11` and `#77` share the walk `[0,1,2,-1]` but differ in `geo_offset` by a constant.
 
 ### `×6/5`, base 5
 
-- **X207** — `k=5`, `f = [0↦6q+2, 1↦6q+4, 2↦6q+6, 3↦6q+4, 4↦6q+6]`,
-  `Δ = [+1, +2, +3, −1, 0]`. The size stays even, so the file states this as a `mod 10`
-  table; `mod 5` subsumes it.
-  - `#207` `[2/15, 1/12, 441/2, 11/3, 5/7, 2/11]` — size `c`, counter `e`
-- **X208** — `k=5`, `f = [0↦6q+1, 1↦6q+3, 2↦6q+3, 3↦6q+5, 4↦6q+5]`,
-  `Δ = [+1, +3, 0, +2, −1]`.
-  - `#208` `[2/15, 1/12, 63/2, 11/3, 25/7, 2/11]` — size `d`, counter `e`
+- **#207** — same `Hydra` prop as #208 (provably equivalent):
+  - `Hydra 6 5 [1, 3, 3, 5, 5] [1, 3, 0, 2, -1] (1, 1)`
 
 ### `×8/5`, base 5
 
-- **X151** — `k=5`, `f = [0↦8q+1, 1↦8q+3, 2↦8q+5, 3↦8q+5, 4↦8q+7]`,
-  `Δ = [+1, +2, +3, −1, 0]`.
-  - `#151` `[14/15, 1/12, 11/3, 63/2, 5/7, 2/11]` — size `d`, counter `e`
-- **X152** — `k=5`, `f = [0↦8q, 1↦8q+2, 2↦8q+4, 3↦8q+6, 4↦8q+6]`,
-  `Δ = [0, +1, +2, +3, −1]`.
-  - `#152` `[14/15, 1/12, 11/3, 63/2, 5/7, 3/11]` — size `c`, counter `e`
-
-### mixed-base `×5/3` hybrid
-
-- **X163** — no single finite residue table: a base-2 size drain composed with a base-3
-  carry drain. Covered by a large-carry regime (`d mod 6`) plus a small-carry reset
-  regime (parities of `d`, `e`). Halts iff `e → 0`.
-  - `#163` `[14/15, 1/66, 63/2, 11/3, 5/7, 3/11]`
-
-### `×3/2` race
-
-- **X601** — widened to a clean 3-piece affine odometer (`macroEven`/`macroOdd`/
-  `macroSmall`); the counter is set by subtraction and can only reach 0 on the odd rule's
-  `t = 0` line.
-  - `#601` `[9/10, 1/42, 22/3, 49/2, 5/11, 3/7]`
-  This is the only group whose remaining gap is stated as a machine-checked
-  **equivalence**: `nonhalt_iff : ¬halts fm c₀ ↔ ∀ n, ¬Fatal (orbit n)`, reducing the whole
-  question to a two-integer recurrence never hitting `2d = e+3`. See file 601 for the
-  partial invariant `small_not_fatal_two_later` (≈56% of indices discharged), the
-  kernel-checked prefix `fatal_free_1000`, and evidence that **both crack-methods used on
-  the machines removed in the 113 → 92 pass provably fail here** — no modular obstruction,
-  and no attracting-ratio wedge, since the invariant density is positive at the halt ratio.
-
-## Summary of counts
-
-| Layer | Partition size | Total |
-|-------|----------------|------:|
-| Layer 0 — all holdouts needing a proof | 1 | 21 |
-| Layer 1 — dynamical class | 2 (I:20, II:1) | 21 |
-| Layer 2 — growth engine | 11 ratio-families | 21 |
-| Layer 3 — macro tables | **21 groups** (all singletons) | 21 |
-
-Eight of the 21 additionally imply a machine outside this list, so proving all 21 settles
-29 machines in total.
+- **#152** `[14/15, 1/12, 11/3, 63/2, 5/7, 3/11]` — size `c` (always even), counter `e`
+  - `Hydra 8 5 [0, 2, 3, 5, 7] [0, 2, -1, 1, 3] (2, 4)`
+- **#151** `[14/15, 1/12, 11/3, 63/2, 5/7, 2/11]` — size `d` (always odd), counter `e`
+  - `Hydra 8 5 [1, 2, 4, 6, 7] [2, -1, 1, 3, 0] (0, 1)`
 
 ## Halting-risk simulation
 
@@ -237,7 +167,7 @@ machine reach `>10^1000` with the counter running away, giving a residual halt p
 from ~`10^-750` down to ~`10^-44000`. (Those runs predate the regrouping, so they cover
 these machines but are indexed by the old group labels.)
 
-`X601` was pushed much further: `3.1·10⁶` macro steps, `e` past `10^684330`. Its growth
+`#601` was pushed much further: `3.1·10⁶` macro steps, `e` past `10^684330`. Its growth
 rate is `log₁₀ e_n = 0.22031·n` (`λ ≈ 1.6607`), regimes fire at `S 56% / E 25% / O 19%`, and
 the per-step hit model `P ≈ 1/(3e_n)` calibrates to within ≈2× of the observed near-miss
 counts. Total expected hits over all time ≈ `0.66`, essentially all of it in the first ~15
@@ -386,3 +316,52 @@ The eight implied machines — `#602, #592, #360, #359, #10, #160, #273, #156` �
 problems in their own right, since the converse implications do not hold. What the pass
 establishes is that they need no *separate* argument: a proof of the 21 machines listed
 above settles all 29.
+
+## History: 21 → 18
+
+This pass introduced no new non-halting result — it is a **reformulation**. Each of the 19
+Hydra-expressible machines was given a machine-checked
+`theorem nonhalt_iff_hydra : ¬halts fm c₀ ↔ Hydra r_num r_den geo_offset walk_offset init`
+(clean axioms `[propext, Classical.choice, Quot.sound]`), turning the per-file macro table
+into a single `def Hydra` prop. Two effects then reduced 21 groups to 18.
+
+**1. gcd reduction.** Five props were first written with `gcd(r_num, r_den) = 2`, because
+the machine's literal register doubled the odometer base. Dividing out the common factor
+gives the canonical `gcd = 1` form with the **identical** walk orbit (verified by
+simulation), so the `nonhalt_iff_hydra` statement is unchanged as a proposition:
+
+| machine | as-measured (`gcd 2`) | canonical (`gcd 1`) |
+|---|---|---|
+| #218 | `Hydra 8 6 [2,0,4,0,6,0] [3,0,1,0,-1,0] (2,3)` | `Hydra 4 3 [1,2,3] [3,1,-1] (1,3)` |
+| #159 | `Hydra 10 6 [1,2,4,6,7,9] [3,-1,1,3,-1,1] (1,3)` | `Hydra 5 3 [1,2,4] [3,-1,1] (1,3)` |
+| #207 | `Hydra 12 10 [2,0,6,0,6,0,10,0,10,0] [1,0,3,0,0,0,2,0,-1,0] (2,1)` | `Hydra 6 5 [1,3,3,5,5] [1,3,0,2,-1] (1,1)` |
+| #152 | `Hydra 16 10 [0,0,4,0,6,0,10,0,14,0] [0,0,2,0,-1,0,1,0,3,0] (4,4)` | `Hydra 8 5 [0,2,3,5,7] [0,2,-1,1,3] (2,4)` |
+| #151 | `Hydra 16 10 [0,3,0,5,0,9,0,13,0,15] [0,2,0,-1,0,1,0,3,0,0] (1,1)` | `Hydra 8 5 [1,2,4,6,7] [2,-1,1,3,0] (0,1)` |
+
+For the four parity-locked machines the reduction substitutes `x = 2u` (or `2u+1`) — the
+size register stays even/odd, so the halved register is a clean `gcd = 1` odometer; in Lean
+this is a lemma `iterate_eq_s` reusing the file's existing `dseq_even` / `dseq_odd`
+invariant. For `#159` (which visits all residues) the two iterates are the **same function**
+on `ℤ × ℤ` — its base-6 digit is deterministic mod 2, so `hydra_iterate 10 6 …` and
+`hydra_iterate 5 3 …` are equal by `funext` (`hydra_funeq`).
+
+**2. Conjugacy exposed.** With every prop in canonical form, three pairs turn out to have
+**identical** `Hydra` props. Since both files prove `nonhalt_iff_hydra` with the same RHS,
+each pair's non-halting reduces to the *same* positivity statement — the two machines are
+conjugate:
+
+| pair | shared `Hydra` prop | change of coordinates |
+|---|---|---|
+| `#26 ≡ #30` | `Hydra 7 2 [-1, 8] [3, -1] (1, 2)` | #26's counter is the gap `a − c`; #30's is register `a` (via its E-snapshot) |
+| `#207 ≡ #208` | `Hydra 6 5 [1, 3, 3, 5, 5] [1, 3, 0, 2, -1] (1, 1)` | #207 tracks the size in `c` (even, halved); #208 tracks it in `d` |
+| `#218 ≡ #220` | `Hydra 4 3 [1, 2, 3] [3, 1, -1] (1, 3)` | #218 tracks the size in `d` (even, halved); #220 in `e`, with counter `d` |
+
+Collapsing the three pairs takes the 19 expressible machines to **16** distinct `Hydra`
+props; with `#163` and `#601` (not `Hydra`-expressible) that is **18** groups.
+
+Unlike the `92 → 29` and `29 → 21` passes (which used `Conj.halts_conj`,
+`Conj.halts_iff_of_driver`, and `progress_nonhalt` to *remove* open questions), `21 → 18`
+does not reduce the number of open problems: all 21 machines — and the eight they imply —
+remain open. It only records that three pairs are the same Cryptid and so need not be
+attacked separately, and that the surviving obstruction for each of the 16 props is exactly
+"the walk of a fixed `def Hydra` odometer never goes negative."

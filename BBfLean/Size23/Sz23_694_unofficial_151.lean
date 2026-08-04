@@ -1,4 +1,5 @@
 import BBfLean.FM
+import BBfLean.Cryptid
 import Mathlib.Tactic.Ring
 
 /-!
@@ -207,5 +208,282 @@ theorem macro9 : ∀ m f, (⟨0, 0, 0, 10*m+9, f+1⟩ : Q) [fm]⊢⁺ ⟨0, 0, 0
 /-- Opening: `c₀` reaches the first canonical state `(0,0,0,1,2)`. -/
 theorem bootstrap : c₀ [fm]⊢* (⟨0, 0, 0, 1, 2⟩ : Q) := by
   execute fm 3
+
+-- ============================================================
+-- Connecting the FM to the `Hydra` Cryptid formulation
+-- ============================================================
+
+/-- Canonical size sequence `d` (kept as `ℤ` so it matches `hydra_iterate` on the nose):
+`d ↦ 16·(d/10) + [_,3,_,5,_,9,_,13,_,15][d%10]`, starting at `d = 1`. `d` is always odd, so only
+the residues `1, 3, 5, 7, 9 (mod 10)` occur. -/
+def dseq : ℕ → ℤ
+  | 0 => 1
+  | n + 1 => 16 * (dseq n / 10) + ([0, 3, 0, 5, 0, 9, 0, 13, 0, 15] : List ℤ).getD (dseq n % 10).toNat 0
+
+/-- Canonical random walk `y = e - 1` (`e` the carry counter), starting at `y = 1` (`e = 2`). -/
+def wseq : ℕ → ℤ
+  | 0 => 1
+  | n + 1 => wseq n + ([0, 2, 0, -1, 0, 1, 0, 3, 0, 0] : List ℤ).getD (dseq n % 10).toNat 0
+
+theorem dseq_step (n : ℕ) :
+    dseq (n + 1) = 16 * (dseq n / 10) + ([0, 3, 0, 5, 0, 9, 0, 13, 0, 15] : List ℤ).getD (dseq n % 10).toNat 0 := rfl
+
+theorem wseq_step (n : ℕ) :
+    wseq (n + 1) = wseq n + ([0, 2, 0, -1, 0, 1, 0, 3, 0, 0] : List ℤ).getD (dseq n % 10).toNat 0 := rfl
+
+/-- The size stays odd, so only residues `1, 3, 5, 7, 9 (mod 10)` occur (no even macro needed). -/
+theorem dseq_odd : ∀ n, dseq n % 2 = 1 := by
+  intro n
+  induction n with
+  | zero => decide
+  | succ n ih =>
+    have hr : dseq n % 10 = 1 ∨ dseq n % 10 = 3 ∨ dseq n % 10 = 5 ∨ dseq n % 10 = 7 ∨ dseq n % 10 = 9 := by omega
+    rcases hr with h | h | h | h | h
+    · rw [dseq_step, show (dseq n % 10).toNat = 1 from by simp [h],
+          show ([0, 3, 0, 5, 0, 9, 0, 13, 0, 15] : List ℤ).getD 1 0 = 3 from rfl]; omega
+    · rw [dseq_step, show (dseq n % 10).toNat = 3 from by simp [h],
+          show ([0, 3, 0, 5, 0, 9, 0, 13, 0, 15] : List ℤ).getD 3 0 = 5 from rfl]; omega
+    · rw [dseq_step, show (dseq n % 10).toNat = 5 from by simp [h],
+          show ([0, 3, 0, 5, 0, 9, 0, 13, 0, 15] : List ℤ).getD 5 0 = 9 from rfl]; omega
+    · rw [dseq_step, show (dseq n % 10).toNat = 7 from by simp [h],
+          show ([0, 3, 0, 5, 0, 9, 0, 13, 0, 15] : List ℤ).getD 7 0 = 13 from rfl]; omega
+    · rw [dseq_step, show (dseq n % 10).toNat = 9 from by simp [h],
+          show ([0, 3, 0, 5, 0, 9, 0, 13, 0, 15] : List ℤ).getD 9 0 = 15 from rfl]; omega
+
+/-- The size stays `≥ 1`. -/
+theorem dseq_pos : ∀ n, dseq n ≥ 1 := by
+  intro n
+  induction n with
+  | zero => decide
+  | succ n ih =>
+    have hr : dseq n % 10 = 1 ∨ dseq n % 10 = 3 ∨ dseq n % 10 = 5 ∨ dseq n % 10 = 7 ∨ dseq n % 10 = 9 := by
+      have := dseq_odd n; omega
+    rcases hr with h | h | h | h | h
+    · rw [dseq_step, show (dseq n % 10).toNat = 1 from by simp [h],
+          show ([0, 3, 0, 5, 0, 9, 0, 13, 0, 15] : List ℤ).getD 1 0 = 3 from rfl]; omega
+    · rw [dseq_step, show (dseq n % 10).toNat = 3 from by simp [h],
+          show ([0, 3, 0, 5, 0, 9, 0, 13, 0, 15] : List ℤ).getD 3 0 = 5 from rfl]; omega
+    · rw [dseq_step, show (dseq n % 10).toNat = 5 from by simp [h],
+          show ([0, 3, 0, 5, 0, 9, 0, 13, 0, 15] : List ℤ).getD 5 0 = 9 from rfl]; omega
+    · rw [dseq_step, show (dseq n % 10).toNat = 7 from by simp [h],
+          show ([0, 3, 0, 5, 0, 9, 0, 13, 0, 15] : List ℤ).getD 7 0 = 13 from rfl]; omega
+    · rw [dseq_step, show (dseq n % 10).toNat = 9 from by simp [h],
+          show ([0, 3, 0, 5, 0, 9, 0, 13, 0, 15] : List ℤ).getD 9 0 = 15 from rfl]; omega
+
+/-- Iterating `hydra_iterate 16 10 [0,3,0,5,0,9,0,13,0,15] [0,2,0,-1,0,1,0,3,0,0]` from `(1, 1)`
+produces `(dseq n, wseq n)`. Because `dseq`/`wseq` are defined by the same recurrence, this is
+definitional. -/
+theorem iterate_eq : ∀ n,
+    (hydra_iterate 16 10 [0, 3, 0, 5, 0, 9, 0, 13, 0, 15] [0, 2, 0, -1, 0, 1, 0, 3, 0, 0])^[n] (1, 1)
+      = (dseq n, wseq n) := by
+  intro n
+  induction n with
+  | zero => rfl
+  | succ n ih => rw [Function.iterate_succ_apply', ih]; rfl
+
+/-- Iterating the gcd-reduced `hydra_iterate 8 5 [1,2,4,6,7] [2,-1,1,3,0]` from `(0, 1)` produces
+`((dseq n - 1)/2, wseq n)`. Writing the (always odd) size as `dseq n = 2·u+1`, the base-10 odometer
+on `dseq` becomes the base-5 odometer on `u = (dseq n - 1)/2`. -/
+theorem iterate_eq_s : ∀ n,
+    (hydra_iterate 8 5 [1, 2, 4, 6, 7] [2, -1, 1, 3, 0])^[n] (0, 1) = ((dseq n - 1) / 2, wseq n) := by
+  intro n
+  induction n with
+  | zero => simp [dseq, wseq]
+  | succ n ih =>
+    rw [Function.iterate_succ_apply', ih]
+    have hod := dseq_odd n
+    have hdp := dseq_pos n
+    simp only [hydra_iterate]
+    rw [dseq_step, wseq_step]
+    have hr : (dseq n - 1) / 2 % 5 = 0 ∨ (dseq n - 1) / 2 % 5 = 1 ∨ (dseq n - 1) / 2 % 5 = 2
+        ∨ (dseq n - 1) / 2 % 5 = 3 ∨ (dseq n - 1) / 2 % 5 = 4 := by omega
+    rcases hr with h | h | h | h | h
+    · rw [show ((dseq n - 1) / 2 % 5).toNat = 0 from by omega,
+          show (dseq n % 10).toNat = 1 from by omega,
+          show ([1, 2, 4, 6, 7] : List ℤ).getD 0 0 = 1 from rfl,
+          show ([2, -1, 1, 3, 0] : List ℤ).getD 0 0 = 2 from rfl,
+          show ([0, 3, 0, 5, 0, 9, 0, 13, 0, 15] : List ℤ).getD 1 0 = 3 from rfl,
+          show ([0, 2, 0, -1, 0, 1, 0, 3, 0, 0] : List ℤ).getD 1 0 = 2 from rfl]
+      rw [Prod.mk.injEq]; exact ⟨by omega, by omega⟩
+    · rw [show ((dseq n - 1) / 2 % 5).toNat = 1 from by omega,
+          show (dseq n % 10).toNat = 3 from by omega,
+          show ([1, 2, 4, 6, 7] : List ℤ).getD 1 0 = 2 from rfl,
+          show ([2, -1, 1, 3, 0] : List ℤ).getD 1 0 = -1 from rfl,
+          show ([0, 3, 0, 5, 0, 9, 0, 13, 0, 15] : List ℤ).getD 3 0 = 5 from rfl,
+          show ([0, 2, 0, -1, 0, 1, 0, 3, 0, 0] : List ℤ).getD 3 0 = -1 from rfl]
+      rw [Prod.mk.injEq]; exact ⟨by omega, by omega⟩
+    · rw [show ((dseq n - 1) / 2 % 5).toNat = 2 from by omega,
+          show (dseq n % 10).toNat = 5 from by omega,
+          show ([1, 2, 4, 6, 7] : List ℤ).getD 2 0 = 4 from rfl,
+          show ([2, -1, 1, 3, 0] : List ℤ).getD 2 0 = 1 from rfl,
+          show ([0, 3, 0, 5, 0, 9, 0, 13, 0, 15] : List ℤ).getD 5 0 = 9 from rfl,
+          show ([0, 2, 0, -1, 0, 1, 0, 3, 0, 0] : List ℤ).getD 5 0 = 1 from rfl]
+      rw [Prod.mk.injEq]; exact ⟨by omega, by omega⟩
+    · rw [show ((dseq n - 1) / 2 % 5).toNat = 3 from by omega,
+          show (dseq n % 10).toNat = 7 from by omega,
+          show ([1, 2, 4, 6, 7] : List ℤ).getD 3 0 = 6 from rfl,
+          show ([2, -1, 1, 3, 0] : List ℤ).getD 3 0 = 3 from rfl,
+          show ([0, 3, 0, 5, 0, 9, 0, 13, 0, 15] : List ℤ).getD 7 0 = 13 from rfl,
+          show ([0, 2, 0, -1, 0, 1, 0, 3, 0, 0] : List ℤ).getD 7 0 = 3 from rfl]
+      rw [Prod.mk.injEq]; exact ⟨by omega, by omega⟩
+    · rw [show ((dseq n - 1) / 2 % 5).toNat = 4 from by omega,
+          show (dseq n % 10).toNat = 9 from by omega,
+          show ([1, 2, 4, 6, 7] : List ℤ).getD 4 0 = 7 from rfl,
+          show ([2, -1, 1, 3, 0] : List ℤ).getD 4 0 = 0 from rfl,
+          show ([0, 3, 0, 5, 0, 9, 0, 13, 0, 15] : List ℤ).getD 9 0 = 15 from rfl,
+          show ([0, 2, 0, -1, 0, 1, 0, 3, 0, 0] : List ℤ).getD 9 0 = 0 from rfl]
+      rw [Prod.mk.injEq]; exact ⟨by omega, by omega⟩
+
+/-- Canonical → next-canonical FM transition, keyed on `d mod 10` (only `1, 3, 5, 7, 9` occur). -/
+theorem canon_round (n : ℕ) (h0 : wseq n ≥ 0) (h1 : wseq (n + 1) ≥ 0) :
+    (⟨0, 0, 0, (dseq n).toNat, (wseq n).toNat + 1⟩ : Q) [fm]⊢⁺
+    ⟨0, 0, 0, (dseq (n + 1)).toNat, (wseq (n + 1)).toNat + 1⟩ := by
+  have hdp := dseq_pos n
+  have hr : dseq n % 10 = 1 ∨ dseq n % 10 = 3 ∨ dseq n % 10 = 5 ∨ dseq n % 10 = 7 ∨ dseq n % 10 = 9 := by
+    have := dseq_odd n; omega
+  rcases hr with h | h | h | h | h
+  · have e0 : (⟨0, 0, 0, (dseq n).toNat, (wseq n).toNat + 1⟩ : Q)
+        = ⟨0, 0, 0, 10 * ((dseq n).toNat / 10) + 1, (wseq n).toNat + 1⟩ := by
+      simp only [Prod.mk.injEq, true_and, and_true]; omega
+    have hd1 : (dseq (n + 1)).toNat = 16 * ((dseq n).toNat / 10) + 3 := by
+      rw [dseq_step, show (dseq n % 10).toNat = 1 from by simp [h],
+          show ([0, 3, 0, 5, 0, 9, 0, 13, 0, 15] : List ℤ).getD 1 0 = 3 from rfl]; omega
+    have hw1 : (wseq (n + 1)).toNat + 1 = (wseq n).toNat + 3 := by
+      rw [wseq_step, show (dseq n % 10).toNat = 1 from by simp [h],
+          show ([0, 2, 0, -1, 0, 1, 0, 3, 0, 0] : List ℤ).getD 1 0 = 2 from rfl]; omega
+    rw [e0, hd1, hw1]
+    exact macro1 ((dseq n).toNat / 10) ((wseq n).toNat)
+  · have e0 : (⟨0, 0, 0, (dseq n).toNat, (wseq n).toNat + 1⟩ : Q)
+        = ⟨0, 0, 0, 10 * ((dseq n).toNat / 10) + 3, (wseq n).toNat + 1⟩ := by
+      simp only [Prod.mk.injEq, true_and, and_true]; omega
+    have hd1 : (dseq (n + 1)).toNat = 16 * ((dseq n).toNat / 10) + 5 := by
+      rw [dseq_step, show (dseq n % 10).toNat = 3 from by simp [h],
+          show ([0, 3, 0, 5, 0, 9, 0, 13, 0, 15] : List ℤ).getD 3 0 = 5 from rfl]; omega
+    have hwv : wseq (n + 1) = wseq n - 1 := by
+      rw [wseq_step, show (dseq n % 10).toNat = 3 from by simp [h],
+          show ([0, 2, 0, -1, 0, 1, 0, 3, 0, 0] : List ℤ).getD 3 0 = -1 from rfl]; omega
+    have hw1 : (wseq (n + 1)).toNat + 1 = (wseq n).toNat := by rw [hwv]; omega
+    rw [e0, hd1, hw1]
+    exact macro3 ((dseq n).toNat / 10) ((wseq n).toNat)
+  · have e0 : (⟨0, 0, 0, (dseq n).toNat, (wseq n).toNat + 1⟩ : Q)
+        = ⟨0, 0, 0, 10 * ((dseq n).toNat / 10) + 5, (wseq n).toNat + 1⟩ := by
+      simp only [Prod.mk.injEq, true_and, and_true]; omega
+    have hd1 : (dseq (n + 1)).toNat = 16 * ((dseq n).toNat / 10) + 9 := by
+      rw [dseq_step, show (dseq n % 10).toNat = 5 from by simp [h],
+          show ([0, 3, 0, 5, 0, 9, 0, 13, 0, 15] : List ℤ).getD 5 0 = 9 from rfl]; omega
+    have hw1 : (wseq (n + 1)).toNat + 1 = (wseq n).toNat + 2 := by
+      rw [wseq_step, show (dseq n % 10).toNat = 5 from by simp [h],
+          show ([0, 2, 0, -1, 0, 1, 0, 3, 0, 0] : List ℤ).getD 5 0 = 1 from rfl]; omega
+    rw [e0, hd1, hw1]
+    exact macro5 ((dseq n).toNat / 10) ((wseq n).toNat)
+  · have e0 : (⟨0, 0, 0, (dseq n).toNat, (wseq n).toNat + 1⟩ : Q)
+        = ⟨0, 0, 0, 10 * ((dseq n).toNat / 10) + 7, (wseq n).toNat + 1⟩ := by
+      simp only [Prod.mk.injEq, true_and, and_true]; omega
+    have hd1 : (dseq (n + 1)).toNat = 16 * ((dseq n).toNat / 10) + 13 := by
+      rw [dseq_step, show (dseq n % 10).toNat = 7 from by simp [h],
+          show ([0, 3, 0, 5, 0, 9, 0, 13, 0, 15] : List ℤ).getD 7 0 = 13 from rfl]; omega
+    have hw1 : (wseq (n + 1)).toNat + 1 = (wseq n).toNat + 4 := by
+      rw [wseq_step, show (dseq n % 10).toNat = 7 from by simp [h],
+          show ([0, 2, 0, -1, 0, 1, 0, 3, 0, 0] : List ℤ).getD 7 0 = 3 from rfl]; omega
+    rw [e0, hd1, hw1]
+    exact macro7 ((dseq n).toNat / 10) ((wseq n).toNat)
+  · have e0 : (⟨0, 0, 0, (dseq n).toNat, (wseq n).toNat + 1⟩ : Q)
+        = ⟨0, 0, 0, 10 * ((dseq n).toNat / 10) + 9, (wseq n).toNat + 1⟩ := by
+      simp only [Prod.mk.injEq, true_and, and_true]; omega
+    have hd1 : (dseq (n + 1)).toNat = 16 * ((dseq n).toNat / 10) + 15 := by
+      rw [dseq_step, show (dseq n % 10).toNat = 9 from by simp [h],
+          show ([0, 3, 0, 5, 0, 9, 0, 13, 0, 15] : List ℤ).getD 9 0 = 15 from rfl]; omega
+    have hw1 : (wseq (n + 1)).toNat + 1 = (wseq n).toNat + 1 := by
+      rw [wseq_step, show (dseq n % 10).toNat = 9 from by simp [h],
+          show ([0, 2, 0, -1, 0, 1, 0, 3, 0, 0] : List ℤ).getD 9 0 = 0 from rfl]; omega
+    rw [e0, hd1, hw1]
+    exact macro9 ((dseq n).toNat / 10) ((wseq n).toNat)
+
+/-- Reach the `n`-th canonical state, provided the walk stays `≥ 0`. -/
+theorem reach_canon (n : ℕ) (hw : ∀ k, k ≤ n → wseq k ≥ 0) :
+    (⟨0, 0, 0, 1, 2⟩ : Q) [fm]⊢* ⟨0, 0, 0, (dseq n).toNat, (wseq n).toNat + 1⟩ := by
+  induction n with
+  | zero => finish
+  | succ n ih =>
+    apply stepStar_trans (ih (fun k hk => hw k (by omega)))
+    exact stepPlus_stepStar (canon_round n (hw n (by omega)) (hw (n + 1) (by omega)))
+
+/-- **Main theorem.** `#151` is non-halting iff the exact `Hydra` Cryptid
+`Hydra 16 10 [0,3,0,5,0,9,0,13,0,15] [0,2,0,-1,0,1,0,3,0,0] (1,1)` holds. -/
+theorem nonhalt_iff_hydra :
+    ¬halts fm c₀ ↔ Hydra 8 5 [1, 2, 4, 6, 7] [2, -1, 1, 3, 0] (0, 1) := by
+  have hydra_iff :
+      Hydra 8 5 [1, 2, 4, 6, 7] [2, -1, 1, 3, 0] (0, 1)
+        ↔ ∀ n, wseq n ≥ 0 := by
+    unfold Hydra
+    simp only [show ((8 : ℕ) : ℤ) = 8 from Nat.cast_ofNat,
+      show ((5 : ℕ) : ℤ) = 5 from Nat.cast_ofNat]
+    constructor
+    · intro h n; have hn := h n; rw [iterate_eq_s n] at hn; exact hn
+    · intro h n; rw [iterate_eq_s n]; exact h n
+  rw [hydra_iff]
+  constructor
+  · -- Forward: if the machine never halts, the walk never goes negative (contrapositive).
+    intro hnh n
+    by_contra hlt
+    have hexists : ∃ m, wseq m < 0 := ⟨n, by omega⟩
+    set m := Nat.find hexists
+    have hmneg : wseq m < 0 := Nat.find_spec hexists
+    have hball : ∀ k, k < m → wseq k ≥ 0 := by
+      intro k hk; have := Nat.find_min hexists hk; omega
+    have hm1 : m ≥ 1 := by
+      by_contra hm0
+      have hm00 : m = 0 := by omega
+      rw [hm00, show wseq 0 = (1 : ℤ) from rfl] at hmneg
+      omega
+    have hbm1 : wseq (m - 1) ≥ 0 := hball (m - 1) (by omega)
+    have hmeq : (m - 1) + 1 = m := by omega
+    have hwm : wseq m
+        = wseq (m - 1) + ([0, 2, 0, -1, 0, 1, 0, 3, 0, 0] : List ℤ).getD (dseq (m - 1) % 10).toNat 0 := by
+      have hs := wseq_step (m - 1); rwa [hmeq] at hs
+    have hdp := dseq_pos (m - 1)
+    -- the first violation is the `d ≡ 3` step from a state with `wseq = 0` (counter `1 → 0`)
+    have hr2 : dseq (m - 1) % 10 = 3 ∧ wseq (m - 1) = 0 := by
+      have hr : dseq (m-1) % 10 = 1 ∨ dseq (m-1) % 10 = 3 ∨ dseq (m-1) % 10 = 5
+          ∨ dseq (m-1) % 10 = 7 ∨ dseq (m-1) % 10 = 9 := by
+        have := dseq_odd (m-1); omega
+      rcases hr with h | h | h | h | h
+      · exfalso; rw [show (dseq (m-1) % 10).toNat = 1 from by simp [h],
+          show ([0, 2, 0, -1, 0, 1, 0, 3, 0, 0] : List ℤ).getD 1 0 = 2 from rfl] at hwm; omega
+      · rw [show (dseq (m-1) % 10).toNat = 3 from by simp [h],
+          show ([0, 2, 0, -1, 0, 1, 0, 3, 0, 0] : List ℤ).getD 3 0 = -1 from rfl] at hwm
+        exact ⟨h, by omega⟩
+      · exfalso; rw [show (dseq (m-1) % 10).toNat = 5 from by simp [h],
+          show ([0, 2, 0, -1, 0, 1, 0, 3, 0, 0] : List ℤ).getD 5 0 = 1 from rfl] at hwm; omega
+      · exfalso; rw [show (dseq (m-1) % 10).toNat = 7 from by simp [h],
+          show ([0, 2, 0, -1, 0, 1, 0, 3, 0, 0] : List ℤ).getD 7 0 = 3 from rfl] at hwm; omega
+      · exfalso; rw [show (dseq (m-1) % 10).toNat = 9 from by simp [h],
+          show ([0, 2, 0, -1, 0, 1, 0, 3, 0, 0] : List ℤ).getD 9 0 = 0 from rfl] at hwm; omega
+    obtain ⟨hpar, hwm1z⟩ := hr2
+    -- reach the canonical state at `m-1`, which is `(0,0,0, (dseq (m-1)).toNat, 1)`
+    have hreach := reach_canon (m - 1) (fun k hk => hball k (by omega))
+    rw [show (wseq (m - 1)).toNat + 1 = 1 from by rw [hwm1z]; rfl] at hreach
+    -- one more `d ≡ 3` macro reaches counter 0, then `R5` drains the size to a dead state
+    have hDeq : (dseq (m - 1)).toNat = 10 * ((dseq (m - 1)).toNat / 10) + 3 := by omega
+    have hDm : (dseq m).toNat = 16 * ((dseq (m - 1)).toNat / 10) + 5 := by
+      have hs := dseq_step (m - 1); rw [hmeq] at hs
+      rw [hs, show (dseq (m-1) % 10).toNat = 3 from by simp [hpar],
+          show ([0, 3, 0, 5, 0, 9, 0, 13, 0, 15] : List ℤ).getD 3 0 = 5 from rfl]; omega
+    have hmac := macro3 ((dseq (m - 1)).toNat / 10) 0
+    rw [Nat.zero_add, ← hDeq, ← hDm] at hmac
+    have hdrain := drain5 (dseq m).toNat 0 0
+    rw [Nat.zero_add] at hdrain
+    have hchain : c₀ [fm]⊢* (⟨0, 0, (dseq m).toNat, 0, 0⟩ : Q) :=
+      stepStar_trans bootstrap
+        (stepStar_trans hreach (stepStar_trans (stepPlus_stepStar hmac) hdrain))
+    exact hnh (stepStar_halts hchain
+      (halted_halts (show halted fm (⟨0, 0, (dseq m).toNat, 0, 0⟩ : Q) from rfl)))
+  · -- Backward: if the walk never goes negative, the machine never halts.
+    intro hw
+    apply stepStar_not_halts_not_halts bootstrap
+    apply progress_nonhalt_simple (fm := fm) (A := ℕ)
+      (fun n => (⟨0, 0, 0, (dseq n).toNat, (wseq n).toNat + 1⟩ : Q)) 0
+    intro n
+    exact ⟨n + 1, canon_round n (hw n) (hw (n + 1))⟩
 
 end Sz23_694_unofficial_151

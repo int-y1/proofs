@@ -5,6 +5,7 @@ lake build BBfLean.Size20Summary
 lake build BBfLean.Size21Summary
 lake build BBfLean.Size22Summary
 lake build BBfLean.Size22HaltedSummary
+lake build BBfLean.Size23Summary
 lake build BusyLean.BusyLean
 lake build SquarePyramid.SquarePyramid
 ```

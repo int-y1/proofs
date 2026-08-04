@@ -1,4 +1,5 @@
 import BBfLean.FM
+import BBfLean.Cryptid
 import Mathlib.Tactic.Ring
 
 /-!
@@ -203,5 +204,231 @@ theorem macro_odd : ∀ m a, (⟨a, 0, 0, 2*m+13, 0⟩ : Q) [fm]⊢⁺ ⟨a+3, 0
   have h3 := phase3 ((m+1)+1) (a+3)
   rw [show 7*((m+1)+1)+2 = 7*m+16 from by ring] at h3
   exact h3
+
+-- ============================================================
+-- Connecting the FM to the `Hydra` Cryptid formulation
+-- ============================================================
+
+/-- Canonical size sequence `d`: `d ↦ 7·(d/2) + (-1 if even, 8 if odd)`, starting at `d = 1`. -/
+def dseq : ℕ → ℤ
+  | 0 => 1
+  | n + 1 => 7 * (dseq n / 2) + ([-1, 8] : List ℤ).getD (dseq n % 2).toNat 0
+
+/-- Canonical random walk (the carry `a` minus one); starts at `y = 2` (`a = 3`).
+The machine halts exactly when the carry hits `0`, i.e. when this walk drops below `0`. -/
+def wseq : ℕ → ℤ
+  | 0 => 2
+  | n + 1 => wseq n + ([3, -1] : List ℤ).getD (dseq n % 2).toNat 0
+
+theorem dseq_step (n : ℕ) :
+    dseq (n + 1) = 7 * (dseq n / 2) + ([-1, 8] : List ℤ).getD (dseq n % 2).toNat 0 := rfl
+
+theorem wseq_step (n : ℕ) :
+    wseq (n + 1) = wseq n + ([3, -1] : List ℤ).getD (dseq n % 2).toNat 0 := rfl
+
+/-- The size stays `≥ 1`. -/
+theorem dseq_pos : ∀ n, dseq n ≥ 1 := by
+  intro n
+  induction n with
+  | zero => decide
+  | succ n ih =>
+    have hr : dseq n % 2 = 0 ∨ dseq n % 2 = 1 := by omega
+    rcases hr with h | h
+    · rw [dseq_step, show (dseq n % 2).toNat = 0 from by simp [h],
+          show ([-1, 8] : List ℤ).getD 0 0 = -1 from rfl]; omega
+    · rw [dseq_step, show (dseq n % 2).toNat = 1 from by simp [h],
+          show ([-1, 8] : List ℤ).getD 1 0 = 8 from rfl]; omega
+
+/-- Iterating `hydra_iterate 7 2 [-1,8] [3,-1]` from `(1, 2)` produces `(dseq n, wseq n)`. -/
+theorem iterate_eq : ∀ n,
+    (hydra_iterate 7 2 [-1, 8] [3, -1])^[n] (1, 2) = (dseq n, wseq n) := by
+  intro n
+  induction n with
+  | zero => rfl
+  | succ n ih => rw [Function.iterate_succ_apply', ih]; rfl
+
+-- ============================================================
+-- E-snapshot round lemmas: E-form `(a+1, 0,0,0, D)` → E-form
+-- ============================================================
+
+/-- Odd-size E→E round: `(A+1, 0,0,0, 2K+1) ⊢⁺ (A, 0,0,0, 7K+8)` (carry `-= 1`). -/
+theorem round_odd30 : ∀ A K,
+    (⟨A + 1, 0, 0, 0, 2*K + 1⟩ : Q) [fm]⊢⁺ ⟨A, 0, 0, 0, 7*K + 8⟩ := by
+  intro A K
+  -- R5: (A+1,0,0,0,2K+1) → (A,1,0,0,2K+2)
+  apply step_stepStar_stepPlus (c₂ := ⟨A, 1, 0, 0, 2*K + 2⟩) (by rfl)
+  -- phase3: (A,1,0,0,2K+2) ⊢* (A,0,0, 7*(2K+2)+2, 0)
+  have h3 := phase3 (2*K + 2) A
+  rw [show 7*(2*K + 2) + 2 = 2*(7*K + 8) from by ring] at h3
+  apply stepStar_trans h3
+  -- up: (A,0,0, 2*(7K+8), 0) ⊢* (A+(7K+8), 0, (7K+8), 0, 0)
+  have hup := up (7*K + 8) A 0 0
+  simp only [Nat.zero_add] at hup
+  apply stepStar_trans hup
+  -- cdrain: (A+(7K+8), 0, (7K+8), 0, 0) ⊢* (A, 0,0,0, 7K+8)
+  have hcd := cdrain (7*K + 8) A 0 0
+  simp only [Nat.zero_add] at hcd
+  exact hcd
+
+/-- Odd-`D` cleanup, the internal part of `macro_odd` before its final R5+phase3:
+`(a, 0,0, 2m+13, 0) ⊢* (a+4, 0,0,0, m+1)`. -/
+theorem odd_D_to_E : ∀ m a, (⟨a, 0, 0, 2*m + 13, 0⟩ : Q) [fm]⊢* ⟨a + 4, 0, 0, 0, m + 1⟩ := by
+  intro m a
+  have hup := up (m + 6) a 0 1
+  simp only [Nat.zero_add] at hup
+  rw [show (1:ℕ) + 2*(m + 6) = 2*m + 13 from by ring] at hup
+  apply stepStar_trans hup
+  -- at (a+(m+6), 0, m+6, 1, 0)
+  rw [show a + (m + 6) = (a + m + 5) + 1 from by ring, show m + 6 = (m + 5) + 1 from by ring]
+  step fm; step fm; step fm; step fm; step fm; step fm; step fm
+  -- at (a+m+5, 0, m+1, 0, 0)
+  have hcd := cdrain (m + 1) (a + 4) 0 0
+  simp only [Nat.zero_add] at hcd
+  rw [show (a + 4) + (m + 1) = a + m + 5 from by ring] at hcd
+  apply stepStar_trans hcd
+  -- at (a+4, 0, 0, 0, m+1)
+  finish
+
+/-- Even-size E→E round: `(A+1, 0,0,0, 2K+2) ⊢⁺ (A+4, 0,0,0, 7K+6)` (carry `+= 3`). -/
+theorem round_even30 : ∀ A K,
+    (⟨A + 1, 0, 0, 0, 2*K + 2⟩ : Q) [fm]⊢⁺ ⟨A + 4, 0, 0, 0, 7*K + 6⟩ := by
+  intro A K
+  -- R5: (A+1,0,0,0,2K+2) → (A,1,0,0,2K+3)
+  apply step_stepStar_stepPlus (c₂ := ⟨A, 1, 0, 0, 2*K + 3⟩) (by rfl)
+  -- phase3: (A,1,0,0,2K+3) ⊢* (A,0,0, 7*(2K+3)+2, 0)
+  have h3 := phase3 (2*K + 3) A
+  rw [show 7*(2*K + 3) + 2 = 2*(7*K + 5) + 13 from by ring] at h3
+  apply stepStar_trans h3
+  -- odd_D_to_E: (A,0,0, 2*(7K+5)+13, 0) ⊢* (A+4, 0,0,0, (7K+5)+1)
+  have he := odd_D_to_E (7*K + 5) A
+  rw [show (7*K + 5) + 1 = 7*K + 6 from by ring] at he
+  exact he
+
+-- ============================================================
+-- FM reduction
+-- ============================================================
+
+/-- Opening: `c₀` reaches the first canonical E-snapshot `(3,0,0,0,1)`. -/
+theorem bootstrap30 : c₀ [fm]⊢* (⟨3, 0, 0, 0, 1⟩ : Q) := by
+  execute fm 21
+
+/-- Canonical → next-canonical FM transition, keyed on the parity of the size `dseq n`.
+The canonical E-snapshot is `(y+1, 0,0,0, D)` with carry-walk `y = wseq n` and size
+`D = (dseq n).toNat`. -/
+theorem canon_round (n : ℕ) (h0 : wseq n ≥ 0) (h1 : wseq (n + 1) ≥ 0) :
+    (⟨(wseq n).toNat + 1, 0, 0, 0, (dseq n).toNat⟩ : Q) [fm]⊢⁺
+    ⟨(wseq (n + 1)).toNat + 1, 0, 0, 0, (dseq (n + 1)).toNat⟩ := by
+  have hdp := dseq_pos n
+  by_cases h : dseq n % 2 = 0
+  · -- even size: carry += 3
+    have hw1 : (wseq (n + 1)).toNat = (wseq n).toNat + 3 := by
+      rw [wseq_step, show (dseq n % 2).toNat = 0 from by simp [h],
+          show ([3, -1] : List ℤ).getD 0 0 = 3 from rfl]; omega
+    have hd1 : (dseq (n + 1)).toNat = 7 * ((dseq n).toNat / 2 - 1) + 6 := by
+      rw [dseq_step, show (dseq n % 2).toNat = 0 from by simp [h],
+          show ([-1, 8] : List ℤ).getD 0 0 = -1 from rfl]; omega
+    have e0 : (⟨(wseq n).toNat + 1, 0, 0, 0, (dseq n).toNat⟩ : Q)
+        = ⟨(wseq n).toNat + 1, 0, 0, 0, 2 * ((dseq n).toNat / 2 - 1) + 2⟩ := by
+      simp only [Prod.mk.injEq, true_and]; omega
+    have e1 : (⟨(wseq n).toNat + 4, 0, 0, 0, 7 * ((dseq n).toNat / 2 - 1) + 6⟩ : Q)
+        = ⟨(wseq (n + 1)).toNat + 1, 0, 0, 0, (dseq (n + 1)).toNat⟩ := by
+      simp only [Prod.mk.injEq, true_and]; omega
+    rw [e0, ← e1]
+    exact round_even30 ((wseq n).toNat) ((dseq n).toNat / 2 - 1)
+  · -- odd size: carry -= 1
+    have h1' : dseq n % 2 = 1 := by omega
+    have hwv : wseq (n + 1) = wseq n - 1 := by
+      rw [wseq_step, show (dseq n % 2).toNat = 1 from by simp [h1'],
+          show ([3, -1] : List ℤ).getD 1 0 = -1 from rfl]; omega
+    have hw1 : (wseq (n + 1)).toNat + 1 = (wseq n).toNat := by rw [hwv]; omega
+    have hd1 : (dseq (n + 1)).toNat = 7 * ((dseq n).toNat / 2) + 8 := by
+      rw [dseq_step, show (dseq n % 2).toNat = 1 from by simp [h1'],
+          show ([-1, 8] : List ℤ).getD 1 0 = 8 from rfl]; omega
+    have e0 : (⟨(wseq n).toNat + 1, 0, 0, 0, (dseq n).toNat⟩ : Q)
+        = ⟨(wseq n).toNat + 1, 0, 0, 0, 2 * ((dseq n).toNat / 2) + 1⟩ := by
+      simp only [Prod.mk.injEq, true_and]; omega
+    have e1 : (⟨(wseq n).toNat, 0, 0, 0, 7 * ((dseq n).toNat / 2) + 8⟩ : Q)
+        = ⟨(wseq (n + 1)).toNat + 1, 0, 0, 0, (dseq (n + 1)).toNat⟩ := by
+      simp only [Prod.mk.injEq, true_and]; omega
+    rw [e0, ← e1]
+    exact round_odd30 ((wseq n).toNat) ((dseq n).toNat / 2)
+
+/-- Reach the `n`-th canonical state from the first, provided the walk stays `≥ 0`. -/
+theorem reach_canon (n : ℕ) (hw : ∀ k, k ≤ n → wseq k ≥ 0) :
+    (⟨3, 0, 0, 0, 1⟩ : Q) [fm]⊢* ⟨(wseq n).toNat + 1, 0, 0, 0, (dseq n).toNat⟩ := by
+  induction n with
+  | zero => finish
+  | succ n ih =>
+    apply stepStar_trans (ih (fun k hk => hw k (by omega)))
+    exact stepPlus_stepStar (canon_round n (hw n (by omega)) (hw (n + 1) (by omega)))
+
+/-- **Main theorem.** `#30` is non-halting iff the exact `Hydra` Cryptid
+`Hydra 7 2 [-1,8] [3,-1] (1,2)` holds — the `×7/2` odometer whose carry-walk
+(`Δ = [+3, −1]` on even/odd size) never reaches `0`. -/
+theorem nonhalt_iff_hydra : ¬halts fm c₀ ↔ Hydra 7 2 [-1, 8] [3, -1] (1, 2) := by
+  have hydra_iff : Hydra 7 2 [-1, 8] [3, -1] (1, 2) ↔ ∀ n, wseq n ≥ 0 := by
+    unfold Hydra
+    simp only [show ((7 : ℕ) : ℤ) = 7 from Nat.cast_ofNat,
+      show ((2 : ℕ) : ℤ) = 2 from Nat.cast_ofNat]
+    constructor
+    · intro h n; have hn := h n; rw [iterate_eq n] at hn; exact hn
+    · intro h n; rw [iterate_eq n]; exact h n
+  rw [hydra_iff]
+  constructor
+  · -- Forward: if the machine never halts, the walk never goes negative (contrapositive).
+    intro hnh n
+    by_contra hlt
+    have hexists : ∃ m, wseq m < 0 := ⟨n, by omega⟩
+    set m := Nat.find hexists
+    have hmneg : wseq m < 0 := Nat.find_spec hexists
+    have hball : ∀ k, k < m → wseq k ≥ 0 := by
+      intro k hk; have := Nat.find_min hexists hk; omega
+    have hm1 : m ≥ 1 := by
+      by_contra hm0
+      have hm00 : m = 0 := by omega
+      rw [hm00, show wseq 0 = (2 : ℤ) from rfl] at hmneg
+      omega
+    have hbm1 : wseq (m - 1) ≥ 0 := hball (m - 1) (by omega)
+    have hmeq : (m - 1) + 1 = m := by omega
+    have hdp := dseq_pos (m - 1)
+    -- the first violation is the odd-size step from a state with `wseq = 0` (carry `1 → 0`)
+    have hwm : wseq m = wseq (m - 1) + ([3, -1] : List ℤ).getD (dseq (m - 1) % 2).toNat 0 := by
+      have hs := wseq_step (m - 1); rwa [hmeq] at hs
+    have hodd : dseq (m - 1) % 2 = 1 ∧ wseq (m - 1) = 0 := by
+      have hr : dseq (m - 1) % 2 = 0 ∨ dseq (m - 1) % 2 = 1 := by omega
+      rcases hr with h | h
+      · exfalso; rw [show (dseq (m - 1) % 2).toNat = 0 from by simp [h],
+          show ([3, -1] : List ℤ).getD 0 0 = 3 from rfl] at hwm; omega
+      · rw [show (dseq (m - 1) % 2).toNat = 1 from by simp [h],
+          show ([3, -1] : List ℤ).getD 1 0 = -1 from rfl] at hwm
+        exact ⟨h, by omega⟩
+    obtain ⟨hpar, hwm1z⟩ := hodd
+    -- reach the canonical state at `m-1`, which is `(1, 0,0,0, (dseq (m-1)).toNat)`
+    have hreach := reach_canon (m - 1) (fun k hk => hball k (by omega))
+    -- one more odd round lands on the dead state `(0, 0,0,0, (dseq m).toNat)`
+    have hd : (dseq (m - 1)).toNat = 2 * ((dseq (m - 1)).toNat / 2) + 1 := by omega
+    have hdm : (dseq m).toNat = 7 * ((dseq (m - 1)).toNat / 2) + 8 := by
+      have hs := dseq_step (m - 1); rw [hmeq] at hs
+      rw [hs, show (dseq (m - 1) % 2).toNat = 1 from by simp [hpar],
+          show ([-1, 8] : List ℤ).getD 1 0 = 8 from rfl]; omega
+    have hmac := round_odd30 0 ((dseq (m - 1)).toNat / 2)
+    have hlhs : (⟨0 + 1, 0, 0, 0, 2 * ((dseq (m - 1)).toNat / 2) + 1⟩ : Q)
+        = ⟨(wseq (m - 1)).toNat + 1, 0, 0, 0, (dseq (m - 1)).toNat⟩ := by
+      simp only [Prod.mk.injEq, true_and]; omega
+    have hrhs : (⟨0, 0, 0, 0, 7 * ((dseq (m - 1)).toNat / 2) + 8⟩ : Q)
+        = ⟨0, 0, 0, 0, (dseq m).toNat⟩ := by
+      simp only [Prod.mk.injEq, true_and]; omega
+    rw [hlhs, hrhs] at hmac
+    have hchain : c₀ [fm]⊢* (⟨0, 0, 0, 0, (dseq m).toNat⟩ : Q) :=
+      stepStar_trans bootstrap30 (stepStar_trans hreach (stepPlus_stepStar hmac))
+    exact hnh (stepStar_halts hchain
+      (halted_halts (show halted fm (⟨0, 0, 0, 0, (dseq m).toNat⟩ : Q) from rfl)))
+  · -- Backward: if the walk never goes negative, the machine never halts.
+    intro hw
+    apply stepStar_not_halts_not_halts bootstrap30
+    apply progress_nonhalt_simple (fm := fm) (A := ℕ)
+      (fun n => (⟨(wseq n).toNat + 1, 0, 0, 0, (dseq n).toNat⟩ : Q)) 0
+    intro n
+    exact ⟨n + 1, canon_round n (hw n) (hw (n + 1))⟩
 
 end Sz23_694_unofficial_30

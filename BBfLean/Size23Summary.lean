@@ -699,21 +699,45 @@ import BBfLean.Size23.Sz23_694_unofficial_694 -- author: Claude Opus 4.8
 Summary of all proofs in `Size23`.
 This file provides extra confidence that the FMs are properly stated.
 
-This file has 21 remaining `sorry`s. See `CLAUDE_SZ23_21.md` for more details.
+This file has 18 remaining `sorry`s. See `CLAUDE_SZ23_18.md` for more details.
 -/
 
-/- TODO: State all the cryptids. -/
+/- All Cryptids so far. -/
 
--- A restatement of `nonhalt47`, so that `nonhalt10` can access it.
--- TODO: Restate this as a cryptid, using higher-level rules.
-theorem nonhalt47b : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
-  | ⟨a+1, b+2, c, d, e⟩ => some ⟨a, b, c, d, e⟩
-  | ⟨a, b+1, c+1, d, e⟩ => some ⟨a+2, b, c, d, e⟩
-  | ⟨a+1, b, c, d, e⟩ => some ⟨a, b+1, c, d+1, e⟩
-  | ⟨a, b+1, c, d, e⟩ => some ⟨a, b, c, d, e+2⟩
-  | ⟨a, b, c, d+1, e⟩ => some ⟨a, b, c+1, d, e⟩
-  | ⟨a, b, c, d, e+1⟩ => some ⟨a+1, b, c, d, e⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := sorry -- Sz23_694_unofficial_47.nonhalt
+theorem hydra11 : Hydra 7 4 [1, 3, 5, 6] [0, 1, 2, -1] (1, 0) := sorry
+
+/-- https://wiki.bbchallenge.org/wiki/Fractran#Fenrir -/
+theorem hydra17 : Hydra 5 2 [2, 0] [-1, 2] (1, 0) := sorry
+
+theorem hydra26 : Hydra 7 2 [-1, 8] [3, -1] (1, 2) := sorry
+
+/-- Slightly harder than https://wiki.bbchallenge.org/wiki/Fractran#Frankenstein's_Monster -/
+theorem hydra47 : Hydra 5 3 [1, 3, 4] [1, 3, -1] (1, 1) := sorry
+
+theorem hydra48 : Hydra 5 3 [0, 2, 3] [1, 3, -1] (1, 1) := sorry
+
+theorem hydra77 : Hydra 7 4 [0, 2, 4, 5] [0, 1, 2, -1] (1, 0) := sorry
+
+theorem hydra151 : Hydra 8 5 [1, 2, 4, 6, 7] [2, -1, 1, 3, 0] (0, 1) := sorry
+
+theorem hydra152 : Hydra 8 5 [0, 2, 3, 5, 7] [0, 2, -1, 1, 3] (2, 4) := sorry
+
+theorem hydra155 : Hydra 7 4 [1, 3, 4, 6] [1, 2, -1, 0] (1, 1) := sorry
+
+theorem hydra159 : Hydra 5 3 [1, 2, 4] [3, -1, 1] (1, 3) := sorry
+
+theorem hydra207 : Hydra 6 5 [1, 3, 3, 5, 5] [1, 3, 0, 2, -1] (1, 1) := sorry
+
+theorem hydra218 : Hydra 4 3 [1, 2, 3] [3, 1, -1] (1, 3) := sorry
+
+theorem hydra304 : Hydra 4 3 [1, 3, 3] [1, 3, -1] (1, 1) := sorry
+
+theorem hydra317 : Hydra 5 4 [1, 2, 3, 5] [1, 0, -1, 2] (1, 1) := sorry
+
+theorem hydra319 : Hydra 5 4 [0, 2, 4, 3] [0, 1, 2, -1] (1, 0) := sorry
+
+/-- Slightly harder than https://wiki.bbchallenge.org/wiki/Fractran#Antihydra-like_Cryptid -/
+theorem hydra323 : Hydra 3 2 [1, 2] [2, -1] (1, 2) := sorry
 
 /- All nonhalt theorems. -/
 
@@ -801,7 +825,9 @@ theorem nonhalt10 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ ma
   | ⟨a+1, b, c, d, e⟩ => some ⟨a, b, c, d, e+2⟩
   | ⟨a, b, c, d+1, e⟩ => some ⟨a, b, c+1, d, e⟩
   | ⟨a, b, c, d, e+1⟩ => some ⟨a, b+1, c, d, e⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_10.nonhalt_47_imp_nonhalt nonhalt47b
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := by
+    apply Sz23_694_unofficial_10.nonhalt_47_imp_nonhalt
+    exact Sz23_694_unofficial_47.nonhalt_iff_hydra.2 hydra47
 
 theorem nonhalt11 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a, b+3, c+1, d, e⟩ => some ⟨a, b, c, d, e⟩
@@ -810,7 +836,7 @@ theorem nonhalt11 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ ma
   | ⟨a, b+1, c, d, e⟩ => some ⟨a+1, b, c, d, e⟩
   | ⟨a, b, c, d, e+1⟩ => some ⟨a, b, c, d+1, e⟩
   | ⟨a+1, b, c, d, e⟩ => some ⟨a, b, c+1, d, e⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := sorry -- Sz23_694_unofficial_11.nonhalt
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_11.nonhalt_iff_hydra.2 hydra11
 
 theorem nonhalt12 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a, b+3, c+1, d⟩ => some ⟨a, b, c, d⟩
@@ -859,7 +885,7 @@ theorem nonhalt17 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ ma
   | ⟨a, b+1, c, d, e⟩ => some ⟨a, b, c, d+2, e⟩
   | ⟨a, b, c, d+2, e⟩ => some ⟨a+1, b, c+1, d, e⟩
   | ⟨a+1, b, c, d, e⟩ => some ⟨a, b+1, c, d, e+1⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := sorry -- Sz23_694_unofficial_17.nonhalt
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_17.nonhalt_iff_hydra.2 hydra17
 
 theorem nonhalt18 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a, b+1, c+1, d, e⟩ => some ⟨a, b, c, d, e⟩
@@ -934,7 +960,7 @@ theorem nonhalt26 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ ma
   | ⟨a, b, c, d+1, e+1⟩ => some ⟨a, b+4, c, d, e⟩
   | ⟨a, b, c, d+2, e⟩ => some ⟨a+1, b, c+1, d, e⟩
   | ⟨a+1, b, c, d, e⟩ => some ⟨a, b+1, c, d, e+1⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := sorry -- Sz23_694_unofficial_26.nonhalt
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_26.nonhalt_iff_hydra.2 hydra26
 
 theorem nonhalt27 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a, b+1, c+1, d, e⟩ => some ⟨a, b, c, d, e⟩
@@ -968,7 +994,7 @@ theorem nonhalt30 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ ma
   | ⟨a, b+1, c, d, e⟩ => some ⟨a, b, c, d+2, e⟩
   | ⟨a, b, c, d+2, e⟩ => some ⟨a+1, b, c+1, d, e⟩
   | ⟨a+1, b, c, d, e⟩ => some ⟨a, b+1, c, d, e+1⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := sorry -- Sz23_694_unofficial_30.nonhalt
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_30.nonhalt_iff_hydra.2 hydra26
 
 theorem nonhalt31 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a, b+1, c+1, d, e⟩ => some ⟨a, b, c, d, e⟩
@@ -1115,7 +1141,7 @@ theorem nonhalt47 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ ma
   | ⟨a, b+1, c, d, e⟩ => some ⟨a, b, c, d, e+2⟩
   | ⟨a, b, c, d+1, e⟩ => some ⟨a, b, c+1, d, e⟩
   | ⟨a, b, c, d, e+1⟩ => some ⟨a+1, b, c, d, e⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := nonhalt47b
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_47.nonhalt_iff_hydra.2 hydra47
 
 theorem nonhalt48 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a+1, b+2, c, d, e⟩ => some ⟨a, b, c, d, e⟩
@@ -1124,7 +1150,7 @@ theorem nonhalt48 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ ma
   | ⟨a, b+1, c, d, e⟩ => some ⟨a, b, c, d, e+2⟩
   | ⟨a, b, c, d+1, e⟩ => some ⟨a, b, c+1, d, e⟩
   | ⟨a, b, c, d, e+1⟩ => some ⟨a, b+1, c, d, e⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := sorry -- Sz23_694_unofficial_48.nonhalt
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_48.nonhalt_iff_hydra.2 hydra48
 
 theorem nonhalt49 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a+1, b+2, c, d, e⟩ => some ⟨a, b, c, d, e⟩
@@ -1365,7 +1391,7 @@ theorem nonhalt77 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ ma
   | ⟨a, b+1, c, d, e⟩ => some ⟨a, b, c, d, e+1⟩
   | ⟨a, b, c, d+1, e⟩ => some ⟨a, b, c+1, d, e⟩
   | ⟨a, b, c, d, e+1⟩ => some ⟨a, b+1, c, d, e⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := sorry -- Sz23_694_unofficial_77.nonhalt
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_77.nonhalt_iff_hydra.2 hydra77
 
 theorem nonhalt78 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a+1, b+1, c, d, e⟩ => some ⟨a, b, c, d, e⟩
@@ -1985,7 +2011,7 @@ theorem nonhalt151 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ m
   | ⟨a+1, b, c, d, e⟩ => some ⟨a, b+2, c, d+1, e⟩
   | ⟨a, b, c, d+1, e⟩ => some ⟨a, b, c+1, d, e⟩
   | ⟨a, b, c, d, e+1⟩ => some ⟨a+1, b, c, d, e⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := sorry -- Sz23_694_unofficial_151.nonhalt
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_151.nonhalt_iff_hydra.2 hydra151
 
 theorem nonhalt152 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a, b+1, c+1, d, e⟩ => some ⟨a+1, b, c, d+1, e⟩
@@ -1994,7 +2020,7 @@ theorem nonhalt152 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ m
   | ⟨a+1, b, c, d, e⟩ => some ⟨a, b+2, c, d+1, e⟩
   | ⟨a, b, c, d+1, e⟩ => some ⟨a, b, c+1, d, e⟩
   | ⟨a, b, c, d, e+1⟩ => some ⟨a, b+1, c, d, e⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := sorry -- Sz23_694_unofficial_152.nonhalt
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_152.nonhalt_iff_hydra.2 hydra152
 
 theorem nonhalt153 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a, b+1, c+1, d, e⟩ => some ⟨a+1, b, c, d+1, e⟩
@@ -2021,7 +2047,7 @@ theorem nonhalt155 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ m
   | ⟨a+1, b, c, d, e⟩ => some ⟨a, b+2, c, d+1, e⟩
   | ⟨a, b, c, d+1, e⟩ => some ⟨a, b, c+1, d, e⟩
   | ⟨a, b, c, d, e+1⟩ => some ⟨a+1, b, c, d, e⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := sorry -- Sz23_694_unofficial_155.nonhalt
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_155.nonhalt_iff_hydra.2 hydra155
 
 theorem nonhalt156 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a, b+1, c+1, d, e⟩ => some ⟨a+1, b, c, d+1, e⟩
@@ -2057,7 +2083,7 @@ theorem nonhalt159 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ m
   | ⟨a+1, b, c, d, e⟩ => some ⟨a, b+2, c, d+1, e⟩
   | ⟨a, b, c, d+1, e⟩ => some ⟨a, b, c+1, d, e⟩
   | ⟨a, b, c, d, e+1⟩ => some ⟨a+1, b, c, d, e⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := sorry -- Sz23_694_unofficial_159.nonhalt
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_159.nonhalt_iff_hydra.2 hydra159
 
 theorem nonhalt160 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a, b+1, c+1, d, e⟩ => some ⟨a+1, b, c, d+1, e⟩
@@ -2447,7 +2473,7 @@ theorem nonhalt207 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ m
   | ⟨a, b+1, c, d, e⟩ => some ⟨a, b, c, d, e+1⟩
   | ⟨a, b, c, d+1, e⟩ => some ⟨a, b, c+1, d, e⟩
   | ⟨a, b, c, d, e+1⟩ => some ⟨a+1, b, c, d, e⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := sorry -- Sz23_694_unofficial_207.nonhalt
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_207.nonhalt_iff_hydra.2 hydra207
 
 theorem nonhalt208 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a, b+1, c+1, d, e⟩ => some ⟨a+1, b, c, d, e⟩
@@ -2456,7 +2482,7 @@ theorem nonhalt208 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ m
   | ⟨a, b+1, c, d, e⟩ => some ⟨a, b, c, d, e+1⟩
   | ⟨a, b, c, d+1, e⟩ => some ⟨a, b, c+2, d, e⟩
   | ⟨a, b, c, d, e+1⟩ => some ⟨a+1, b, c, d, e⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := sorry -- Sz23_694_unofficial_208.nonhalt
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_208.nonhalt_iff_hydra.2 hydra207
 
 theorem nonhalt209 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a, b+1, c+1, d, e⟩ => some ⟨a+1, b, c, d, e⟩
@@ -2546,7 +2572,7 @@ theorem nonhalt218 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ m
   | ⟨a, b+1, c, d, e⟩ => some ⟨a, b, c, d, e+2⟩
   | ⟨a, b, c, d+1, e⟩ => some ⟨a, b, c+1, d, e⟩
   | ⟨a, b, c, d, e+1⟩ => some ⟨a+1, b, c, d, e⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := sorry -- Sz23_694_unofficial_218.nonhalt
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_218.nonhalt_iff_hydra.2 hydra218
 
 theorem nonhalt219 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a, b+1, c+1, d, e⟩ => some ⟨a+1, b, c, d, e⟩
@@ -2564,7 +2590,7 @@ theorem nonhalt220 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ m
   | ⟨a+1, b, c, d, e⟩ => some ⟨a, b+2, c, d, e+1⟩
   | ⟨a, b, c, d, e+1⟩ => some ⟨a, b, c+2, d, e⟩
   | ⟨a, b, c, d+1, e⟩ => some ⟨a+1, b, c, d, e⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := sorry -- Sz23_694_unofficial_220.nonhalt
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_220.nonhalt_iff_hydra.2 hydra218
 
 theorem nonhalt221 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a, b+1, c+1, d, e⟩ => some ⟨a+1, b, c, d, e⟩
@@ -3246,7 +3272,7 @@ theorem nonhalt304 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ m
   | ⟨a, b+1, c, d, e⟩ => some ⟨a, b, c, d, e+2⟩
   | ⟨a, b, c, d+1, e⟩ => some ⟨a, b, c+1, d, e⟩
   | ⟨a, b, c, d, e+1⟩ => some ⟨a+1, b, c, d, e⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := sorry -- Sz23_694_unofficial_304.nonhalt
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_304.nonhalt_iff_hydra.2 hydra304
 
 theorem nonhalt305 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a, b+1, c+1, d, e⟩ => some ⟨a+2, b, c, d, e⟩
@@ -3359,7 +3385,7 @@ theorem nonhalt317 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ m
   | ⟨a, b+1, c, d, e⟩ => some ⟨a, b, c, d, e+1⟩
   | ⟨a, b, c, d+1, e⟩ => some ⟨a, b, c+1, d, e⟩
   | ⟨a, b, c, d, e+1⟩ => some ⟨a+1, b, c, d, e⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := sorry -- Sz23_694_unofficial_317.nonhalt
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_317.nonhalt_iff_hydra.2 hydra317
 
 theorem nonhalt318 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a, b+1, c+1, d, e⟩ => some ⟨a+2, b, c, d, e⟩
@@ -3377,7 +3403,7 @@ theorem nonhalt319 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ m
   | ⟨a, b+1, c, d, e⟩ => some ⟨a, b, c, d, e+1⟩
   | ⟨a, b, c, d+1, e⟩ => some ⟨a, b, c+1, d, e⟩
   | ⟨a, b, c, d, e+1⟩ => some ⟨a, b+1, c, d, e⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := sorry -- Sz23_694_unofficial_319.nonhalt
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_319.nonhalt_iff_hydra.2 hydra319
 
 theorem nonhalt320 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a, b+1, c+1, d, e⟩ => some ⟨a+2, b, c, d, e⟩
@@ -3413,7 +3439,7 @@ theorem nonhalt323 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ m
   | ⟨a, b+1, c, d, e⟩ => some ⟨a, b, c, d, e+3⟩
   | ⟨a, b, c, d+1, e⟩ => some ⟨a, b, c+1, d, e⟩
   | ⟨a, b, c, d, e+1⟩ => some ⟨a+1, b, c, d, e⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := sorry -- Sz23_694_unofficial_323.nonhalt
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_323.nonhalt_iff_hydra.2 hydra323
 
 theorem nonhalt324 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a, b+1, c+1, d, e⟩ => some ⟨a+2, b, c, d, e⟩
