@@ -127,4 +127,19 @@ theorem halts_iff_of_driver
 
 end Driver
 
+/-- **A change of coordinates intertwining two dynamics intertwines their iterates.**
+
+Two `Hydra` props are often the *same* odometer in shifted coordinates: `x ↦ α * x + β`
+sends one `hydra_iterate` to another, cyclically permuting `geo_offset` and `walk_offset`,
+so the two props are literally different while the underlying orbits coincide. Checking
+`G ∘ Ψ = Ψ ∘ F` on each residue class and then applying this lemma transports the walk. -/
+theorem semiconj_iterate {α : Type*} {F G : α → α} (Ψ : α → α)
+    (h : ∀ p, G (Ψ p) = Ψ (F p)) : ∀ n p, G^[n] (Ψ p) = Ψ (F^[n] p) := by
+  intro n
+  induction n with
+  | zero => intro p; rfl
+  | succ k ih =>
+      intro p
+      rw [Function.iterate_succ_apply, h, ih, ← Function.iterate_succ_apply]
+
 end Conj

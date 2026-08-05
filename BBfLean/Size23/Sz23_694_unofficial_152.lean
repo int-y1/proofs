@@ -1,5 +1,7 @@
 import BBfLean.FM
 import BBfLean.Cryptid
+import BBfLean.Size23.Conjugacy
+import BBfLean.Size23.Sz23_694_unofficial_151
 import Mathlib.Tactic.Ring
 
 /-!
@@ -522,5 +524,96 @@ theorem nonhalt_iff_hydra :
       (fun n => (⟨0, 0, (dseq n).toNat, 0, (wseq n).toNat + 1⟩ : Q)) 0
     intro n
     exact ⟨n + 1, canon_round n (hw n) (hw (n + 1))⟩
+
+/-!
+## Relation to #151
+
+#151's odometer is this machine's translated by one: `x₁₅₁ (n+1) = x₁₅₂ n - 1`.  That shift
+relabels the digit by `d ↦ d - 1 mod 5`, which is why the two `Hydra` props differ by a
+cyclic rotation of both `geo` and `walk` (`[0,2,-1,1,3]` here against `[2,-1,1,3,0]` there)
+rather than by a constant — the two are the same base-5 odometer in shifted coordinates.
+The walks then take the same increments one step out of phase, with #151's counter `1`
+*below* this machine's, so #151's is the one that would reach `0` first and its
+non-halting forces this machine's.  The converse does not follow.
+-/
+
+/-- Machine #151. -/
+abbrev fm151 := Sz23_694_unofficial_151.fm
+
+/-- The start configuration of #151. -/
+abbrev c151₀ := Sz23_694_unofficial_151.c₀
+
+/-- The change of coordinates carrying this machine's odometer onto #151's. -/
+def T151 : ℤ × ℤ → ℤ × ℤ := fun q ↦ (q.1 - 1, q.2 - 1)
+
+/-- `T151` intertwines the two `hydra_iterate` maps: one case per residue of the digit. -/
+theorem key151 (p : ℤ × ℤ) :
+    hydra_iterate 8 5 [1, 2, 4, 6, 7] [2, -1, 1, 3, 0] (T151 p)
+      = T151 (hydra_iterate 8 5 [0, 2, 3, 5, 7] [0, 2, -1, 1, 3] p) := by
+  obtain ⟨x, y⟩ := p
+  simp only [T151, hydra_iterate, Prod.mk.injEq]
+  rcases (show x % 5 = 0 ∨ x % 5 = 1 ∨ x % 5 = 2 ∨ x % 5 = 3 ∨ x % 5 = 4 by omega)
+    with h | h | h | h | h
+  · rw [show (x % 5).toNat = 0 from by omega,
+        show ((x - 1) % 5).toNat = 4 from by omega,
+        show (x - 1) / 5 = x / 5 - 1 from by omega,
+        show ([1, 2, 4, 6, 7] : List ℤ).getD 4 0 = 7 from rfl,
+        show ([2, -1, 1, 3, 0] : List ℤ).getD 4 0 = 0 from rfl,
+        show ([0, 2, 3, 5, 7] : List ℤ).getD 0 0 = 0 from rfl,
+        show ([0, 2, -1, 1, 3] : List ℤ).getD 0 0 = 0 from rfl]
+    omega
+  · rw [show (x % 5).toNat = 1 from by omega,
+        show ((x - 1) % 5).toNat = 0 from by omega,
+        show (x - 1) / 5 = x / 5 from by omega,
+        show ([1, 2, 4, 6, 7] : List ℤ).getD 0 0 = 1 from rfl,
+        show ([2, -1, 1, 3, 0] : List ℤ).getD 0 0 = 2 from rfl,
+        show ([0, 2, 3, 5, 7] : List ℤ).getD 1 0 = 2 from rfl,
+        show ([0, 2, -1, 1, 3] : List ℤ).getD 1 0 = 2 from rfl]
+    omega
+  · rw [show (x % 5).toNat = 2 from by omega,
+        show ((x - 1) % 5).toNat = 1 from by omega,
+        show (x - 1) / 5 = x / 5 from by omega,
+        show ([1, 2, 4, 6, 7] : List ℤ).getD 1 0 = 2 from rfl,
+        show ([2, -1, 1, 3, 0] : List ℤ).getD 1 0 = -1 from rfl,
+        show ([0, 2, 3, 5, 7] : List ℤ).getD 2 0 = 3 from rfl,
+        show ([0, 2, -1, 1, 3] : List ℤ).getD 2 0 = -1 from rfl]
+    omega
+  · rw [show (x % 5).toNat = 3 from by omega,
+        show ((x - 1) % 5).toNat = 2 from by omega,
+        show (x - 1) / 5 = x / 5 from by omega,
+        show ([1, 2, 4, 6, 7] : List ℤ).getD 2 0 = 4 from rfl,
+        show ([2, -1, 1, 3, 0] : List ℤ).getD 2 0 = 1 from rfl,
+        show ([0, 2, 3, 5, 7] : List ℤ).getD 3 0 = 5 from rfl,
+        show ([0, 2, -1, 1, 3] : List ℤ).getD 3 0 = 1 from rfl]
+    omega
+  · rw [show (x % 5).toNat = 4 from by omega,
+        show ((x - 1) % 5).toNat = 3 from by omega,
+        show (x - 1) / 5 = x / 5 from by omega,
+        show ([1, 2, 4, 6, 7] : List ℤ).getD 3 0 = 6 from rfl,
+        show ([2, -1, 1, 3, 0] : List ℤ).getD 3 0 = 3 from rfl,
+        show ([0, 2, 3, 5, 7] : List ℤ).getD 4 0 = 7 from rfl,
+        show ([0, 2, -1, 1, 3] : List ℤ).getD 4 0 = 3 from rfl]
+    omega
+
+/-- #151's walk staying `≥ 0` forces this machine's to: the former is the latter shifted
+one step and lowered by `1`, so this machine's walk in fact stays `≥ 1`. -/
+theorem hydra_151_imp_hydra :
+    Hydra 8 5 [1, 2, 4, 6, 7] [2, -1, 1, 3, 0] (0, 1)
+      → Hydra 8 5 [0, 2, 3, 5, 7] [0, 2, -1, 1, 3] (2, 4) := by
+  intro h n
+  have hk : ((hydra_iterate 8 5 [1, 2, 4, 6, 7] [2, -1, 1, 3, 0])^[n + 1]
+      ((0 : ℤ), (1 : ℤ))).2 ≥ 0 := h (n + 1)
+  rw [Function.iterate_succ_apply,
+    show hydra_iterate 8 5 [1, 2, 4, 6, 7] [2, -1, 1, 3, 0] ((0 : ℤ), (1 : ℤ))
+      = T151 ((2 : ℤ), (4 : ℤ)) from rfl,
+    Conj.semiconj_iterate _ key151 n] at hk
+  have hk' : ((hydra_iterate 8 5 [0, 2, 3, 5, 7] [0, 2, -1, 1, 3])^[n]
+      ((2 : ℤ), (4 : ℤ))).2 - 1 ≥ 0 := hk
+  show ((hydra_iterate 8 5 [0, 2, 3, 5, 7] [0, 2, -1, 1, 3])^[n] ((2 : ℤ), (4 : ℤ))).2 ≥ 0
+  omega
+
+/-- **If #151 never halts then neither does this machine.** -/
+theorem nonhalt_151_imp_nonhalt : ¬halts fm151 c151₀ → ¬halts fm c₀ := fun h ↦
+  nonhalt_iff_hydra.mpr (hydra_151_imp_hydra (Sz23_694_unofficial_151.nonhalt_iff_hydra.mp h))
 
 end Sz23_694_unofficial_152

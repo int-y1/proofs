@@ -1,7 +1,7 @@
-# Taxonomy of the 18 Size-23 Potential Cryptids Needing a Proof
+# Taxonomy of the 13 Size-23 Potential Cryptids Needing a Proof
 
 This is the taxonomy expressed through the `Hydra` Cryptid predicate
-from `BBfLean/Cryptid.lean`. For **16** of the groups we proved a machine-checked
+from `BBfLean/Cryptid.lean`. For **12** of the groups we proved a machine-checked
 equivalence
 
 ```lean
@@ -10,7 +10,7 @@ theorem nonhalt_iff_hydra : ¬halts fm c₀ ↔ Hydra r_num r_den geo_offset wal
 
 reducing that machine's
 non-halting to a single Collatz-like positivity statement about a `def Hydra` odometer walk.
-The remaining **2** groups are not expressible as a `def Hydra`. That is `16 + 2 = 18`
+The remaining **1** group (`#601`) is not expressible as a `def Hydra`. That is `12 + 1 = 13`
 groups.
 
 `Hydra r_num r_den geo_offset walk_offset init` iterates
@@ -25,23 +25,20 @@ step is chosen by the current digit `x % r_den`, and the machine halts iff the w
 goes negative. This is exactly the `(S, C) ↦ (f(S), C + δ(S))` shape,
 now written as a single reusable definition. Every prop below has `gcd(r_num, r_den) = 1`.
 
-The list has been narrowed three times, and no pass proved anything non-halting: **92 → 29**
-(equivalences), **29 → 21** (implications), **21 → 18** (shared Hydra props). All four
-history sections below record the details.
+The list has been narrowed four times. The first three proved nothing non-halting — **92 → 29**
+(equivalences), **29 → 21** (implications), **21 → 14** (shared and conjugate Hydra props) — but
+the fourth, **14 → 13**, *did*: `#163` is now proven non-halting. See the history sections below
+for more details.
 
-## Layer 1 — Expressibility (3 classes)
+## Layer 1 — Expressibility (2 classes)
 
 | Class | Description | Count |
 |-------|-------------|------:|
-| **I. Hydra-expressible** | `¬halts fm c₀ ↔ Hydra …` proven; size is a single finite-residue odometer, counter a digit-driven walk | **16** |
-| **II. Not expressible** | size map is not a single finite-residue odometer | **1** |
-| **III. Race** | counter set by subtraction, no residue table | **1** |
+| **I. Hydra-expressible** | `¬halts fm c₀ ↔ Hydra …` proven; size is a single finite-residue odometer, counter a digit-driven walk | **12** |
+| **II. Race** | `#601`: counter set by subtraction, no residue table | **1** |
 
-Not expressible:
+The one remaining non-`Hydra` holdout:
 
-- **`#163`** — the **mixed-base hybrid**: a `~5/3` macro is a base-2 size drain composed
-  with a base-3 carry drain, so there is no single finite residue table. Covered instead by
-  a large-carry regime (`d mod 6`) plus a small-carry reset regime — not a `def Hydra`.
 - **`#601`** — the **race / two-regime** exception: `S` and `C` *race*, `C` is set by
   subtraction (no finite residue table) and the branch depends on which quantity is ahead.
   Halts iff the two collide on an exact affine line. Its file states the residual gap as a
@@ -59,37 +56,45 @@ visible:
 
 ## Layer 2 — Growth engine (ratio `r_num/r_den`, base `r_den`)
 
-Ratios are measured from the size sequence over 16 canonical steps.
+Ratios are measured from the size sequence and confirmed by the `def Hydra` formalization.
 
-### Class I — Hydra odometer + walk (16)
+### Class I — Hydra odometer + walk (12)
 
 | Engine | Base | Count | Groups (Layer 3) |
 |--------|:----:|------:|------------------|
 | `×3/2` | 2 | 1 | #323 |
 | `×5/2` | 2 | 1 | #17 |
 | `×7/2` | 2 | 1 | #26 |
-| `×4/3` | 3 | 2 | #218, #304 |
-| `×5/3` | 3 | 3 | #47, #48, #159 |
+| `×4/3` | 3 | 1 | #218 |
+| `×5/3` | 3 | 2 | #47, #159 |
 | `×5/4` | 4 | 2 | #317, #319 |
-| `×7/4` | 4 | 3 | #11, #77, #155 |
+| `×7/4` | 4 | 2 | #11, #77 |
 | `×6/5` | 5 | 1 | #207 |
-| `×8/5` | 5 | 2 | #152, #151 |
+| `×8/5` | 5 | 1 | #151 |
 
-Subtotal: **16**.
+Subtotal: **12**.
 
-### Class II / III — not Hydra (2)
+### Class II — not Hydra (1)
 
 | Engine | Base | Count | Group |
 |--------|:----:|------:|-------|
-| `×5/3` mixed-base hybrid | 2+3 | 1 | #163 |
 | `×3/2` race (counter set by subtraction) | 2 | 1 | #601 |
 
-Subtotal: **2**.
+Subtotal: **1**.
 
-## Layer 3 — Hydra props (16 groups)
+## Layer 3 — Hydra props (12 groups)
 
 Each entry gives the machine(s), the fraction list, the size/counter registers, and the
 proven `Hydra` prop. `geo_offset` and `walk_offset` are indexed by the digit `x % r_den`.
+
+Seven further machines are listed under their representative rather than on their own;
+see `History: 21 → 14` for a breakdown of these seven machines.
+
+The 12 do not collapse any further. Such a conjugacy preserves the growth ratio, so only the
+three same-ratio pairs (`#47`/`#159`, `#317`/`#319`, `#11`/`#77`) could be related and all
+three match only at chance; statistically all 66 pairs look independent (over `10⁶` aligned
+steps, max mutual information between digit streams `1.6·10⁻⁵` bits and max walk-increment
+correlation `0.003`, both at the finite-sample floor), so these need 12 separate proofs.
 
 ### `×3/2`, base 2
 
@@ -112,21 +117,19 @@ proven `Hydra` prop. `geo_offset` and `walk_offset` are indexed by the digit `x 
 
 - **#218** — same `Hydra` prop as #220 (provably equivalent):
   - `Hydra 4 3 [1, 2, 3] [3, 1, -1] (1, 3)`
-- **#304** `[4/15, 1/12, 21/2, 121/3, 5/7, 2/11]` — size `d`, counter `e`
-  - `Hydra 4 3 [1, 3, 3] [1, 3, -1] (1, 1)`
+  - Implies **#304** `[4/15, 1/12, 21/2, 121/3, 5/7, 2/11]` (size `d`, counter `e`,
+    `Hydra 4 3 [1, 3, 3] [1, 3, -1] (1, 1)`), whose odometer is this one *doubled*:
+    `x₃₀₄ (n+1) = 2·x₂₁₈ n + 1`.
 
 ### `×5/3`, base 3
 
 - **#47** `[1/18, 4/15, 21/2, 121/3, 5/7, 2/11]` — size `d`, counter `e`
   - `Hydra 5 3 [1, 3, 4] [1, 3, -1] (1, 1)`
-- **#48** `[1/18, 4/15, 21/2, 121/3, 5/7, 3/11]` — size `c`, counter `e`
-  - `Hydra 5 3 [0, 2, 3] [1, 3, -1] (1, 1)`
 - **#159** `[14/15, 1/6, 121/3, 63/2, 5/7, 2/11]` — size `c`, counter `e`. (Register `c` is
   mod 6, but its low bit is deterministic, so the `Hydra` size is base 3.)
   - `Hydra 5 3 [1, 2, 4] [3, -1, 1] (1, 3)`
-
-`#47` and `#48` share the walk `[1,3,-1]` but differ in `geo_offset` by a constant, so they
-are different abstract machines.
+  - Implies **#48** `[1/18, 4/15, 21/2, 121/3, 5/7, 3/11]` (size `c`, counter `e`,
+    `Hydra 5 3 [0, 2, 3] [1, 3, -1] (1, 1)`): `x₄₈ (n+1) = x₁₅₉ n + 1`.
 
 ### `×5/4`, base 4
 
@@ -141,10 +144,13 @@ are different abstract machines.
   - `Hydra 7 4 [1, 3, 5, 6] [0, 1, 2, -1] (1, 0)`
 - **#77** `[1/54, 4/15, 21/2, 11/3, 5/7, 3/11]` — size `c`, counter `e`
   - `Hydra 7 4 [0, 2, 4, 5] [0, 1, 2, -1] (1, 0)`
-- **#155** `[14/15, 1/18, 11/3, 63/2, 5/7, 2/11]` — size `c`, counter `e`
-  - `Hydra 7 4 [1, 3, 4, 6] [1, 2, -1, 0] (1, 1)`
+  - **Equivalent** to **#155** `[14/15, 1/18, 11/3, 63/2, 5/7, 2/11]` (size `c`, counter
+    `e`, `Hydra 7 4 [1, 3, 4, 6] [1, 2, -1, 0] (1, 1)`): `x₁₅₅ n = x₇₇ (n+1) − 1`, and here
+    the counters line up with no gap.
 
-`#11` and `#77` share the walk `[0,1,2,-1]` but differ in `geo_offset` by a constant.
+`#11` and `#77` share the walk `[0,1,2,-1]` but differ in `geo_offset` by a constant; that
+pair is genuinely unrelated. `#77`'s actual partner is `#155`, where the walk is a cyclic
+rotation of `#77`'s rather than the same list.
 
 ### `×6/5`, base 5
 
@@ -153,26 +159,41 @@ are different abstract machines.
 
 ### `×8/5`, base 5
 
-- **#152** `[14/15, 1/12, 11/3, 63/2, 5/7, 3/11]` — size `c` (always even), counter `e`
-  - `Hydra 8 5 [0, 2, 3, 5, 7] [0, 2, -1, 1, 3] (2, 4)`
 - **#151** `[14/15, 1/12, 11/3, 63/2, 5/7, 2/11]` — size `d` (always odd), counter `e`
   - `Hydra 8 5 [1, 2, 4, 6, 7] [2, -1, 1, 3, 0] (0, 1)`
+  - Implies **#152** `[14/15, 1/12, 11/3, 63/2, 5/7, 3/11]` (size `c` always even, counter
+    `e`, `Hydra 8 5 [0, 2, 3, 5, 7] [0, 2, -1, 1, 3] (2, 4)`): `x₁₅₁ (n+1) = x₁₅₂ n − 1`.
 
 ## Halting-risk simulation
 
-Carried over from the 92-list, where one representative of each of the old groups was
-iterated with its high-level macro rules until the size register passed `10^3000`–`10^5000`,
-tracking the counter: **all are unlikely to halt** — every Class I odometer and the race
-machine reach `>10^1000` with the counter running away, giving a residual halt probability
-from ~`10^-750` down to ~`10^-44000`. (Those runs predate the regrouping, so they cover
-these machines but are indexed by the old group labels.)
+The 13 open groups are all unlikely to halt.
 
-`#601` was pushed much further: `3.1·10⁶` macro steps, `e` past `10^684330`. Its growth
-rate is `log₁₀ e_n = 0.22031·n` (`λ ≈ 1.6607`), regimes fire at `S 56% / E 25% / O 19%`, and
-the per-step hit model `P ≈ 1/(3e_n)` calibrates to within ≈2× of the observed near-miss
-counts. Total expected hits over all time ≈ `0.66`, essentially all of it in the first ~15
-macro steps (every `|e−2d| < 1000` event is at `n ≤ 13` and every `|e−2d| < 10⁶` event at
-`n ≤ 29`). Residual after `n` steps ≈ `0.53/e_n`.
+**The 12 `Hydra` props.** Each was iterated for `10⁶` odometer steps — the size reaches
+`10^79183` to `10^544069` — and its digit stream `x % r_den` put through some fifty tests
+per machine; nothing turned up worth pursuing, with no test
+surviving at `p < 0.01` and the three borderline flags failing a pre-registered replication
+on fresh steps. That is forced rather than lucky: since `gcd(r_num, r_den) = 1` the
+first-`k`-digit map `Z/r_den^k → (Z/r_den)^k` is a bijection (the Terras/Everett
+parity-vector property of the Collatz map), so digit `k`-tuples are exactly uniform over
+seeds and the tests only ask whether each orbit is generic for that ensemble. Every
+`walk_offset` has positive mean, so each walk has drift `+1/2` or `+1` per step and Lundberg
+exponent `θ ∈ [0.48, 1.29]`, giving a residual halt risk `≈ Σ_{n≥N} e^{−θ·yₙ}` that is below
+`10^-10` by step `100`, and `10^-104013` after the simulated `10⁶`
+(worst case `#323`; the other eleven run from `10^-104633` down to `10^-559742`) — the whole
+residual sitting in the opening ~20 steps, where `y` is still `0`–`3` and one `−1` digit is
+fatal.
+
+**`#601`.** Iterated from its proven macro table `M`, cross-checked against the raw machine
+over the first 23 canonical states (`4.6·10⁶` raw steps): `3.1·10⁶` macro steps, `max(d,e)`
+past `10^682974`, no halt. Growth `log₁₀ sizeₙ = 0.22031·n` (`λ ≈ 1.6608`), regimes
+`S 56% / E 25% / O 19%`. The halt line is `2d = e+3` and the orbit's closest approach ever
+is `|2d−e−3| = 1`, at macro step `0`. The near-miss counts calibrate the risk model:
+`42 / 30 / 16 / 8` states lie within `10⁹ / 10⁶ / 10³ / 10` of the halt line, against
+`41 / 27 / 14 / 5` predicted by "the distance is uniform on a window of width `~sizeₙ`" — so
+the near misses are *only* the early steps where the size has not yet outgrown the
+tolerance, with no excess clustering near the line. Per-step hit chance `≈ 1/sizeₙ`, tail
+from step `n` `≈ 2.5/sizeₙ`, total expected hits over all time `O(1)` and concentrated in
+the opening ~20 steps; residual after the simulated prefix `~10^-682974`.
 
 ## History: 113 → 92
 
@@ -317,13 +338,13 @@ problems in their own right, since the converse implications do not hold. What t
 establishes is that they need no *separate* argument: a proof of the 21 machines listed
 above settles all 29.
 
-## History: 21 → 18
+## History: 21 → 14
 
 This pass introduced no new non-halting result — it is a **reformulation**. Each of the 19
 Hydra-expressible machines was given a machine-checked
 `theorem nonhalt_iff_hydra : ¬halts fm c₀ ↔ Hydra r_num r_den geo_offset walk_offset init`
 (clean axioms `[propext, Classical.choice, Quot.sound]`), turning the per-file macro table
-into a single `def Hydra` prop. Two effects then reduced 21 groups to 18.
+into a single `def Hydra` prop. Three effects then reduced 21 groups to 14.
 
 **1. gcd reduction.** Five props were first written with `gcd(r_num, r_den) = 2`, because
 the machine's literal register doubled the odometer base. Dividing out the common factor
@@ -357,11 +378,94 @@ conjugate:
 | `#218 ≡ #220` | `Hydra 4 3 [1, 2, 3] [3, 1, -1] (1, 3)` | #218 tracks the size in `d` (even, halved); #220 in `e`, with counter `d` |
 
 Collapsing the three pairs takes the 19 expressible machines to **16** distinct `Hydra`
-props; with `#163` and `#601` (not `Hydra`-expressible) that is **18** groups.
+props.
+
+**3. Shifted coordinates.** Comparing the *digit streams* `x % r_den` of the 16 props
+against each other — over all `r_den!` digit relabelings and time shifts — turns up four
+more exact matches. These are invisible to a literal comparison of `Hydra` props: the
+change of coordinates `x ↦ α·x + β` relabels the digit, which cyclically **rotates**
+`geo_offset` and `walk_offset` rather than shifting them by a constant. Each was then
+verified symbolically, one case per residue class, as `f_B(α·x + β) = α·f_A(x) + β`:
+
+| relation | odometer conjugacy | counter relation |
+|---|---|---|
+| `#218 ⟹ #304` | `x₃₀₄(n+1) = 2·x₂₁₈(n) + 1` | `y₃₀₄(n+1) = y₂₁₈(n) + 1` |
+| `#159 ⟹ #48` | `x₄₈(n+1) = x₁₅₉(n) + 1` | `y₄₈(n+1) = y₁₅₉(n) + 1` |
+| `#77 ⟺ #155` | `x₁₅₅(n−1) = x₇₇(n) − 1` | `y₁₅₅(n) = y₇₇(n+1)` |
+| `#151 ⟹ #152` | `x₁₅₁(n+1) = x₁₅₂(n) − 1` | `y₁₅₁(n+1) = y₁₅₂(n) − 1` |
+
+In every case the two walks take the *same* increments one step out of phase, so the
+counters differ by a constant and the reduction is the gap argument of the `29 → 21` pass.
+`#77 ⟺ #155` is a genuine equivalence because the gap is `0` and the one discarded value
+`y₇₇ 0 = 0` is `≥ 0` outright. `#218`'s conjugacy is the doubling that made its
+as-measured form `Hydra 8 6 …` have `gcd = 2`: `#304` tracks the *odd* shadow of that same
+base-6 system.
+
+The four proofs live entirely at the `Hydra` level — since both files already prove
+`nonhalt_iff_hydra`, only the commuting square is needed, so no FM reasoning appears:
+
+| theorem | file |
+|---|---|
+| `Sz23_694_unofficial_304.nonhalt_218_imp_nonhalt` | `¬halts fm218 c218₀ → ¬halts fm c₀` |
+| `Sz23_694_unofficial_48.nonhalt_159_imp_nonhalt` | `¬halts fm159 c159₀ → ¬halts fm c₀` |
+| `Sz23_694_unofficial_152.nonhalt_151_imp_nonhalt` | `¬halts fm151 c151₀ → ¬halts fm c₀` |
+| `Sz23_694_unofficial_155.halts_iff_77` | `halts fm c₀ ↔ halts fm77 c77₀` |
+
+all on `[propext, Classical.choice, Quot.sound]`, sharing one generic lemma
+`Conj.semiconj_iterate` in `BBfLean/Size23/Conjugacy.lean` — a third reusable tool alongside
+`Conj.halts_conj` and `Conj.halts_iff_of_driver`. `Size23Summary.lean` now derives `hydra304`,
+`hydra48`, `hydra155` and `hydra152` from `hydra218`, `hydra159`, `hydra77` and `hydra151`,
+taking the file from 18 `sorry`s to **14**.
+
+That leaves **12** distinct `Hydra` props; with `#163` and `#601` (not `Hydra`-expressible)
+that is **14** groups.
 
 Unlike the `92 → 29` and `29 → 21` passes (which used `Conj.halts_conj`,
-`Conj.halts_iff_of_driver`, and `progress_nonhalt` to *remove* open questions), `21 → 18`
-does not reduce the number of open problems: all 21 machines — and the eight they imply —
-remain open. It only records that three pairs are the same Cryptid and so need not be
-attacked separately, and that the surviving obstruction for each of the 16 props is exactly
-"the walk of a fixed `def Hydra` odometer never goes negative."
+`Conj.halts_iff_of_driver`, and `progress_nonhalt` to *remove* open questions), effects 1
+and 2 do not reduce the number of open problems: they only record that three pairs are the
+same Cryptid. Effect 3 does reduce it — four machines now need no separate argument — but
+nothing has been *solved*: all 21 machines, and the eight they imply, remain open. The
+surviving obstruction for each of the 12 props is exactly "the walk of a fixed `def Hydra`
+odometer never goes negative."
+
+## History: 14 → 13
+
+The first pass to actually **prove** a survivor non-halting. `#163` — the mixed-base `×5/3`
+hybrid, one of the two non-`Hydra` holdouts — is now closed:
+
+```lean
+theorem Sz23_694_unofficial_163.nonhalt : ¬halts fm c₀   -- [propext, Classical.choice, Quot.sound]
+```
+
+wired into `Size23Summary.nonhalt163`, taking the file from 14 `sorry`s to **13**.
+
+The argument is the **attracting-ratio wedge** that settled the `R1…R6` race groups (History:
+113 → 92), adapted to the mixed-base setting. Two structural facts make it go:
+
+- The two regimes **strictly alternate** `R, L, R, L, …` from the start, and the reset step
+  `R` is a *single uniform affine map* `(d, e) ↦ (2d − e + 1, d − 3e + 4)` (all four
+  `macro_r2_*` subcases collapse to it); only the large-carry `L` (the six `macro_r1_*`) is
+  digit-dependent.
+- The counter/size ratio `ρ = e/d` is repelled from the halt ratio: the halt line `d = 3e−4`
+  has `ρ → 1/3`, while the orbit converges to `ρ* = (9 − 2√19)/5 ≈ 0.056` within ~100 steps.
+
+The subtlety (and why this took a false start): a **two-sided** ratio cone is *not*
+forward-invariant here — because `L` is digit-dependent, the next `ρ` is not monotone in `ρ`,
+and reachable-shaped grid points escape any interval `[ρ_lo, ρ_hi]` (witness
+`(200,17) → (640,25)`). But the halt line is at *high* `ρ`, so only an **upper** bound is
+needed, and the one-sided `d ≥ 8e − 6` (`ρ ≲ 1/8`) *is* forward-invariant above a small floor
+(verified clean over `3.8·10⁷` states). Formalised as a two-phase invariant over the strict
+alternation:
+
+- reset states satisfy `Qr(d,e) := 8e ≤ d+6 ∧ 100 ≤ d ∧ 1 ≤ e`;
+- large-carry states satisfy `Ql(D,E) := D+5 ≤ 3E ∧ 2E ≤ D+2 ∧ 100 ≤ D`.
+
+`stepA` (a reset step, 4 parity subcases) carries `Qr → Ql`; `stepB` (a large-carry step, 6
+subcases on `D mod 6`) carries `Ql → Qr`; both discharge by `omega` after applying the file's
+existing macros, and `Qr` excludes every halt state (`d = 3e−4` fails `8e ≤ d+6` for `e ≥ 1`).
+The orbit enters the wedge at `(0,0,0,103,5)` after a six-macro bootstrap, and
+`progress_nonhalt` finishes it.
+
+This leaves **`#601`** — the race machine, whose `S`-heavy non-alternating regime sequence has
+*no* attracting ratio (the ratio density is positive at the halt value, so no one-sided bound
+is forward-invariant) — as the **sole genuinely-open Size-23 holdout** among these thirteen.

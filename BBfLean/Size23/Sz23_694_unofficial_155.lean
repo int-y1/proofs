@@ -1,5 +1,7 @@
 import BBfLean.FM
 import BBfLean.Cryptid
+import BBfLean.Size23.Conjugacy
+import BBfLean.Size23.Sz23_694_unofficial_77
 import Mathlib.Tactic.Ring
 
 /-!
@@ -384,5 +386,104 @@ theorem nonhalt_iff_hydra : ¬halts fm c₀ ↔ Hydra 7 4 [1, 3, 4, 6] [1, 2, -1
       (fun n => (⟨0, 0, (dseq n).toNat, 0, (wseq n).toNat + 1⟩ : Q)) 0
     intro n
     exact ⟨n + 1, canon_round n (hw n) (hw (n + 1))⟩
+
+/-!
+## Relation to #77
+
+This machine's odometer is #77's translated by one, one step in: `x₁₅₅ n = x₇₇ (n+1) - 1`.
+The shift relabels the digit by `d ↦ d - 1 mod 4`, so the two `Hydra` props differ by a
+cyclic rotation of both `geo` and `walk` (`[1,2,-1,0]` here against `[0,1,2,-1]` there).
+The taxonomy notes that #77 and #11 "share the walk `[0,1,2,-1]` but differ in `geo_offset`
+by a constant"; the relation to *this* machine is the other kind, a rotation, and it is an
+exact conjugacy rather than a mere resemblance.
+
+Unlike the `#218 ⟹ #304`, `#159 ⟹ #48` and `#151 ⟹ #152` reductions, here the two counters
+line up with **no gap**: `y₁₅₅ n = y₇₇ (n+1)`, and #77's discarded first value `y₇₇ 0 = 0`
+is `≥ 0` outright.  So the two walks are non-negative together and this is a genuine
+equivalence — the two machines are the same Cryptid.
+-/
+
+/-- Machine #77. -/
+abbrev fm77 := Sz23_694_unofficial_77.fm
+
+/-- The start configuration of #77. -/
+abbrev c77₀ := Sz23_694_unofficial_77.c₀
+
+/-- The change of coordinates carrying #77's odometer onto this machine's. -/
+def T77 : ℤ × ℤ → ℤ × ℤ := fun q ↦ (q.1 - 1, q.2)
+
+/-- `T77` intertwines the two `hydra_iterate` maps: one case per residue of the digit. -/
+theorem key77 (p : ℤ × ℤ) :
+    hydra_iterate 7 4 [1, 3, 4, 6] [1, 2, -1, 0] (T77 p)
+      = T77 (hydra_iterate 7 4 [0, 2, 4, 5] [0, 1, 2, -1] p) := by
+  obtain ⟨x, y⟩ := p
+  simp only [T77, hydra_iterate, Prod.mk.injEq]
+  rcases (show x % 4 = 0 ∨ x % 4 = 1 ∨ x % 4 = 2 ∨ x % 4 = 3 by omega) with h | h | h | h
+  · rw [show (x % 4).toNat = 0 from by omega,
+        show ((x - 1) % 4).toNat = 3 from by omega,
+        show (x - 1) / 4 = x / 4 - 1 from by omega,
+        show ([1, 3, 4, 6] : List ℤ).getD 3 0 = 6 from rfl,
+        show ([1, 2, -1, 0] : List ℤ).getD 3 0 = 0 from rfl,
+        show ([0, 2, 4, 5] : List ℤ).getD 0 0 = 0 from rfl,
+        show ([0, 1, 2, -1] : List ℤ).getD 0 0 = 0 from rfl]
+    omega
+  · rw [show (x % 4).toNat = 1 from by omega,
+        show ((x - 1) % 4).toNat = 0 from by omega,
+        show (x - 1) / 4 = x / 4 from by omega,
+        show ([1, 3, 4, 6] : List ℤ).getD 0 0 = 1 from rfl,
+        show ([1, 2, -1, 0] : List ℤ).getD 0 0 = 1 from rfl,
+        show ([0, 2, 4, 5] : List ℤ).getD 1 0 = 2 from rfl,
+        show ([0, 1, 2, -1] : List ℤ).getD 1 0 = 1 from rfl]
+    omega
+  · rw [show (x % 4).toNat = 2 from by omega,
+        show ((x - 1) % 4).toNat = 1 from by omega,
+        show (x - 1) / 4 = x / 4 from by omega,
+        show ([1, 3, 4, 6] : List ℤ).getD 1 0 = 3 from rfl,
+        show ([1, 2, -1, 0] : List ℤ).getD 1 0 = 2 from rfl,
+        show ([0, 2, 4, 5] : List ℤ).getD 2 0 = 4 from rfl,
+        show ([0, 1, 2, -1] : List ℤ).getD 2 0 = 2 from rfl]
+    omega
+  · rw [show (x % 4).toNat = 3 from by omega,
+        show ((x - 1) % 4).toNat = 2 from by omega,
+        show (x - 1) / 4 = x / 4 from by omega,
+        show ([1, 3, 4, 6] : List ℤ).getD 2 0 = 4 from rfl,
+        show ([1, 2, -1, 0] : List ℤ).getD 2 0 = -1 from rfl,
+        show ([0, 2, 4, 5] : List ℤ).getD 3 0 = 5 from rfl,
+        show ([0, 1, 2, -1] : List ℤ).getD 3 0 = -1 from rfl]
+    omega
+
+/-- This machine's walk *is* #77's, re-indexed: `y₁₅₅ n = y₇₇ (n+1)`. -/
+theorem walk_eq_77 (n : ℕ) :
+    ((hydra_iterate 7 4 [1, 3, 4, 6] [1, 2, -1, 0])^[n] ((1 : ℤ), (1 : ℤ))).2
+      = ((hydra_iterate 7 4 [0, 2, 4, 5] [0, 1, 2, -1])^[n + 1] ((1 : ℤ), (0 : ℤ))).2 := by
+  rw [show ((1 : ℤ), (1 : ℤ))
+        = T77 (hydra_iterate 7 4 [0, 2, 4, 5] [0, 1, 2, -1] ((1 : ℤ), (0 : ℤ))) from rfl,
+    Conj.semiconj_iterate _ key77 n, ← Function.iterate_succ_apply]
+  rfl
+
+/-- The two walks are non-negative together: the only value of #77's walk this machine's
+does not see is `y₇₇ 0 = 0`, which is `≥ 0` anyway. -/
+theorem hydra_iff_hydra77 :
+    Hydra 7 4 [1, 3, 4, 6] [1, 2, -1, 0] (1, 1)
+      ↔ Hydra 7 4 [0, 2, 4, 5] [0, 1, 2, -1] (1, 0) := by
+  constructor
+  · intro h n
+    rcases n with _ | k
+    · decide
+    · have hk : ((hydra_iterate 7 4 [1, 3, 4, 6] [1, 2, -1, 0])^[k]
+          ((1 : ℤ), (1 : ℤ))).2 ≥ 0 := h k
+      show ((hydra_iterate 7 4 [0, 2, 4, 5] [0, 1, 2, -1])^[k + 1] ((1 : ℤ), (0 : ℤ))).2 ≥ 0
+      rw [← walk_eq_77 k]; exact hk
+  · intro h n
+    have hk : ((hydra_iterate 7 4 [0, 2, 4, 5] [0, 1, 2, -1])^[n + 1]
+        ((1 : ℤ), (0 : ℤ))).2 ≥ 0 := h (n + 1)
+    show ((hydra_iterate 7 4 [1, 3, 4, 6] [1, 2, -1, 0])^[n] ((1 : ℤ), (1 : ℤ))).2 ≥ 0
+    rw [walk_eq_77 n]; exact hk
+
+/-- **This machine halts iff #77 halts.** -/
+theorem halts_iff_77 : halts fm c₀ ↔ halts fm77 c77₀ :=
+  not_iff_not.mp
+    (nonhalt_iff_hydra.trans
+      (hydra_iff_hydra77.trans Sz23_694_unofficial_77.nonhalt_iff_hydra.symm))
 
 end Sz23_694_unofficial_155

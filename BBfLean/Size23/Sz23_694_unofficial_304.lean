@@ -1,5 +1,7 @@
 import BBfLean.FM
 import BBfLean.Cryptid
+import BBfLean.Size23.Conjugacy
+import BBfLean.Size23.Sz23_694_unofficial_218
 import Mathlib.Tactic.Ring
 
 /-!
@@ -319,5 +321,79 @@ theorem nonhalt_iff_hydra : ¬halts fm c₀ ↔ Hydra 4 3 [1, 3, 3] [1, 3, -1] (
       (fun n => (⟨0, 0, 0, (dseq n).toNat, (wseq n).toNat + 1⟩ : Q)) 0
     intro n
     exact ⟨n + 1, canon_round n (hw n) (hw (n + 1))⟩
+
+/-!
+## Relation to #218
+
+This machine's odometer is #218's *doubled*: `x₃₀₄ (n+1) = 2 * x₂₁₈ n + 1`.  The two `Hydra`
+props look different — `geo` is `[1,3,3]` here against `[1,2,3]` there, and `walk` is
+`[1,3,-1]` against `[3,1,-1]` — but that is only the digit relabeling `d ↦ 1 - d mod 3`
+induced by `x ↦ 2x + 1`, which is exactly the reason #218's as-measured base-6 form
+(`Hydra 8 6 [2,0,4,0,6,0] …`) had `gcd = 2`: this machine tracks the *odd* shadow of the
+same base-6 system.  Both walks then take the same increments, one step out of phase, and
+this machine's counter sits `1` above #218's.  So #218's counter is the one that would
+reach `0` first and its non-halting forces this machine's.  The converse does not follow.
+-/
+
+/-- Machine #218. -/
+abbrev fm218 := Sz23_694_unofficial_218.fm
+
+/-- The start configuration of #218. -/
+abbrev c218₀ := Sz23_694_unofficial_218.c₀
+
+/-- The change of coordinates carrying #218's odometer onto this machine's. -/
+def T218 : ℤ × ℤ → ℤ × ℤ := fun q ↦ (2 * q.1 + 1, q.2 + 1)
+
+/-- `T218` intertwines the two `hydra_iterate` maps: one case per residue of the digit. -/
+theorem key218 (p : ℤ × ℤ) :
+    hydra_iterate 4 3 [1, 3, 3] [1, 3, -1] (T218 p)
+      = T218 (hydra_iterate 4 3 [1, 2, 3] [3, 1, -1] p) := by
+  obtain ⟨x, y⟩ := p
+  simp only [T218, hydra_iterate, Prod.mk.injEq]
+  rcases (show x % 3 = 0 ∨ x % 3 = 1 ∨ x % 3 = 2 by omega) with h | h | h
+  · rw [show (x % 3).toNat = 0 from by omega,
+        show ((2 * x + 1) % 3).toNat = 1 from by omega,
+        show (2 * x + 1) / 3 = 2 * (x / 3) from by omega,
+        show ([1, 3, 3] : List ℤ).getD 1 0 = 3 from rfl,
+        show ([1, 3, -1] : List ℤ).getD 1 0 = 3 from rfl,
+        show ([1, 2, 3] : List ℤ).getD 0 0 = 1 from rfl,
+        show ([3, 1, -1] : List ℤ).getD 0 0 = 3 from rfl]
+    omega
+  · rw [show (x % 3).toNat = 1 from by omega,
+        show ((2 * x + 1) % 3).toNat = 0 from by omega,
+        show (2 * x + 1) / 3 = 2 * (x / 3) + 1 from by omega,
+        show ([1, 3, 3] : List ℤ).getD 0 0 = 1 from rfl,
+        show ([1, 3, -1] : List ℤ).getD 0 0 = 1 from rfl,
+        show ([1, 2, 3] : List ℤ).getD 1 0 = 2 from rfl,
+        show ([3, 1, -1] : List ℤ).getD 1 0 = 1 from rfl]
+    omega
+  · rw [show (x % 3).toNat = 2 from by omega,
+        show ((2 * x + 1) % 3).toNat = 2 from by omega,
+        show (2 * x + 1) / 3 = 2 * (x / 3) + 1 from by omega,
+        show ([1, 3, 3] : List ℤ).getD 2 0 = 3 from rfl,
+        show ([1, 3, -1] : List ℤ).getD 2 0 = -1 from rfl,
+        show ([1, 2, 3] : List ℤ).getD 2 0 = 3 from rfl,
+        show ([3, 1, -1] : List ℤ).getD 2 0 = -1 from rfl]
+    omega
+
+/-- #218's walk staying `≥ 0` forces this machine's to, since the latter is the former
+shifted one step and lifted by `1`. -/
+theorem hydra_218_imp_hydra :
+    Hydra 4 3 [1, 2, 3] [3, 1, -1] (1, 3) → Hydra 4 3 [1, 3, 3] [1, 3, -1] (1, 1) := by
+  intro h n
+  rcases n with _ | k
+  · decide
+  · show ((hydra_iterate 4 3 [1, 3, 3] [1, 3, -1])^[k + 1] ((1 : ℤ), (1 : ℤ))).2 ≥ 0
+    rw [Function.iterate_succ_apply,
+      show hydra_iterate 4 3 [1, 3, 3] [1, 3, -1] ((1 : ℤ), (1 : ℤ))
+        = T218 ((1 : ℤ), (3 : ℤ)) from rfl,
+      Conj.semiconj_iterate _ key218 k]
+    have hk : ((hydra_iterate 4 3 [1, 2, 3] [3, 1, -1])^[k] ((1 : ℤ), (3 : ℤ))).2 ≥ 0 := h k
+    show ((hydra_iterate 4 3 [1, 2, 3] [3, 1, -1])^[k] ((1 : ℤ), (3 : ℤ))).2 + 1 ≥ 0
+    omega
+
+/-- **If #218 never halts then neither does this machine.** -/
+theorem nonhalt_218_imp_nonhalt : ¬halts fm218 c218₀ → ¬halts fm c₀ := fun h ↦
+  nonhalt_iff_hydra.mpr (hydra_218_imp_hydra (Sz23_694_unofficial_218.nonhalt_iff_hydra.mp h))
 
 end Sz23_694_unofficial_304

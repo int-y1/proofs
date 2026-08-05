@@ -699,7 +699,7 @@ import BBfLean.Size23.Sz23_694_unofficial_694 -- author: Claude Opus 4.8
 Summary of all proofs in `Size23`.
 This file provides extra confidence that the FMs are properly stated.
 
-This file has 18 remaining `sorry`s. See `CLAUDE_SZ23_18.md` for more details.
+This file has 13 remaining `sorry`s. See `CLAUDE_SZ23_13.md` for more details.
 -/
 
 /- All Cryptids so far. -/
@@ -714,23 +714,15 @@ theorem hydra26 : Hydra 7 2 [-1, 8] [3, -1] (1, 2) := sorry
 /-- Slightly harder than https://wiki.bbchallenge.org/wiki/Fractran#Frankenstein's_Monster -/
 theorem hydra47 : Hydra 5 3 [1, 3, 4] [1, 3, -1] (1, 1) := sorry
 
-theorem hydra48 : Hydra 5 3 [0, 2, 3] [1, 3, -1] (1, 1) := sorry
-
 theorem hydra77 : Hydra 7 4 [0, 2, 4, 5] [0, 1, 2, -1] (1, 0) := sorry
 
 theorem hydra151 : Hydra 8 5 [1, 2, 4, 6, 7] [2, -1, 1, 3, 0] (0, 1) := sorry
-
-theorem hydra152 : Hydra 8 5 [0, 2, 3, 5, 7] [0, 2, -1, 1, 3] (2, 4) := sorry
-
-theorem hydra155 : Hydra 7 4 [1, 3, 4, 6] [1, 2, -1, 0] (1, 1) := sorry
 
 theorem hydra159 : Hydra 5 3 [1, 2, 4] [3, -1, 1] (1, 3) := sorry
 
 theorem hydra207 : Hydra 6 5 [1, 3, 3, 5, 5] [1, 3, 0, 2, -1] (1, 1) := sorry
 
 theorem hydra218 : Hydra 4 3 [1, 2, 3] [3, 1, -1] (1, 3) := sorry
-
-theorem hydra304 : Hydra 4 3 [1, 3, 3] [1, 3, -1] (1, 1) := sorry
 
 theorem hydra317 : Hydra 5 4 [1, 2, 3, 5] [1, 0, -1, 2] (1, 1) := sorry
 
@@ -1150,7 +1142,9 @@ theorem nonhalt48 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ ma
   | ⟨a, b+1, c, d, e⟩ => some ⟨a, b, c, d, e+2⟩
   | ⟨a, b, c, d+1, e⟩ => some ⟨a, b, c+1, d, e⟩
   | ⟨a, b, c, d, e+1⟩ => some ⟨a, b+1, c, d, e⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_48.nonhalt_iff_hydra.2 hydra48
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := by
+    apply Sz23_694_unofficial_48.nonhalt_159_imp_nonhalt
+    exact Sz23_694_unofficial_159.nonhalt_iff_hydra.2 hydra159
 
 theorem nonhalt49 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a+1, b+2, c, d, e⟩ => some ⟨a, b, c, d, e⟩
@@ -2020,7 +2014,7 @@ theorem nonhalt152 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ m
   | ⟨a+1, b, c, d, e⟩ => some ⟨a, b+2, c, d+1, e⟩
   | ⟨a, b, c, d+1, e⟩ => some ⟨a, b, c+1, d, e⟩
   | ⟨a, b, c, d, e+1⟩ => some ⟨a, b+1, c, d, e⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_152.nonhalt_iff_hydra.2 hydra152
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_152.nonhalt_151_imp_nonhalt nonhalt151
 
 theorem nonhalt153 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a, b+1, c+1, d, e⟩ => some ⟨a+1, b, c, d+1, e⟩
@@ -2047,7 +2041,7 @@ theorem nonhalt155 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ m
   | ⟨a+1, b, c, d, e⟩ => some ⟨a, b+2, c, d+1, e⟩
   | ⟨a, b, c, d+1, e⟩ => some ⟨a, b, c+1, d, e⟩
   | ⟨a, b, c, d, e+1⟩ => some ⟨a+1, b, c, d, e⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_155.nonhalt_iff_hydra.2 hydra155
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_155.halts_iff_77.not.2 nonhalt77
 
 theorem nonhalt156 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a, b+1, c+1, d, e⟩ => some ⟨a+1, b, c, d+1, e⟩
@@ -2119,7 +2113,7 @@ theorem nonhalt163 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ m
   | ⟨a, b+1, c, d, e⟩ => some ⟨a, b, c, d, e+1⟩
   | ⟨a, b, c, d+1, e⟩ => some ⟨a, b, c+1, d, e⟩
   | ⟨a, b, c, d, e+1⟩ => some ⟨a, b+1, c, d, e⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := sorry -- Sz23_694_unofficial_163.nonhalt
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_163.nonhalt
 
 theorem nonhalt164 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a, b+1, c+1, d, e, f⟩ => some ⟨a+1, b, c, d+1, e, f⟩
@@ -3272,7 +3266,7 @@ theorem nonhalt304 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ m
   | ⟨a, b+1, c, d, e⟩ => some ⟨a, b, c, d, e+2⟩
   | ⟨a, b, c, d+1, e⟩ => some ⟨a, b, c+1, d, e⟩
   | ⟨a, b, c, d, e+1⟩ => some ⟨a+1, b, c, d, e⟩
-  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_304.nonhalt_iff_hydra.2 hydra304
+  | _ => none) ⟨1, 0, 0, 0, 0⟩ := Sz23_694_unofficial_304.nonhalt_218_imp_nonhalt nonhalt218
 
 theorem nonhalt305 : ¬halts (Q := ℕ × ℕ × ℕ × ℕ × ℕ) (fun q ↦ match q with
   | ⟨a, b+1, c+1, d, e⟩ => some ⟨a+2, b, c, d, e⟩

@@ -1,5 +1,7 @@
 import BBfLean.FM
 import BBfLean.Cryptid
+import BBfLean.Size23.Conjugacy
+import BBfLean.Size23.Sz23_694_unofficial_159
 import Mathlib.Tactic.Ring
 
 /-!
@@ -312,5 +314,78 @@ theorem nonhalt_iff_hydra : ¬halts fm c₀ ↔ Hydra 5 3 [0, 2, 3] [1, 3, -1] (
       (fun n => (⟨0, 0, (dseq n).toNat, 0, (wseq n).toNat + 1⟩ : Q)) 0
     intro n
     exact ⟨n + 1, canon_round n (hw n) (hw (n + 1))⟩
+
+/-!
+## Relation to #159
+
+This machine's odometer is #159's translated by one: `x₄₈ (n+1) = x₁₅₉ n + 1`.  That shift
+relabels the digit by `d ↦ d + 1 mod 3`, which is why the two `Hydra` props differ by a
+cyclic rotation of `walk` (`[1,3,-1]` here against `[3,-1,1]` there) on top of the `geo`
+change — the taxonomy's "differ by a constant in `geo_offset`" test does not see it.  The
+two walks therefore take the *same* increments one step out of phase, with this machine's
+counter `1` above #159's, so #159's counter is the one that would reach `0` first.  The
+converse does not follow.
+-/
+
+/-- Machine #159. -/
+abbrev fm159 := Sz23_694_unofficial_159.fm
+
+/-- The start configuration of #159. -/
+abbrev c159₀ := Sz23_694_unofficial_159.c₀
+
+/-- The change of coordinates carrying #159's odometer onto this machine's. -/
+def T159 : ℤ × ℤ → ℤ × ℤ := fun q ↦ (q.1 + 1, q.2 + 1)
+
+/-- `T159` intertwines the two `hydra_iterate` maps: one case per residue of the digit. -/
+theorem key159 (p : ℤ × ℤ) :
+    hydra_iterate 5 3 [0, 2, 3] [1, 3, -1] (T159 p)
+      = T159 (hydra_iterate 5 3 [1, 2, 4] [3, -1, 1] p) := by
+  obtain ⟨x, y⟩ := p
+  simp only [T159, hydra_iterate, Prod.mk.injEq]
+  rcases (show x % 3 = 0 ∨ x % 3 = 1 ∨ x % 3 = 2 by omega) with h | h | h
+  · rw [show (x % 3).toNat = 0 from by omega,
+        show ((x + 1) % 3).toNat = 1 from by omega,
+        show (x + 1) / 3 = x / 3 from by omega,
+        show ([0, 2, 3] : List ℤ).getD 1 0 = 2 from rfl,
+        show ([1, 3, -1] : List ℤ).getD 1 0 = 3 from rfl,
+        show ([1, 2, 4] : List ℤ).getD 0 0 = 1 from rfl,
+        show ([3, -1, 1] : List ℤ).getD 0 0 = 3 from rfl]
+    omega
+  · rw [show (x % 3).toNat = 1 from by omega,
+        show ((x + 1) % 3).toNat = 2 from by omega,
+        show (x + 1) / 3 = x / 3 from by omega,
+        show ([0, 2, 3] : List ℤ).getD 2 0 = 3 from rfl,
+        show ([1, 3, -1] : List ℤ).getD 2 0 = -1 from rfl,
+        show ([1, 2, 4] : List ℤ).getD 1 0 = 2 from rfl,
+        show ([3, -1, 1] : List ℤ).getD 1 0 = -1 from rfl]
+    omega
+  · rw [show (x % 3).toNat = 2 from by omega,
+        show ((x + 1) % 3).toNat = 0 from by omega,
+        show (x + 1) / 3 = x / 3 + 1 from by omega,
+        show ([0, 2, 3] : List ℤ).getD 0 0 = 0 from rfl,
+        show ([1, 3, -1] : List ℤ).getD 0 0 = 1 from rfl,
+        show ([1, 2, 4] : List ℤ).getD 2 0 = 4 from rfl,
+        show ([3, -1, 1] : List ℤ).getD 2 0 = 1 from rfl]
+    omega
+
+/-- #159's walk staying `≥ 0` forces this machine's to, since the latter is the former
+shifted one step and lifted by `1`. -/
+theorem hydra_159_imp_hydra :
+    Hydra 5 3 [1, 2, 4] [3, -1, 1] (1, 3) → Hydra 5 3 [0, 2, 3] [1, 3, -1] (1, 1) := by
+  intro h n
+  rcases n with _ | k
+  · decide
+  · show ((hydra_iterate 5 3 [0, 2, 3] [1, 3, -1])^[k + 1] ((1 : ℤ), (1 : ℤ))).2 ≥ 0
+    rw [Function.iterate_succ_apply,
+      show hydra_iterate 5 3 [0, 2, 3] [1, 3, -1] ((1 : ℤ), (1 : ℤ))
+        = T159 ((1 : ℤ), (3 : ℤ)) from rfl,
+      Conj.semiconj_iterate _ key159 k]
+    have hk : ((hydra_iterate 5 3 [1, 2, 4] [3, -1, 1])^[k] ((1 : ℤ), (3 : ℤ))).2 ≥ 0 := h k
+    show ((hydra_iterate 5 3 [1, 2, 4] [3, -1, 1])^[k] ((1 : ℤ), (3 : ℤ))).2 + 1 ≥ 0
+    omega
+
+/-- **If #159 never halts then neither does this machine.** -/
+theorem nonhalt_159_imp_nonhalt : ¬halts fm159 c159₀ → ¬halts fm c₀ := fun h ↦
+  nonhalt_iff_hydra.mpr (hydra_159_imp_hydra (Sz23_694_unofficial_159.nonhalt_iff_hydra.mp h))
 
 end Sz23_694_unofficial_48

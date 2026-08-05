@@ -14,7 +14,8 @@ Vector representation:
  0  1  0  0 -1
 ```
 
-This Fractran program may be a Cryptid. It most likely does NOT halt.
+This Fractran program is **proven non-halting** (`nonhalt`, below) — formerly a suspected
+Cryptid.
 
 ## Orbit structure
 
@@ -33,26 +34,26 @@ the sign of `e − d/3` (two "regimes"). The machine HALTS iff it ever reaches a
 canonical state with `e' = 0` (then the size register drains to `(0,0,c,0,0)` where
 no rule fires); the halting inputs are exactly `d = 3e − 4` with `d ≡ 2 (mod 3)`.
 
-## Why it is a Cryptid
+## Why it looked hard — and what actually closes it
 
-There is a genuine invariant `e ≡ d + 1 (mod 3)` (the orbit lives on residues
-`{(0,1),(1,2),(2,0)}` mod `3`), but it does NOT exclude halting: the halting
-residue `(d,e) ≡ (2,0) (mod 3)` is on the orbit, and at every finer modulus the
-halting states intersect the reachable residues. So whether the orbit ever lands
-exactly on `d = 3e − 4` is a Collatz-like question about the base-`2`/base-`3`
-digit distribution of an exponentially growing orbit, with no elementary invariant.
-Simulating `2·10^5` macro-steps (during which `d` grows past `50000` decimal
-digits) `e` stays `≥ 1` and its minimum over the whole orbit is `1`. The program
-therefore most likely does NOT halt, but a rigorous non-halting proof would require
-controlling that digit distribution, which is intractable, so it is treated as a
-Cryptid.
+There is a genuine invariant `e ≡ d + 1 (mod 3)`, but it does NOT exclude halting (the
+halting residue `(d,e) ≡ (2,0) (mod 3)` is reachable), and the same holds at every finer
+modulus — there is no modular obstruction. That made the halt line `d = 3e − 4` look like a
+Collatz-like question about the base-`2`/base-`3` digit distribution.
 
-## What is proven (essentially complete high-level rules)
+It is not. The two regimes **strictly alternate** (`R`, the reset `macro_r2_*`; `L`, the
+large-carry `macro_r1_*`), the reset is a single affine map, and the counter/size ratio
+`ρ = e/d` is *repelled* from the halt ratio `1/3` towards `≈ (9 − 2√19)/5 ≈ 0.056`. Since the
+halt line sits at high `ρ`, a one-sided linear bound fences the orbit off from it — the
+attracting-wedge idea that settled the `R1…R6` race groups. See the `## Non-halting proof`
+section below for the two-phase invariant that formalises this.
 
-The macro-steps below cover EVERY canonical state `(0,0,0,d,e)` with `d ≥ 1`,
-`e ≥ 1` (all six residues `d mod 6`, in both regimes), so they simulate the machine
-canonical-to-canonical for arbitrarily long; the only thing left unproven is that
-the carry `e'` never hits `0` (the global positivity invariant).
+## What is proven
+
+The `nonhalt` theorem below is a **complete** machine-checked non-halting proof (axioms
+`[propext, Classical.choice, Quot.sound]`). It is built from the complete macro table, which
+covers EVERY canonical state `(0,0,0,d,e)` with `d ≥ 1`, `e ≥ 1` (all six residues `d mod 6`,
+both regimes):
 
 * `bootstrap` : `c₀ ⊢* (0,0,0,3,1)`, reaching the canonical family.
 * `macro_r1_0 … macro_r1_5` : the "large-carry" regime macros for `d ≡ 0..5 (mod 6)`,
@@ -61,13 +62,15 @@ the carry `e'` never hits `0` (the global positivity invariant).
   "small-carry"/reset regime macros (even/odd `d`, even/odd carry), where the carry
   runs out and is refilled to a large value.
 
-They are assembled from the reusable phase lemmas `drain5` (the `R5` register
+* `stepA` / `stepB` : one reset (`Qr → Ql`) resp. one large-carry (`Ql → Qr`) step of the
+  forward-invariant wedge; `nonhalt` : the final non-halting theorem.
+
+The macros are assembled from the reusable phase lemmas `drain5` (the `R5` register
 transfer), `grind`/`cde`/`cdo` (the base-`2` size drain), `round`/`edrain_even`/
 `edrain_odd` (the base-`3` carry drain), `r3run` (the reset `R3` run) and `r4drain`
 (the final `R4` carry refill), plus the short `entry`/`exit`/`trans` finishers.
 
-Author: Claude Opus 4.8
-Tokens used: 259419
+Author: Claude Opus 4.8 (macro table), Claude Opus 4.8 (`stepA`/`stepB`/`nonhalt` wedge proof)
 -/
 
 namespace Sz23_694_unofficial_163
@@ -409,5 +412,100 @@ theorem macro_r2_o_fo : ∀ s m,
 /-- Opening: `c₀` reaches the canonical family at `(0,0,0,3,1)`. -/
 theorem bootstrap : c₀ [fm]⊢* (⟨0, 0, 0, 3, 1⟩ : Q) := by
   execute fm 16
+
+/-!
+## Non-halting proof
+
+Despite the docstring above calling the global positivity invariant unproven, it **is**
+provable by an attracting-wedge argument (the same idea that settled the `R1…R6` race
+groups). Track the orbit through its two strictly-alternating phases — reset (`R`, the
+`macro_r2_*`) and large-carry (`L`, the `macro_r1_*`) — with a phase-dependent invariant:
+
+* reset states satisfy `Qr(d,e) := 8·e ≤ d+6 ∧ 100 ≤ d ∧ 1 ≤ e`;
+* large-carry states satisfy `Ql(D,E) := D+5 ≤ 3·E ∧ 2·E ≤ D+2 ∧ 100 ≤ D`.
+
+`Qr` is a one-sided bound on the counter/size ratio (`ρ = e/d ≲ 1/8`); the halt line
+`d = 3e-4` needs `ρ → 1/3`, so `Qr` excludes it (`d = 3e-4` fails `8e ≤ d+6` for `e ≥ 1`).
+`stepA` shows a reset step carries `Qr` to `Ql`, `stepB` shows a large-carry step carries
+`Ql` back to `Qr`, so the wedge is forward-invariant; the orbit enters it at `(0,0,0,103,5)`
+after a six-macro bootstrap.
+-/
+
+/-- A reset (`R`) step carries a `Qr` state to a `Ql` state (one `macro_r2_*` subcase). -/
+theorem stepA (d e : ℕ) (h1 : 8 * e ≤ d + 6) (h2 : 100 ≤ d) (h3 : 1 ≤ e) :
+    ∃ D E, (D + 5 ≤ 3 * E ∧ 2 * E ≤ D + 2 ∧ 100 ≤ D) ∧
+      (⟨0, 0, 0, d, e⟩ : Q) [fm]⊢⁺ ⟨0, 0, 0, D, E⟩ := by
+  rcases Nat.even_or_odd d with ⟨a, ha⟩ | ⟨a, ha⟩ <;>
+    rcases Nat.even_or_odd e with ⟨b, hb⟩ | ⟨b, hb⟩ <;> subst ha <;> subst hb
+  · -- d even, e even : e_fo,  s = b-1, m = a-3b+1
+    refine ⟨10 * (b - 1) + 4 * (a - 3 * b + 1) + 7, 2 * (a - 3 * b + 1) + 2,
+      ⟨by omega, by omega, by omega⟩, ?_⟩
+    rw [show a + a = 6 * (b - 1) + 2 * (a - 3 * b + 1) + 4 from by omega,
+        show b + b = 2 * (b - 1) + 2 from by omega]
+    exact macro_r2_e_fo (b - 1) (a - 3 * b + 1)
+  · -- d even, e odd : e_fe,  s = b, m = a-3b-1
+    refine ⟨10 * b + 4 * (a - 3 * b - 1) + 4, 2 * (a - 3 * b - 1) + 3,
+      ⟨by omega, by omega, by omega⟩, ?_⟩
+    rw [show a + a = 6 * b + 2 * (a - 3 * b - 1) + 2 from by omega]
+    exact macro_r2_e_fe b (a - 3 * b - 1)
+  · -- d odd, e even : o_fo,  s = b-1, m = a-3b+1
+    refine ⟨10 * (b - 1) + 4 * (a - 3 * b + 1) + 9, 2 * (a - 3 * b + 1) + 3,
+      ⟨by omega, by omega, by omega⟩, ?_⟩
+    rw [show 2 * a + 1 = 6 * (b - 1) + 2 * (a - 3 * b + 1) + 5 from by omega,
+        show b + b = 2 * (b - 1) + 2 from by omega]
+    exact macro_r2_o_fo (b - 1) (a - 3 * b + 1)
+  · -- d odd, e odd : o_fe,  s = b, m = a-3b
+    refine ⟨10 * b + 4 * (a - 3 * b) + 2, 2 * (a - 3 * b) + 2,
+      ⟨by omega, by omega, by omega⟩, ?_⟩
+    rw [show 2 * a + 1 = 6 * b + 2 * (a - 3 * b) + 1 from by omega]
+    exact macro_r2_o_fe b (a - 3 * b)
+
+/-- A large-carry (`L`) step carries a `Ql` state back to a `Qr` state (dispatch on
+`D mod 6`, one `macro_r1_*` subcase each). -/
+theorem stepB (D E : ℕ) (h1 : D + 5 ≤ 3 * E) (h2 : 2 * E ≤ D + 2) (h3 : 100 ≤ D) :
+    ∃ d' e', (8 * e' ≤ d' + 6 ∧ 100 ≤ d' ∧ 1 ≤ e') ∧
+      (⟨0, 0, 0, D, E⟩ : Q) [fm]⊢⁺ ⟨0, 0, 0, d', e'⟩ := by
+  rcases (by omega : D % 6 = 0 ∨ D % 6 = 1 ∨ D % 6 = 2 ∨ D % 6 = 3 ∨ D % 6 = 4 ∨ D % 6 = 5)
+    with h | h | h | h | h | h
+  · obtain ⟨n, rfl⟩ : ∃ n, D = 6 * n + 6 := ⟨D / 6 - 1, by omega⟩
+    obtain ⟨g, rfl⟩ : ∃ g, E = 2 * n + 3 + g := ⟨E - 2 * n - 3, by omega⟩
+    exact ⟨10 * n + 10, g + 1, ⟨by omega, by omega, by omega⟩, macro_r1_0 n g⟩
+  · obtain ⟨j, rfl⟩ : ∃ j, D = 6 * j + 1 := ⟨D / 6, by omega⟩
+    obtain ⟨g, rfl⟩ : ∃ g, E = 2 * j + 1 + g := ⟨E - 2 * j - 1, by omega⟩
+    exact ⟨10 * j + 2, g + 2, ⟨by omega, by omega, by omega⟩, macro_r1_1 j g⟩
+  · obtain ⟨n, rfl⟩ : ∃ n, D = 6 * n + 8 := ⟨D / 6 - 1, by omega⟩
+    obtain ⟨g, rfl⟩ : ∃ g, E = 2 * n + 5 + g := ⟨E - 2 * n - 5, by omega⟩
+    exact ⟨10 * n + 13, g + 1, ⟨by omega, by omega, by omega⟩, macro_r1_2 n g⟩
+  · obtain ⟨j, rfl⟩ : ∃ j, D = 6 * j + 3 := ⟨D / 6, by omega⟩
+    obtain ⟨g, rfl⟩ : ∃ g, E = 2 * j + 2 + g := ⟨E - 2 * j - 2, by omega⟩
+    exact ⟨10 * j + 5, g + 1, ⟨by omega, by omega, by omega⟩, macro_r1_3 j g⟩
+  · obtain ⟨n, rfl⟩ : ∃ n, D = 6 * n + 10 := ⟨D / 6 - 1, by omega⟩
+    obtain ⟨g, rfl⟩ : ∃ g, E = 2 * n + 4 + g := ⟨E - 2 * n - 4, by omega⟩
+    exact ⟨10 * n + 17, g + 2, ⟨by omega, by omega, by omega⟩, macro_r1_4 n g⟩
+  · obtain ⟨j, rfl⟩ : ∃ j, D = 6 * j + 5 := ⟨D / 6, by omega⟩
+    obtain ⟨g, rfl⟩ : ∃ g, E = 2 * j + 4 + g := ⟨E - 2 * j - 4, by omega⟩
+    exact ⟨10 * j + 8, g + 1, ⟨by omega, by omega, by omega⟩, macro_r1_5 j g⟩
+
+/-- **#163 does not halt.**  The reachable orbit stays forever inside the forward-invariant
+wedge `Qr / Ql` (see `stepA`, `stepB`), which excludes the halt line `d = 3e-4`. -/
+theorem nonhalt : ¬ halts fm c₀ := by
+  have boot : c₀ [fm]⊢* (⟨0, 0, 0, 103, 5⟩ : Q) := by
+    refine stepStar_trans bootstrap ?_
+    refine stepStar_trans (stepPlus_stepStar (macro_r2_o_fe 0 1)) ?_
+    refine stepStar_trans (stepPlus_stepStar (macro_r1_0 0 1)) ?_
+    refine stepStar_trans (stepPlus_stepStar (macro_r2_e_fo 0 3)) ?_
+    refine stepStar_trans (stepPlus_stepStar (macro_r1_1 3 1)) ?_
+    refine stepStar_trans (stepPlus_stepStar (macro_r2_e_fe 1 12)) ?_
+    exact stepPlus_stepStar (macro_r1_2 9 4)
+  apply stepStar_not_halts_not_halts boot
+  apply progress_nonhalt
+    (P := fun q ↦ (∃ d e, q = (⟨0, 0, 0, d, e⟩ : Q) ∧ 8 * e ≤ d + 6 ∧ 100 ≤ d ∧ 1 ≤ e) ∨
+                  (∃ D E, q = (⟨0, 0, 0, D, E⟩ : Q) ∧ D + 5 ≤ 3 * E ∧ 2 * E ≤ D + 2 ∧ 100 ≤ D))
+  · rintro c (⟨d, e, rfl, h1, h2, h3⟩ | ⟨D, E, rfl, h1, h2, h3⟩)
+    · obtain ⟨D, E, hQl, hstep⟩ := stepA d e h1 h2 h3
+      exact ⟨_, Or.inr ⟨D, E, rfl, hQl.1, hQl.2.1, hQl.2.2⟩, hstep⟩
+    · obtain ⟨d', e', hQr, hstep⟩ := stepB D E h1 h2 h3
+      exact ⟨_, Or.inl ⟨d', e', rfl, hQr.1, hQr.2.1, hQr.2.2⟩, hstep⟩
+  · exact Or.inl ⟨103, 5, rfl, by omega, by omega, by omega⟩
 
 end Sz23_694_unofficial_163
