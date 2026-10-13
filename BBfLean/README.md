@@ -14,8 +14,8 @@ Here is a summary of this directory:
 * `Size22Halted`: Contains proofs of FMs of size 22 that halted in over 10^9 steps.
 * `Size23`: Contains proofs of FMs of size 23.
 * `Cryptid.lean`: Contains the definition of a Hydra-like Cryptid.
-* `CLAUDE.md`: A tutorial on how to write Lean proofs. This is entirely written by Claude Opus 4.6. Sorry in advance if this tutorial contains slop.
-* `CLAUDE_SZ23_13.md`: An overview of the 13 remaining `sorry`s in BBf(23).
+* `AGENTS.md`: A tutorial on how to write Lean proofs. This is entirely written by Claude Opus 4.6. Sorry in advance if this tutorial contains slop.
+* `AGENTS_SZ23_13.md`: An overview of the 13 remaining `sorry`s in BBf(23).
 
 Here is a list of everything written by AI:
 
@@ -23,7 +23,7 @@ Here is a list of everything written by AI:
 * All proofs in `Size22`.
 * All proofs in `Size22Halted`.
 * All proofs in `Size23`.
-* `CLAUDE.md` and `CLAUDE_SZ23_13.md`.
+* `AGENTS.md` and `AGENTS_SZ23_13.md`.
 * `Cryptid.lean` (partially).
 
 Everything else was not written by AI.
@@ -63,7 +63,7 @@ Prompt that I used for size 22:
 ```
 Make sure the Lean environment is set up correctly, and that `~/proofs/BBfLean/Size21Summary.lean` compiles. Afterwards, you should repeat this process until every `sorry` in `~/proofs/BBfLean/Size22/` is filled in:
 * Pick the lowest-numbered file in `~/proofs/BBfLean/Size22/` that contains a `sorry`.
-* Launch an agent on this file to fill in the `sorry`. Give these additional instructions when launching the agent: First, read `~/proofs/BBfLean/CLAUDE.md` for guidance on proofs. Use `/tmp/` to store temporary files. Do not clone any directories. Write your proof to the file in `~/proofs/BBfLean/Size22/` and do not remove the module docstring. After you finish writing the proof, make sure that there are no warnings, no lint messages, no info messages, no uses of `set_option`, and no rambling comments.
+* Launch an agent on this file to fill in the `sorry`. Give these additional instructions when launching the agent: First, read `~/proofs/BBfLean/AGENTS.md` for guidance on proofs. Use `/tmp/` to store temporary files. Do not clone any directories. Write your proof to the file in `~/proofs/BBfLean/Size22/` and do not remove the module docstring. After you finish writing the proof, make sure that there are no warnings, no lint messages, no info messages, no uses of `set_option`, and no rambling comments.
 * Repeat until 2 agents are launched. If an agent finishes, you should launch a new agent to maintain 2 agents.
 * When an agent finishes, you should verify the proof using `lake`. If the proof fails verification, DON'T fix the proof, and instead, launch a 2nd agent to rewrite the proof. If the proof still fails verification, give up on this file, and DON'T launch a 3rd agent.
 ```
@@ -80,7 +80,7 @@ Prompt that I used:
 ```
 Make sure the Lean environment is set up correctly, and that `~/proofs/BBfLean/Size21Summary.lean` compiles. Afterwards, you should repeat this process until every `sorry` in `~/proofs/BBfLean/Size22Halted/` is filled in:
 * Pick the highest-numbered file in `~/proofs/BBfLean/Size22Halted/` that contains a `sorry`.
-* Launch an agent on this file to fill in the `sorry`. Give these additional instructions when launching the agent: First, read `~/proofs/BBfLean/CLAUDE.md` for guidance on proofs. Use `/tmp/` to store temporary files. Do not use `execute fm 10000` or similar, because the proof needs to verify quickly. You may read higher-numbered files to see the proof structure. Do not clone any directories. Write your proof to the file in `~/proofs/BBfLean/Size22Halted/` and do not remove the module docstring. After you finish writing the proof, make sure that there are no warnings, no lint messages, no info messages, no uses of `set_option`, and no rambling comments.
+* Launch an agent on this file to fill in the `sorry`. Give these additional instructions when launching the agent: First, read `~/proofs/BBfLean/AGENTS.md` for guidance on proofs. Use `/tmp/` to store temporary files. Do not use `execute fm 10000` or similar, because the proof needs to verify quickly. You may read higher-numbered files to see the proof structure. Do not clone any directories. Write your proof to the file in `~/proofs/BBfLean/Size22Halted/` and do not remove the module docstring. After you finish writing the proof, make sure that there are no warnings, no lint messages, no info messages, no uses of `set_option`, and no rambling comments.
 * When an agent finishes, you should launch a new agent. Make sure to maintain 1 running agent.
 * When an agent finishes, you should verify the proof using `lake`. If the proof fails verification, DON'T fix the proof, and instead, launch a 2nd agent to rewrite the proof. If the proof still fails verification, give up on this file, and DON'T launch a 3rd agent.
 ```
@@ -89,7 +89,7 @@ Make sure the Lean environment is set up correctly, and that `~/proofs/BBfLean/S
 
 The files numbered from `Sz23_694_unofficial_1.lean` to `Sz23_694_unofficial_694.lean` were generated by <https://github.com/int-y1/BBFractran/blob/main/other/gen_lean.py>.
 
-603/694 were proven to be non-halting. The remaining 91/694 are holdouts (i.e. they use `sorryAx`). These holdouts have been reduced using 67 equivalences and 11 implications, resulting in 13 `sorry`s. Each `sorry` is documented in `CLAUDE_SZ23_13.md`. Overview of the `sorry`s:
+603/694 were proven to be non-halting. The remaining 91/694 are holdouts (i.e. they use `sorryAx`). These holdouts have been reduced using 67 equivalences and 11 implications, resulting in 13 `sorry`s. Each `sorry` is documented in `AGENTS_SZ23_13.md`. Overview of the `sorry`s:
 * 12 `sorry`s for Hydra-like Cryptids. 3 of them are in the wiki:
   * #17: [Fenrir](https://wiki.bbchallenge.org/wiki/Fractran#Fenrir). Size 22 Cryptid.
   * #47: If #47 is non-halting, then [Frankenstein's Monster](https://wiki.bbchallenge.org/wiki/Fractran#Frankenstein's_Monster) is non-halting (Frankenstein's Monster is #10 in the holdouts list).

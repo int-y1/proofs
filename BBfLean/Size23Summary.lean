@@ -699,7 +699,7 @@ import BBfLean.Size23.Sz23_694_unofficial_694 -- author: Claude Opus 4.8
 Summary of all proofs in `Size23`.
 This file provides extra confidence that the FMs are properly stated.
 
-This file has 13 remaining `sorry`s. See `CLAUDE_SZ23_13.md` for more details.
+This file has 13 remaining `sorry`s. See `AGENTS_SZ23_13.md` for more details.
 -/
 
 /- All Cryptids so far. -/
