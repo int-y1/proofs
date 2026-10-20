@@ -188,13 +188,13 @@ theorem iterate_eq : ∀ n,
     have hidx : ((dseq n : ℤ) % 2).toNat = dseq n % 2 := by omega
     simp only [hydra_iterate, hidx]
     by_cases h : dseq n % 2 = 0
-    · rw [if_pos h, if_pos h, h]
+    · rw [ite_eq_left h, ite_eq_left h, h]
       rw [show ([1, 2] : List ℤ).getD 0 0 = 1 from rfl,
           show ([2, -1] : List ℤ).getD 0 0 = 2 from rfl]
       rw [Prod.mk.injEq]
       exact ⟨by omega, by omega⟩
     · have h1 : dseq n % 2 = 1 := by omega
-      rw [if_neg h, if_neg h, h1]
+      rw [ite_eq_right h, ite_eq_right h, h1]
       rw [show ([1, 2] : List ℤ).getD 1 0 = 2 from rfl,
           show ([2, -1] : List ℤ).getD 1 0 = -1 from rfl]
       rw [Prod.mk.injEq]
@@ -208,16 +208,16 @@ theorem canon_round (n : ℕ) (h0 : wseq n ≥ 0) (h1 : wseq (n + 1) ≥ 0) :
   by_cases h : dseq n % 2 = 0
   · -- even: `dseq n = 2m`, counter `+2`
     have hd : dseq n = 2 * (dseq n / 2) := by omega
-    have hd1 : dseq (n + 1) = 3 * (dseq n / 2) + 1 := by rw [dseq_step, if_pos h]
+    have hd1 : dseq (n + 1) = 3 * (dseq n / 2) + 1 := by rw [dseq_step, ite_eq_left h]
     have hwt : (wseq (n + 1)).toNat + 1 = (wseq n).toNat + 3 := by
-      rw [wseq_step, if_pos h]; omega
+      rw [wseq_step, ite_eq_left h]; omega
     rw [hd1, hwt]
     nth_rewrite 1 [hd]
     exact macro_even (dseq n / 2) ((wseq n).toNat)
   · -- odd: `dseq n = 2m+1`, counter `-1`
     have hd : dseq n = 2 * (dseq n / 2) + 1 := by omega
-    have hd1 : dseq (n + 1) = 3 * (dseq n / 2) + 2 := by rw [dseq_step, if_neg h]
-    have hw1 : wseq (n + 1) = wseq n - 1 := by rw [wseq_step, if_neg h]
+    have hd1 : dseq (n + 1) = 3 * (dseq n / 2) + 2 := by rw [dseq_step, ite_eq_right h]
+    have hw1 : wseq (n + 1) = wseq n - 1 := by rw [wseq_step, ite_eq_right h]
     have hwt : (wseq (n + 1)).toNat + 1 = (wseq n).toNat := by rw [hw1]; omega
     rw [hd1, hwt]
     nth_rewrite 1 [hd]
@@ -266,15 +266,15 @@ theorem nonhalt_iff_hydra : ¬halts fm c₀ ↔ Hydra 3 2 [1, 2] [2, -1] (1, 2) 
         if dseq (m - 1) % 2 = 0 then wseq (m - 1) + 2 else wseq (m - 1) - 1 := by
       have hs := wseq_step (m - 1); rwa [hmeq] at hs
     have hpar : dseq (m - 1) % 2 ≠ 0 := by
-      intro hpar; rw [if_pos hpar] at hstep; omega
-    have hwm1z : wseq (m - 1) = 0 := by rw [if_neg hpar] at hstep; omega
+      intro hpar; rw [ite_eq_left hpar] at hstep; omega
+    have hwm1z : wseq (m - 1) = 0 := by rw [ite_eq_right hpar] at hstep; omega
     -- reach the canonical state at `m-1`, which is `(0,0,0, dseq(m-1), 1)`
     have hreach := reach_canon (m - 1) (fun k hk => hball k (by omega))
     rw [show (wseq (m - 1)).toNat + 1 = 1 from by rw [hwm1z]; rfl] at hreach
     -- one more odd macro reaches `(0,0,0, dseq m, 0)`, then `R5` drains it to a dead state
     have hd : dseq (m - 1) = 2 * (dseq (m - 1) / 2) + 1 := by omega
     have hdm : dseq m = 3 * (dseq (m - 1) / 2) + 2 := by
-      have hs := dseq_step (m - 1); rw [hmeq] at hs; rw [hs, if_neg hpar]
+      have hs := dseq_step (m - 1); rw [hmeq] at hs; rw [hs, ite_eq_right hpar]
     have hmac := macro_odd (dseq (m - 1) / 2) 0
     rw [Nat.zero_add, ← hd, ← hdm] at hmac
     have hdrain := ddrain (dseq m) 0 0

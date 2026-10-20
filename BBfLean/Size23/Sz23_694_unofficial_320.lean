@@ -167,19 +167,19 @@ def emb : ℕ × ℕ → Q := fun p ↦ ⟨0, 0, p.1, p.2, 0⟩
 def emb319 : ℕ × ℕ → Sz23_694_unofficial_319.Q := fun p ↦ ⟨0, 0, p.1, 0, p.2⟩
 
 theorem dstep0 (q C : ℕ) : dstep (4*q, C+1) = (5*q, C+1) := by
-  simp only [dstep]; rw [if_pos (by omega)]; congr 1
+  simp only [dstep]; rw [ite_eq_left (by omega)]; congr 1
   omega
 
 theorem dstep1 (q C : ℕ) : dstep (4*q+1, C+1) = (5*q+2, C+2) := by
-  simp only [dstep]; rw [if_neg (by omega), if_pos (by omega)]; congr 1
+  simp only [dstep]; rw [ite_eq_right (by omega), ite_eq_left (by omega)]; congr 1
   omega
 
 theorem dstep2 (q C : ℕ) : dstep (4*q+2, C+1) = (5*q+4, C+3) := by
-  simp only [dstep]; rw [if_neg (by omega), if_neg (by omega), if_pos (by omega)]; congr 1
+  simp only [dstep]; rw [ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_left (by omega)]; congr 1
   omega
 
 theorem dstep3 (q C : ℕ) : dstep (4*q+3, C+1) = (5*q+3, C) := by
-  simp only [dstep]; rw [if_neg (by omega), if_neg (by omega), if_neg (by omega)]; congr 1
+  simp only [dstep]; rw [ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega)]; congr 1
   omega
 
 theorem drive : ∀ p, ¬ Dead p → (emb p) [fm]⊢⁺ (emb (dstep p)) := by

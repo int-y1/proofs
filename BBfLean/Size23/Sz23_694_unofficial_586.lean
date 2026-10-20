@@ -173,12 +173,12 @@ def emb : ℕ × ℕ → Q := fun p ↦ ⟨p.1, 0, p.2 + 16, 0, 0⟩
 def emb30 : ℕ × ℕ → Sz23_694_unofficial_30.Q := fun p ↦ ⟨p.1, 0, 0, p.2 + 16, 0⟩
 
 theorem dstep_even (A j : ℕ) : dstep (A+1, 2*j) = (A, 7*j+49) := by
-  simp only [dstep]; rw [if_pos (by omega)]
+  simp only [dstep]; rw [ite_eq_left (by omega)]
   congr 1
   omega
 
 theorem dstep_odd (C j : ℕ) : dstep (C, 2*j+1) = (C+3, 7*j+14) := by
-  simp only [dstep]; rw [if_neg (by omega)]
+  simp only [dstep]; rw [ite_eq_right (by omega)]
   congr 1
   omega
 

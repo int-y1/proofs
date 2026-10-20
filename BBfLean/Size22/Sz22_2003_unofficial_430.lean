@@ -235,9 +235,9 @@ private theorem canonical_round (n : ℕ) (hbn : hydra_b (n + 2) ≥ 0)
     have hKpos : hydra_a (n + 2) / 2 ≥ 1 := by omega
     have he : hydra_a (n + 2) - 1 = 2 * (hydra_a (n + 2) / 2 - 1) + 1 := by omega
     have ha3 : hydra_a (n + 3) = 5 * (hydra_a (n + 2) / 2) + 2 := by
-      rw [hydra_a_step]; rw [if_pos hpar]
+      rw [hydra_a_step]; rw [ite_eq_left hpar]
     have hb3 : hydra_b (n + 3) = hydra_b (n + 2) - 1 := by
-      rw [hydra_b_step]; rw [if_pos hpar]
+      rw [hydra_b_step]; rw [ite_eq_left hpar]
     have hb3nat : (hydra_b (n + 3)).toNat = (hydra_b (n + 2)).toNat - 1 := by
       rw [hb3]; omega
     rw [he, ha3, hb3nat]
@@ -256,9 +256,9 @@ private theorem canonical_round (n : ℕ) (hbn : hydra_b (n + 2) ≥ 0)
     have hKpos : hydra_a (n + 2) / 2 ≥ 1 := by omega
     have he : hydra_a (n + 2) - 1 = 2 * (hydra_a (n + 2) / 2) := by omega
     have ha3 : hydra_a (n + 3) = 5 * (hydra_a (n + 2) / 2) := by
-      rw [hydra_a_step]; rw [if_neg hpar]
+      rw [hydra_a_step]; rw [ite_eq_right hpar]
     have hb3 : hydra_b (n + 3) = hydra_b (n + 2) + 2 := by
-      rw [hydra_b_step]; rw [if_neg hpar]
+      rw [hydra_b_step]; rw [ite_eq_right hpar]
     have hb3nat : (hydra_b (n + 3)).toNat = (hydra_b (n + 2)).toNat + 2 := by
       rw [hb3]; omega
     rw [he, ha3, hb3nat]
@@ -275,10 +275,10 @@ private theorem canonical_ne (n : ℕ) :
   have ha2 := hydra_a_ge_2 (n + 2) (by omega)
   by_cases hpar : hydra_a (n + 2) % 2 = 0
   · have ha3 : hydra_a (n + 3) = 5 * (hydra_a (n + 2) / 2) + 2 := by
-      rw [hydra_a_step]; rw [if_pos hpar]
+      rw [hydra_a_step]; rw [ite_eq_left hpar]
     intro h; simp only [Prod.mk.injEq] at h; omega
   · have ha3 : hydra_a (n + 3) = 5 * (hydra_a (n + 2) / 2) := by
-      rw [hydra_a_step]; rw [if_neg hpar]
+      rw [hydra_a_step]; rw [ite_eq_right hpar]
     intro h; simp only [Prod.mk.injEq] at h; omega
 
 private theorem reach_canonical (n : ℕ) (hb : ∀ k, k ≤ n + 2 → hydra_b k ≥ 0) :

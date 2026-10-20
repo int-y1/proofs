@@ -79,13 +79,13 @@ theorem discharge : ∀ c, ∀ a b, ⟨a + 1, b, c, 0, 0⟩ [fm]⊢* ⟨0, b + a
 theorem spiral_to_end : ⟨2, 2, 0, n, 2 * n + 1⟩ [fm]⊢* ⟨0, 6 * n + 7, 0, 3 * n + 5, 0⟩ := by
   have h1 : ⟨2, 2, 0, n, 2 * n + 1⟩ [fm]⊢* ⟨n + 2, 2 * n + 2, 0, 0, n + 1⟩ := by
     convert r2r1_pairs n (a := 1) (b := 2) (d := 0) (e := n + 1) using 2
-    all_goals (first | rfl | ring_nf)
+    all_goals ring_nf
   have h2 : ⟨n + 2, 2 * n + 2, 0, 0, n + 1⟩ [fm]⊢* ⟨1, 2 * n + 2, n + 1, 0, 0⟩ := by
     convert r2_drain (n + 1) (a := 1) (b := 2 * n + 2) (c := 0) using 2
-    all_goals (first | rfl | ring_nf)
+    all_goals ring_nf
   have h3 : ⟨1, 2 * n + 2, n + 1, 0, 0⟩ [fm]⊢* ⟨0, 6 * n + 7, 0, 3 * n + 5, 0⟩ := by
     convert discharge (n + 1) 0 (2 * n + 2) using 2
-    all_goals (first | rfl | ring_nf)
+    all_goals ring_nf
   exact stepStar_trans h1 (stepStar_trans h2 h3)
 
 theorem phase2 : ⟨0, 0, 0, n + 2, 2 * n + 1⟩ [fm]⊢⁺ ⟨0, 6 * n + 7, 0, 3 * n + 5, 0⟩ := by
@@ -96,7 +96,7 @@ theorem phase2 : ⟨0, 0, 0, n + 2, 2 * n + 1⟩ [fm]⊢⁺ ⟨0, 6 * n + 7, 0, 
 theorem main_trans : ⟨0, 2 * n + 1, 0, n + 2, 0⟩ [fm]⊢⁺ ⟨0, 6 * n + 7, 0, 3 * n + 5, 0⟩ := by
   have hb : ⟨0, 2 * n + 1, 0, n + 2, 0⟩ [fm]⊢* ⟨0, 0, 0, n + 2, 2 * n + 1⟩ := by
     convert b_to_e (2 * n + 1) (b := 0) (d := n + 2) (e := 0) using 2
-    all_goals (first | rfl | ring_nf)
+    all_goals ring_nf
   exact stepStar_stepPlus_stepPlus hb phase2
 
 theorem nonhalt : ¬halts fm c₀ := by
@@ -106,4 +106,4 @@ theorem nonhalt : ¬halts fm c₀ := by
     (fun n ↦ ⟨0, 2 * n + 1, 0, n + 2, 0⟩) 0
   intro n; refine ⟨3 * n + 3, ?_⟩
   convert main_trans using 2
-  all_goals (first | rfl | ring_nf)
+  all_goals ring_nf

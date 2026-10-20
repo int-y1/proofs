@@ -188,10 +188,10 @@ def emb : ℕ × ℕ → Q := fun p ↦ ⟨p.1, 0, p.2 + 12, 0, 0⟩
 def emb17 : ℕ × ℕ → Sz23_694_unofficial_17.Q := fun p ↦ ⟨p.1, 0, 0, p.2 + 12, 0⟩
 
 theorem dstep_even (A j : ℕ) : dstep (A+1, 2*j) = (A, 5*j+25) := by
-  simp only [dstep]; rw [if_pos (by omega)]; simp only [Prod.mk.injEq]; omega
+  simp only [dstep]; rw [ite_eq_left (by omega)]; simp only [Prod.mk.injEq]; omega
 
 theorem dstep_odd (a j : ℕ) : dstep (a, 2*j+1) = (a+2, 5*j+5) := by
-  simp only [dstep]; rw [if_neg (by omega)]; simp only [Prod.mk.injEq, true_and]; omega
+  simp only [dstep]; rw [ite_eq_right (by omega)]; simp only [Prod.mk.injEq, true_and]; omega
 
 theorem drive : ∀ p, ¬ Dead p → (emb p) [fm]⊢⁺ (emb (dstep p)) := by
   rintro ⟨a, X⟩ hD

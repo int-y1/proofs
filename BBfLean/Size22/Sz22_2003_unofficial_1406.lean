@@ -63,7 +63,7 @@ theorem interleave_even (m : ℕ) : ⟨2 * m, 2, 2 * m, 0, 3⟩ [fm]⊢*
   have h1 := round_chain m m 0 0 3
   have h2 := r2_drain m (a := 0) (B := 2) (d := 0) (E := 3 + 2 * m)
   rw [show (2 * m, 2, 2 * m, 0, 3) = (m + m, 2, 0 + 2 * m, 0, (3 : ℕ))
-    from by simp [Prod.mk.injEq]; ring_nf; try simp]
+    from by simp [Prod.mk.injEq]; ring_nf]
   apply stepStar_trans h1
   rw [show (m, 2, 0, 0 + m, 3 + 2 * m) = (0 + m, 2, 0, 0 + m, 3 + 2 * m)
     from by simp]
@@ -78,7 +78,7 @@ theorem interleave_odd (m : ℕ) : ⟨2 * m + 1, 2, 2 * m + 1, 0, 3⟩ [fm]⊢*
     from by simp [Prod.mk.injEq]; ring_nf; try simp]
   apply stepStar_trans h1
   rw [show (m + 1, 2, 1, 0 + m, 3 + 2 * m) = (m + 1, 2, 1, m, 2 * m + 3)
-    from by simp [Prod.mk.injEq]; ring_nf; try simp]
+    from by simp [Prod.mk.injEq]; ring_nf]
   step fm; step fm
   have h2 := r2_drain m (a := 0) (B := 3) (d := 0) (E := 2 * m + 5)
   rw [show (m, 3, 0, m, 2 * m + 5) = (0 + m, 3, 0, 0 + m, 2 * m + 5)

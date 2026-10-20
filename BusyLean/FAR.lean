@@ -29,9 +29,7 @@ def toList (l : ListBlank Sym) : List Sym := l.liftOn truncateList <| by
   suffices (List.replicate n (default : Sym)).dropWhile (· = default) = [] by rw [this]; rfl
   simp_rw [List.dropWhile_eq_nil_iff, decide_eq_true_eq]
   intro x h
-  rcases Set.mem_of_subset_of_mem (List.replicate_subset_singleton _ _) h
-  · rfl
-  · contradiction
+  exact (List.mem_replicate.1 h).2
 
 --theorem mk_truncateList_eq_mk (l : List Sym) :
 --    ListBlank.mk (truncateList l) = ListBlank.mk l := sorry

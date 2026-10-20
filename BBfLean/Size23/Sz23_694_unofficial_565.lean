@@ -104,7 +104,7 @@ theorem tailPhase : ∀ n A D,
     have h := ih k (by omega) (A+1) (D+2)
     have e : (⟨ 0, 0, 2*(A+1) + k + 3, (D+2) + k + 1,0⟩ : Q)
         = ⟨ 0, 0, 2*A + (k+2) + 3, D + (k+2) + 1,0⟩ := by
-      first | rfl | (simp only [Prod.mk.injEq, and_true, true_and]; omega)
+      simp only [Prod.mk.injEq, and_true, true_and]; omega
     rw [e] at h
     exact h
 
@@ -144,7 +144,7 @@ theorem tailEven (m : ℕ) :
   have e1 : (⟨ 0, (3*m+3)+1, 2, 0,0⟩:Q) = ⟨ 0, 3*m+4, 2, 0,0⟩ := by
     rfl
   have e2 : (⟨ 0, 0, 2*0+(3*m+3)+3, 0+(3*m+3)+1,0⟩:Q) = ⟨ 0, 0, 3*m+6, 3*m+4,0⟩ := by
-    first | rfl | (simp only [Prod.mk.injEq, and_true, true_and]; omega)
+    simp only [Prod.mk.injEq, and_true, true_and]; omega
   rw [e1, e2] at h; exact h
 
 /-- The `R1,R1,R3` loop tail landing on the next odd peak. -/
@@ -154,7 +154,7 @@ theorem tailOdd (m : ℕ) :
   have e1 : (⟨ 0, (3*m+3)+1, 2, 1,0⟩:Q) = ⟨ 0, 3*m+4, 2, 1,0⟩ := by
     rfl
   have e2 : (⟨ 0, 0, 2*0+(3*m+3)+3, 1+(3*m+3)+1,0⟩:Q) = ⟨ 0, 0, 3*m+6, 3*m+5,0⟩ := by
-    first | rfl | (simp only [Prod.mk.injEq, and_true, true_and]; omega)
+    simp only [Prod.mk.injEq, and_true, true_and]; omega
   rw [e1, e2] at h; exact h
 
 /-! ## Canonical→canonical macros (one per `(b mod 2, s)` class) -/
@@ -168,7 +168,7 @@ theorem macroEvenS1 (m : ℕ) :
     simp only [Prod.mk.injEq, and_true, true_and]; omega]
   apply stepStar_trans (roundsB (m+1) 0 0 1)
   rw [show (⟨ 1, 0+3*(m+1), 0, 0,0⟩:Q) = ⟨ 1, 3*m+3, 0, 0,0⟩ from by
-    first | rfl | (simp only [Prod.mk.injEq, and_true, true_and]; omega)]
+    simp only [Prod.mk.injEq, and_true, true_and]; omega]
   apply stepStar_trans (step_stepStar
     (show (⟨1,3*m+3,0,0,0⟩:Q) [fm]⊢ ⟨0,3*m+4,0,0,1⟩ from by simp [fm]))
   apply stepStar_trans (step_stepStar
@@ -184,7 +184,7 @@ theorem macroEvenS2 (m : ℕ) :
     simp only [Prod.mk.injEq, and_true, true_and]; omega]
   apply stepStar_trans (roundsB (m+1) 0 0 2)
   rw [show (⟨ 2, 0+3*(m+1), 0, 0,0⟩:Q) = ⟨ 2, 3*m+3, 0, 0,0⟩ from by
-    first | rfl | (simp only [Prod.mk.injEq, and_true, true_and]; omega)]
+    simp only [Prod.mk.injEq, and_true, true_and]; omega]
   apply stepStar_trans (step_stepStar
     (show (⟨2,3*m+3,0,0,0⟩:Q) [fm]⊢ ⟨1,3*m+4,0,0,1⟩ from by simp [fm]))
   apply stepStar_trans (step_stepStar
@@ -205,7 +205,7 @@ theorem macroOddS1 (m : ℕ) :
     simp only [Prod.mk.injEq, and_true, true_and]; omega]
   apply stepStar_trans (roundsB (m+1) 0 1 2)
   rw [show (⟨ 2, 0+3*(m+1), 0, 1,0⟩:Q) = ⟨ 2, 3*m+3, 0, 1,0⟩ from by
-    first | rfl | (simp only [Prod.mk.injEq, and_true, true_and]; omega)]
+    simp only [Prod.mk.injEq, and_true, true_and]; omega]
   apply stepStar_trans (step_stepStar
     (show (⟨2,3*m+3,0,1,0⟩:Q) [fm]⊢ ⟨1,3*m+4,0,1,1⟩ from by simp [fm]))
   apply stepStar_trans (step_stepStar
@@ -226,7 +226,7 @@ theorem macroOddS2 (m : ℕ) :
     simp only [Prod.mk.injEq, and_true, true_and]; omega]
   apply stepStar_trans (roundsB (m+1) 0 1 3)
   rw [show (⟨ 3, 0+3*(m+1), 0, 1,0⟩:Q) = ⟨ 3, 3*m+3, 0, 1,0⟩ from by
-    first | rfl | (simp only [Prod.mk.injEq, and_true, true_and]; omega)]
+    simp only [Prod.mk.injEq, and_true, true_and]; omega]
   apply stepStar_trans (step_stepStar
     (show (⟨3,3*m+3,0,1,0⟩:Q) [fm]⊢ ⟨2,3*m+4,0,1,1⟩ from by simp [fm]))
   apply stepStar_trans (step_stepStar

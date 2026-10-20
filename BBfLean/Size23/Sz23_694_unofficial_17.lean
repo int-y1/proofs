@@ -286,9 +286,9 @@ private theorem canonical_round (n : ℕ) (hbn : hydra_b (n + 2) ≥ 0)
     have hKpos : hydra_a (n + 2) / 2 ≥ 1 := by omega
     have he : hydra_a (n + 2) - 1 = 2 * (hydra_a (n + 2) / 2 - 1) + 1 := by omega
     have ha3 : hydra_a (n + 3) = 5 * (hydra_a (n + 2) / 2) + 2 := by
-      rw [hydra_a_step]; rw [if_pos hpar]
+      rw [hydra_a_step]; rw [ite_eq_left hpar]
     have hb3 : hydra_b (n + 3) = hydra_b (n + 2) - 1 := by
-      rw [hydra_b_step]; rw [if_pos hpar]
+      rw [hydra_b_step]; rw [ite_eq_left hpar]
     have hb3nat : (hydra_b (n + 3)).toNat = (hydra_b (n + 2)).toNat - 1 := by
       rw [hb3]; omega
     have hbn2pos : (hydra_b (n + 2)).toNat ≥ 1 := by rw [hb3] at hbn1; omega
@@ -300,9 +300,9 @@ private theorem canonical_round (n : ℕ) (hbn : hydra_b (n + 2) ≥ 0)
     have hKpos : hydra_a (n + 2) / 2 ≥ 1 := by omega
     have he : hydra_a (n + 2) - 1 = 2 * (hydra_a (n + 2) / 2) := by omega
     have ha3 : hydra_a (n + 3) = 5 * (hydra_a (n + 2) / 2) := by
-      rw [hydra_a_step]; rw [if_neg hpar]
+      rw [hydra_a_step]; rw [ite_eq_right hpar]
     have hb3 : hydra_b (n + 3) = hydra_b (n + 2) + 2 := by
-      rw [hydra_b_step]; rw [if_neg hpar]
+      rw [hydra_b_step]; rw [ite_eq_right hpar]
     have hb3nat : (hydra_b (n + 3)).toNat = (hydra_b (n + 2)).toNat + 2 := by
       rw [hb3]; omega
     rw [he, ha3, hb3nat]
@@ -316,10 +316,10 @@ private theorem canonical_ne (n : ℕ) :
   have ha2 := hydra_a_ge_2 (n + 2) (by omega)
   by_cases hpar : hydra_a (n + 2) % 2 = 0
   · have ha3 : hydra_a (n + 3) = 5 * (hydra_a (n + 2) / 2) + 2 := by
-      rw [hydra_a_step]; rw [if_pos hpar]
+      rw [hydra_a_step]; rw [ite_eq_left hpar]
     intro h; simp only [Prod.mk.injEq] at h; omega
   · have ha3 : hydra_a (n + 3) = 5 * (hydra_a (n + 2) / 2) := by
-      rw [hydra_a_step]; rw [if_neg hpar]
+      rw [hydra_a_step]; rw [ite_eq_right hpar]
     intro h; simp only [Prod.mk.injEq] at h; omega
 
 -- Reach canonical state n from (2,0,0,0,1) given all hydra_b up to n+2 are ≥ 0
@@ -421,12 +421,12 @@ theorem iterate_eq : ∀ n,
     have hidx : ((fen.hydra_a n : ℤ) % 2).toNat = fen.hydra_a n % 2 := by omega
     simp only [hydra_iterate, hidx]
     by_cases h : fen.hydra_a n % 2 = 0
-    · rw [if_pos h, if_pos h, h,
+    · rw [ite_eq_left h, ite_eq_left h, h,
           show ([2, 0] : List ℤ).getD 0 0 = 2 from rfl,
           show ([-1, 2] : List ℤ).getD 0 0 = -1 from rfl, Prod.mk.injEq]
       exact ⟨by omega, by omega⟩
     · have h1 : fen.hydra_a n % 2 = 1 := by omega
-      rw [if_neg h, if_neg h, h1,
+      rw [ite_eq_right h, ite_eq_right h, h1,
           show ([2, 0] : List ℤ).getD 1 0 = 0 from rfl,
           show ([-1, 2] : List ℤ).getD 1 0 = 2 from rfl, Prod.mk.injEq]
       exact ⟨by omega, by omega⟩

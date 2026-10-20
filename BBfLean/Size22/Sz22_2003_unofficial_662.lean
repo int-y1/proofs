@@ -72,18 +72,18 @@ theorem even_trans (m : ℕ) :
   have h1 : ⟨0, 0, 0, 2 * m, 4 * m ^ 2 + 4 * m + 2, 2 * m + 1⟩ [fm]⊢*
       ⟨0, 2 * m, 0, 0, 4 * m ^ 2 + 4 * m + 2, 2 * m + 1⟩ := by
     convert d_to_b (4 * m ^ 2 + 4 * m + 2) (2 * m + 1) (2 * m) 0 0 using 6
-    all_goals (first | rfl | ring_nf)
+    all_goals ring_nf
   have h2 : ⟨0, 2 * m, 0, 0, 4 * m ^ 2 + 4 * m + 2, 2 * m + 1⟩ [fm]⊢*
       ⟨2, 2 * m, 0, 1, 4 * m ^ 2 + 4 * m + 1, 2 * m⟩ := by
     convert r5r1r3 (2 * m) (4 * m ^ 2 + 4 * m + 1) using 6
   have h3 : ⟨2, 2 * m, 0, 1, 4 * m ^ 2 + 4 * m + 1, 2 * m⟩ [fm]⊢*
       ⟨2, 0, m, 1 + 2 * m, 4 * m ^ 2 + 4 * m + 1, m⟩ := by
     convert r1r1r3_chain (4 * m ^ 2 + 4 * m + 1) m 0 0 1 m using 6
-    all_goals (first | rfl | ring_nf)
+    all_goals ring_nf
   have h4 : ⟨2, 0, m, 1 + 2 * m, 4 * m ^ 2 + 4 * m + 1, m⟩ [fm]⊢*
       ⟨2, 0, 0, 1 + 2 * m, 4 * m ^ 2 + 8 * m + 1, 2 * m⟩ := by
     convert r2r2r3_chain m 0 (1 + 2 * m) (4 * m ^ 2 + 4 * m + 1) 0 using 6
-    all_goals (first | rfl | ring_nf)
+    all_goals ring_nf
   have h5 : ⟨2, 0, 0, 1 + 2 * m, 4 * m ^ 2 + 8 * m + 1, 2 * m⟩ [fm]⊢⁺
       ⟨0, 0, 0, 1 + 2 * m, 4 * m ^ 2 + 8 * m + 5, 2 * m + 2⟩ := by
     convert r2r2_finish (1 + 2 * m) (4 * m ^ 2 + 8 * m + 1) (2 * m) using 6
@@ -98,14 +98,14 @@ theorem odd_trans (m : ℕ) :
   have h1 : ⟨0, 0, 0, 2 * m + 1, 4 * m ^ 2 + 8 * m + 5, 2 * m + 2⟩ [fm]⊢*
       ⟨0, 2 * m + 1, 0, 0, 4 * m ^ 2 + 8 * m + 5, 2 * m + 2⟩ := by
     convert d_to_b (4 * m ^ 2 + 8 * m + 5) (2 * m + 2) (2 * m + 1) 0 0 using 6
-    all_goals (first | rfl | ring_nf)
+    all_goals ring_nf
   have h2 : ⟨0, 2 * m + 1, 0, 0, 4 * m ^ 2 + 8 * m + 5, 2 * m + 2⟩ [fm]⊢*
       ⟨2, 2 * m + 1, 0, 1, 4 * m ^ 2 + 8 * m + 4, 2 * m + 1⟩ := by
     convert r5r1r3 (2 * m + 1) (4 * m ^ 2 + 8 * m + 4) using 6
   have h3 : ⟨2, 2 * m + 1, 0, 1, 4 * m ^ 2 + 8 * m + 4, 2 * m + 1⟩ [fm]⊢*
       ⟨2, 1, m, 1 + 2 * m, 4 * m ^ 2 + 8 * m + 4, m + 1⟩ := by
     convert r1r1r3_chain (4 * m ^ 2 + 8 * m + 4) m 1 0 1 (m + 1) using 6
-    all_goals (first | rfl | ring_nf)
+    all_goals ring_nf
   have h4 : ⟨2, 1, m, 1 + 2 * m, 4 * m ^ 2 + 8 * m + 4, m + 1⟩ [fm]⊢*
       ⟨2, 0, m, 2 + 2 * m, 4 * m ^ 2 + 8 * m + 6, m + 1⟩ := by
     rw [show 1 + 2 * m = (2 * m) + 1 from by ring]
@@ -116,11 +116,11 @@ theorem odd_trans (m : ℕ) :
   have h5 : ⟨2, 0, m, 2 + 2 * m, 4 * m ^ 2 + 8 * m + 6, m + 1⟩ [fm]⊢*
       ⟨2, 0, 0, 2 + 2 * m, 4 * m ^ 2 + 12 * m + 6, 1 + 2 * m⟩ := by
     convert r2r2r3_chain m 0 (2 + 2 * m) (4 * m ^ 2 + 8 * m + 6) 1 using 6
-    all_goals (first | rfl | ring_nf)
+    all_goals ring_nf
   have h6 : ⟨2, 0, 0, 2 + 2 * m, 4 * m ^ 2 + 12 * m + 6, 1 + 2 * m⟩ [fm]⊢⁺
       ⟨0, 0, 0, 2 + 2 * m, 4 * m ^ 2 + 12 * m + 10, 3 + 2 * m⟩ := by
     convert r2r2_finish (2 + 2 * m) (4 * m ^ 2 + 12 * m + 6) (1 + 2 * m) using 6
-    all_goals (first | rfl | ring_nf)
+    all_goals ring_nf
   exact stepStar_stepPlus_stepPlus
     (stepStar_trans h1 (stepStar_trans h2 (stepStar_trans h3 (stepStar_trans h4 h5))))
     (stepPlus_stepStar_stepPlus h6 (by ring_nf; finish))

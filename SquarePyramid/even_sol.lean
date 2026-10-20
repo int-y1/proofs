@@ -1,7 +1,7 @@
 import Mathlib.Algebra.Order.Ring.Basic
 import Mathlib.Data.Int.Lemmas
-import Mathlib.Data.Int.SuccPred
 import Mathlib.NumberTheory.PythagoreanTriples
+import Mathlib.Order.SuccPred.Int
 import Mathlib.Tactic.Cases
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.ModCases

@@ -3,6 +3,7 @@ open Lake DSL
 
 package «proofs» {
   -- add any package configuration options here
+  allowNonModules := true
 }
 
 require mathlib from git

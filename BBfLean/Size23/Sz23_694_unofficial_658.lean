@@ -148,17 +148,17 @@ def emb : ℕ × ℕ → Q := fun p ↦ ⟨p.2, 0, 0, p.1, 0⟩
 def emb47 : ℕ × ℕ → Sz23_694_unofficial_47.Q := fun p ↦ ⟨0, 0, 0, p.1, p.2⟩
 
 theorem dstep0 (q C : ℕ) : dstep (3*q, C+1) = (5*q+1, C+2) := by
-  simp only [dstep]; rw [if_pos (by omega)]
+  simp only [dstep]; rw [ite_eq_left (by omega)]
   congr 1
   omega
 
 theorem dstep1 (q C : ℕ) : dstep (3*q+1, C+1) = (5*q+3, C+4) := by
-  simp only [dstep]; rw [if_neg (by omega), if_pos (by omega)]
+  simp only [dstep]; rw [ite_eq_right (by omega), ite_eq_left (by omega)]
   congr 1
   omega
 
 theorem dstep2 (q C : ℕ) : dstep (3*q+2, C+1) = (5*q+4, C) := by
-  simp only [dstep]; rw [if_neg (by omega), if_neg (by omega)]
+  simp only [dstep]; rw [ite_eq_right (by omega), ite_eq_right (by omega)]
   congr 1
   omega
 

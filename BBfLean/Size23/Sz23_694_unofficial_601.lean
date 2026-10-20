@@ -283,16 +283,16 @@ theorem M_eq (d e : ℕ) : M (d+1, e) =
 
 /-- `M` on the small regime agrees with `macroSmall`. -/
 theorem M_small (D s : ℕ) : M (D+1, 2*D+s) = (2*s+2, 3*D+2*s+1) := by
-  rw [M_eq, if_pos (by omega)]; simp only [Prod.mk.injEq]; omega
+  rw [M_eq, ite_eq_left (by omega)]; simp only [Prod.mk.injEq]; omega
 
 /-- `M` on the even/large regime agrees with `macroEven`. -/
 theorem M_evenLarge (m t : ℕ) : M (m+t+2, 2*m) = (t+3, 3*m+1) := by
-  rw [show m+t+2 = (m+t+1)+1 from by omega, M_eq, if_neg (by omega), if_pos (by omega)]
+  rw [show m+t+2 = (m+t+1)+1 from by omega, M_eq, ite_eq_right (by omega), ite_eq_left (by omega)]
   simp only [Prod.mk.injEq]; omega
 
 /-- `M` on the odd/large regime agrees with `macroOdd`. -/
 theorem M_oddLarge (m t : ℕ) : M (m+t+2, 2*m+1) = (t, 3*m+2) := by
-  rw [show m+t+2 = (m+t+1)+1 from by omega, M_eq, if_neg (by omega), if_neg (by omega)]
+  rw [show m+t+2 = (m+t+1)+1 from by omega, M_eq, ite_eq_right (by omega), ite_eq_right (by omega)]
   simp only [Prod.mk.injEq]; omega
 
 /-- The counter dies on exactly one line: `2d = e+3` (which forces `e` odd). -/
