@@ -10,6 +10,8 @@ lake build BusyLean.BusyLean
 lake build SquarePyramid.SquarePyramid
 ```
 
+Add `LEAN_NUM_THREADS=8` if some files are using too much RAM.
+
 ## tao_analysis_i
 
 This is my attempt at formalizing Terence Tao's Analysis I.

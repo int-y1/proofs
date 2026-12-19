@@ -4,3 +4,4 @@
 *.olean
 
 *.pdf
+ai/tmp/*

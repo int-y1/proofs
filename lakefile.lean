@@ -31,3 +31,8 @@ lean_lib BusyLean {
 lean_lib BBfLean {
   -- add any library configuration options here
 }
+
+@[default_target]
+lean_lib AI {
+  -- add any library configuration options here
+}
