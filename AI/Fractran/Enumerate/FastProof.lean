@@ -34,7 +34,8 @@ lemma testBit_bit_succ (bb : Bool) (a i : ℕ) :
     (Nat.bit bb a).testBit (i + 1) = a.testBit i := by
   have hshift : (Nat.bit bb a) >>> 1 = a := by
     rw [bit_eq, Nat.shiftRight_eq_div_pow]
-    cases bb <;> simp <;> omega
+    cases bb <;> simp
+    all_goals omega
   have h := Nat.testBit_shiftRight (x := Nat.bit bb a) (i := 1) (j := i)
   rw [hshift] at h
   rw [show i + 1 = 1 + i by omega]
@@ -124,7 +125,7 @@ lemma testBit_add_two_pow_of_false {a k i : ℕ} (hk : a.testBit k = false) :
   by_cases hi : i = k
   · subst hi
     simp [hk]
-  · rw [if_neg hi, decide_eq_false (show ¬(k = i) from fun h => hi h.symm)]
+  · rw [ite_eq_right hi, decide_eq_false (show ¬(k = i) from fun h => hi h.symm)]
     simp
 
 lemma lt_two_pow_of_testBit_false {x m : ℕ}
@@ -235,12 +236,12 @@ lemma testBit_foldl_zipIdx_mask {p : ℤ → Prop} [DecidablePred p] :
     have hacc1 : Nat.testBit (if k ≠ 0 ∧ p a then acc + (1 <<< k) else acc) i =
         (Nat.testBit acc i || (decide (k ≠ 0 ∧ p a) && decide (i = k))) := by
       by_cases hcond : k ≠ 0 ∧ p a
-      · rw [if_pos hcond, hpow, testBit_add_two_pow_of_false hacc0]
+      · rw [ite_eq_left hcond, hpow, testBit_add_two_pow_of_false hacc0]
         by_cases hik : i = k
         · subst hik
           simp [hcond]
         · simp [hik, hcond]
-      · rw [if_neg hcond]
+      · rw [ite_eq_right hcond]
         by_cases hik : i = k
         · subst hik
           simp [hcond, hacc0]
@@ -249,12 +250,12 @@ lemma testBit_foldl_zipIdx_mask {p : ℤ → Prop} [DecidablePred p] :
         (if k ≠ 0 ∧ p a then acc + (1 <<< k) else acc) (k + 1 + t) = false := by
       intro t
       by_cases hcond : k ≠ 0 ∧ p a
-      · rw [if_pos hcond, hpow, testBit_add_two_pow_of_false hacc0]
-        rw [if_neg (by omega : ¬(k + 1 + t = k))]
+      · rw [ite_eq_left hcond, hpow, testBit_add_two_pow_of_false hacc0]
+        rw [ite_eq_right (by omega : ¬(k + 1 + t = k))]
         have := hinv (t + 1)
         have heq : k + (t + 1) = k + 1 + t := by ring
         rwa [heq] at this
-      · rw [if_neg hcond]
+      · rw [ite_eq_right hcond]
         have := hinv (t + 1)
         have heq : k + (t + 1) = k + 1 + t := by ring
         rwa [heq] at this
@@ -268,7 +269,7 @@ lemma testBit_foldl_zipIdx_mask {p : ℤ → Prop} [DecidablePred p] :
       rw [decide_eq_false (show ¬(k + 1 ≤ k ∧ k < k + 1 + l.length ∧
           p (l.getD (k - (k + 1)) 0) ∧ k ≠ 0) by
         rintro ⟨h1, -, -, -⟩; omega)]
-      simp only [Nat.sub_self, List.getD_cons_zero, Nat.sub_zero, Bool.or_false,
+      simp only [Nat.sub_self, List.getD_cons_zero, Bool.or_false,
         decide_true, Bool.and_true]
       apply decide_eq_decide.mpr
       constructor
@@ -277,7 +278,7 @@ lemma testBit_foldl_zipIdx_mask {p : ℤ → Prop} [DecidablePred p] :
       · rintro ⟨-, -, hpa, hk0⟩
         exact ⟨hk0, hpa⟩
     · rw [decide_eq_false hik]
-      simp only [Bool.and_false, Bool.or_false]
+      simp only [Bool.and_false]
       apply decide_eq_decide.mpr
       by_cases hki : k < i
       · have hget : (a :: l).getD (i - k) 0 = l.getD (i - (k + 1)) 0 := by
@@ -381,7 +382,7 @@ lemma testBit_posMaskOfMatF {c : ℕ} (mat : List (Fin (c + 1) → ℤ))
       cases a <;> cases b <;> cases c <;> cases d <;> rfl
   unfold posMaskOfMatF
   rw [key]
-  simp [zero_testBit]
+  simp
 
 lemma testBit_negMaskOfMatF {c : ℕ} (mat : List (Fin (c + 1) → ℤ))
     (j : Fin (c + 1)) :
@@ -409,7 +410,7 @@ lemma testBit_negMaskOfMatF {c : ℕ} (mat : List (Fin (c + 1) → ℤ))
       cases a <;> cases b <;> cases c <;> cases d <;> rfl
   unfold negMaskOfMatF
   rw [key]
-  simp [zero_testBit]
+  simp
 
 lemma posMaskOfMatF_lt {c : ℕ} (mat : List (Fin (c + 1) → ℤ)) :
     posMaskOfMatF mat < 2 ^ (c + 1) := by
@@ -500,7 +501,7 @@ lemma needCount_eq_add {c : ℕ} (mat : List (Fin (c + 1) → ℤ)) :
   rw [hfun, countP_or_of_disjoint]
   intro j _ hboth
   obtain ⟨h1, h2⟩ := hboth
-  simp only [Bool.and_eq_true, negOnlyB, posOnlyB, Bool.not_eq_true] at h1 h2
+  simp only [Bool.and_eq_true, negOnlyB, posOnlyB] at h1 h2
   obtain ⟨-, -, h1c⟩ := h1
   obtain ⟨-, h2c, -⟩ := h2
   rw [h2c] at h1c
@@ -639,8 +640,8 @@ lemma countP_finRange_eq_singleton {c : ℕ} : ∀ a : Fin (c + 1),
       rw [h0]
     · have hneg : ¬((0 : Fin (c + 2)) = Fin.succ a') :=
         fun h => (Fin.succ_ne_zero a') h.symm
-      simp only [List.countP_cons, hneg, ↓reduceIte, zero_add,
-        add_zero, List.countP_map]
+      simp only [List.countP_cons, hneg, 
+        List.countP_map]
       have hcong : ((fun j => decide (j = Fin.succ a')) ∘ Fin.succ) =
           (fun j => decide (j = a')) := by
         funext j
@@ -675,16 +676,13 @@ lemma sum_map_ge_add_of_mem_ne {α : Type*} {f : α → ℕ} {l : List α}
       · have hle : f b ≤ (l.map f).sum :=
           List.single_le_sum (fun y _ => Nat.zero_le y) _
             (List.mem_map_of_mem hb')
-        try simp only [List.map_cons, List.sum_cons]
         omega
     · rcases List.mem_cons.mp hb with rfl | hb'
       · have hle : f a ≤ (l.map f).sum :=
           List.single_le_sum (fun y _ => Nat.zero_le y) _
             (List.mem_map_of_mem ha')
-        try simp only [List.map_cons, List.sum_cons]
         omega
       · have := ih ha' hb'
-        try simp only [List.map_cons, List.sum_cons]
         omega
 
 lemma two_le_length_of_mem_ne {α : Type*} {l : List α} {a b : α}
@@ -697,14 +695,11 @@ lemma two_le_length_of_mem_ne {α : Type*} {l : List α} {a b : α}
     · rcases List.mem_cons.mp hb with rfl | hb'
       · exact absurd rfl hne
       · have : 0 < l.length := List.length_pos_of_mem hb'
-        try simp only [List.length_cons]
         omega
     · rcases List.mem_cons.mp hb with rfl | hb'
       · have : 0 < l.length := List.length_pos_of_mem ha'
-        try simp only [List.length_cons]
         omega
       · have := ih ha' hb'
-        try simp only [List.length_cons]
         omega
 
 /-- Weighted counting for the `hx2 ∧ needNeg = 0 ∧ needPos > 0` case:
@@ -716,8 +711,8 @@ lemma needCount_add_one_le_totalL1 {c : ℕ}
     (hcomp : CompleteMat (pre ++ suffix))
     (hneedNeg0 : needNegCount pre = 0)
     {rstar : Fin (c + 1) → ℤ} (hrstar : rstar ∈ suffix)
-    {s1 : Fin (c + 1)} (hs1ne : s1 ≠ 0) (hs1pos : 0 < rstar s1)
-    (hs1negonly : negOnlyB pre s1 = true)
+    {s1 : Fin (c + 1)} (_hs1ne : s1 ≠ 0) (_hs1pos : 0 < rstar s1)
+    (_hs1negonly : negOnlyB pre s1 = true)
     {s2 : Fin (c + 1)} (hs2neg : rstar s2 < 0) :
     needCount pre + 1 ≤ totalL1 suffix := by
   have hcol : ∀ j : Fin (c + 1),
@@ -824,9 +819,9 @@ lemma neededFast_le_of_complete_append {c : ℕ} (hc : c + 1 ≤ 16)
   have hneed : needCount pre ≤ totalL1 suffix :=
     needCount_le_totalL1_of_complete hcomp
   by_cases hx2pre : hasX2B pre = true
-  · rw [if_pos hx2pre]
+  · rw [ite_eq_left hx2pre]
     by_cases hNN : 0 < needNegCount pre
-    · rw [if_pos hNN]
+    · rw [ite_eq_left hNN]
       have hpos' : 0 < (List.finRange (c + 1)).countP
           (fun j => decide (j ≠ 0) && posOnlyB pre j) := hNN
       obtain ⟨j, -, hj⟩ := exists_of_countP_pos hpos'
@@ -837,9 +832,9 @@ lemma neededFast_le_of_complete_append {c : ℕ} (hc : c + 1 ≤ 16)
       obtain ⟨r, hr, -⟩ := exists_suffix_neg_of_posOnly hcomp hj0 hposonly
       have hlen : 1 ≤ suffix.length := List.length_pos_of_mem hr
       omega
-    · rw [if_neg hNN]
+    · rw [ite_eq_right hNN]
       by_cases hNP : 0 < needPosCount pre
-      · rw [if_pos hNP]
+      · rw [ite_eq_left hNP]
         have hpos' : 0 < (List.finRange (c + 1)).countP
             (fun j => decide (j ≠ 0) && negOnlyB pre j) := hNP
         obtain ⟨s1, -, hs1⟩ := exists_of_countP_pos hpos'
@@ -855,9 +850,9 @@ lemma neededFast_le_of_complete_append {c : ℕ} (hc : c + 1 ≤ 16)
           hs1ne hrstarpos hs1negonly hs2neg
         have hlen : 1 ≤ suffix.length := List.length_pos_of_mem hrstar
         omega
-      · rw [if_neg hNP]
+      · rw [ite_eq_right hNP]
         omega
-  · rw [if_neg hx2pre]
+  · rw [ite_eq_right hx2pre]
     obtain ⟨rx, hrfull, hrx0, hrxodd⟩ := hx2
     have hrxpre : rx ∉ pre := fun h =>
       hx2pre (hasX2B_eq_true_iff.mpr ⟨rx, h, hrx0, hrxodd⟩)
@@ -895,7 +890,7 @@ lemma neededFast_le_of_complete_append {c : ℕ} (hc : c + 1 ≤ 16)
           (List.single_le_sum (fun x _ => Nat.zero_le x) _
             (List.mem_map_of_mem hr))
     by_cases hNN : 0 < needNegCount pre
-    · rw [if_pos hNN]
+    · rw [ite_eq_left hNN]
       have hpos' : 0 < (List.finRange (c + 1)).countP
           (fun j => decide (j ≠ 0) && posOnlyB pre j) := hNN
       obtain ⟨s, -, hs⟩ := exists_of_countP_pos hpos'
@@ -913,7 +908,7 @@ lemma neededFast_le_of_complete_append {c : ℕ} (hc : c + 1 ≤ 16)
       have hlen : 2 ≤ suffix.length :=
         two_le_length_of_mem_ne hrn hrxsuf hne
       omega
-    · rw [if_neg hNN]
+    · rw [ite_eq_right hNN]
       have hlen : 1 ≤ suffix.length := List.length_pos_of_mem hrxsuf
       omega
 
@@ -979,9 +974,9 @@ lemma stepIdxList_ofFn {m : ℕ} :
     by_cases happ : applicableRow s r = true
     · have happ' : ∀ j, 0 ≤ (s j : ℤ) + r j :=
         applicableRow_eq_true_iff.mp happ
-      simp only [List.map_cons, stepIdxList, stepIdx, happ, happ',
+      simp only [List.map_cons, stepIdxList, stepIdx, happ, 
         applList_ofFn, applyList_ofFn]
-      simp [happ']
+      simp
     · have happ' : ¬∀ j, 0 ≤ (s j : ℤ) + r j := by
         intro hh
         rw [applicableRow_eq_true_iff.mpr hh] at happ
@@ -1121,7 +1116,7 @@ lemma affineCertOKList_ofFn {c : ℕ} {mat : List (Fin (c + 1) → ℤ)}
     B ≠ [] ∧ (∀ i ∈ B, i < mat.length) ∧
       (∀ j, 0 ≤ sumRows mat B j) ∧
       BlockOK mat (sumRows mat B) (fun j => (s0 j : ℤ)) B := by
-  simp only [affineCertOKList, Bool.and_eq_true, decide_eq_true_eq] at h
+  simp only [affineCertOKList, Bool.and_eq_true] at h
   have hBne : B ≠ [] := by
     have h0 := h.1.1.1
     simpa using h0
@@ -1181,11 +1176,9 @@ lemma affineCertOKList_of_findAffineAuxList {c : ℕ}
           Option.some.injEq] at h
         rw [← h]
         exact hcert
-      · simp only [findAffineAuxList, heq, hcert, ↓reduceIte, Bool.false_eq_true,
-          reduceCtorEq] at h
+      · simp only [findAffineAuxList, heq, hcert, ↓reduceIte, Bool.false_eq_true] at h
         exact ih (L + 1) h
-    · simp only [findAffineAuxList, heq, ↓reduceIte, Bool.false_eq_true,
-        reduceCtorEq] at h
+    · simp only [findAffineAuxList, heq, ↓reduceIte, Bool.false_eq_true] at h
       exact ih (L + 1) h
 
 lemma affineCertOKList_of_findAffineList {c : ℕ}
@@ -1211,7 +1204,7 @@ lemma runSearchList_halt_sound {c : ℕ} {mat : List (Fin (c + 1) → ℤ)}
     · have hstepL : stepIdxList (mat.map List.ofFn) (List.ofFn s) 0 = none := by
         rw [stepIdxList_ofFn, hstep]
         rfl
-      rw [if_pos hstepL] at h
+      rw [ite_eq_left hstepL] at h
       injection h with hn
       have hmat : matStep mat s = none := by
         have h2 := stepIdx_snd mat s 0
@@ -1221,7 +1214,7 @@ lemma runSearchList_halt_sound {c : ℕ} {mat : List (Fin (c + 1) → ℤ)}
     · have hstepL : ¬stepIdxList (mat.map List.ofFn) (List.ofFn s) 0 = none := by
         rw [stepIdxList_ofFn]
         exact fun hh => hstep (Option.map_eq_none_iff.mp hh)
-      rw [if_neg hstepL] at h
+      rw [ite_eq_right hstepL] at h
       exact absurd h (by simp)
   | succ fuel ih =>
     intro s hist a steps n seq ha hsteps h
@@ -1414,7 +1407,7 @@ lemma initList_ofFn {c : ℕ} {mat : List (Fin (c + 1) → ℤ)} (hmat : mat ≠
           apply hj
           have := congrArg Fin.val hbad
           simpa using this
-        simp [initList, matInit, hj, hjne, List.length_ofFn]
+        simp [initList, matInit, List.length_ofFn]
 
 lemma halt_of_decideListNoDen1 {c : ℕ} {mat : List (Fin (c + 1) → ℤ)}
     {fuel n : ℕ} (h : decideListNoDen1 fuel (mat.map List.ofFn) = .halt n) :
@@ -1628,7 +1621,7 @@ lemma testBit_biasConstOf (m i : ℕ) :
     (biasConstOf m).testBit i = decide (∃ j < m, i = 15 + 16 * j) := by
   induction m generalizing i with
   | zero =>
-    simp [biasConstOf, zero_testBit]
+    simp [biasConstOf]
   | succ m ih =>
     have hstep : biasConstOf (m + 1) =
         biasConstOf m + 2 ^ (15 + 16 * m) := by
@@ -1644,9 +1637,8 @@ lemma testBit_biasConstOf (m i : ℕ) :
     rw [hstep, testBit_add_two_pow_of_false hbitfalse, ih]
     by_cases hi : i = 15 + 16 * m
     · subst hi
-      simp [show ∃ j < m + 1, 15 + 16 * m = 15 + 16 * j from
-        ⟨m, by omega, rfl⟩]
-    · rw [if_neg hi]
+      simp
+    · rw [ite_eq_right hi]
       apply decide_eq_decide.mpr
       constructor
       · rintro ⟨j, hj, heq⟩
@@ -1699,7 +1691,7 @@ lemma applList_getD_iff {m : ℕ} :
             have := hrest j
             simpa [List.getD_cons_succ] using this
 
-lemma applyList_length {m : ℕ} :
+lemma applyList_length :
     ∀ (s : List ℕ) (r : List ℤ), r.length = s.length →
       (applyList s r).length = s.length := by
   intro s
@@ -1762,7 +1754,7 @@ lemma negPartZ_of_nonneg {e : ℤ} (he : 0 ≤ e) : negPartZ e = 0 := by
 
 lemma negPartZ_of_neg {e : ℤ} (he : e < 0) : negPartZ e = e.natAbs := by
   unfold negPartZ
-  rw [if_pos he]
+  rw [ite_eq_left he]
   apply Nat.cast_injective (R := ℤ)
   rw [Int.toNat_of_nonneg (by omega), natAbs_cast_of_neg (by omega)]
 
@@ -1774,13 +1766,13 @@ lemma posPartZ_of_nonneg {e : ℤ} (he : 0 ≤ e) : posPartZ e = e.natAbs := by
   by_cases h0 : e = 0
   · subst h0
     simp
-  · rw [if_pos (by omega : (0 : ℤ) < e)]
+  · rw [ite_eq_left (by omega : (0 : ℤ) < e)]
     apply Nat.cast_injective (R := ℤ)
     rw [Int.toNat_of_nonneg he, Int.natAbs_of_nonneg he]
 
 lemma tmp_eq_sum {m P : ℕ} {r : List ℤ} {s : List ℕ}
     (hr : r.length = m) (hs : s.length = m)
-    (hsb : ∀ j : Fin m, s.getD j.val 0 < 32768)
+    (_hsb : ∀ j : Fin m, s.getD j.val 0 < 32768)
     (hrb : ∀ j : Fin m, (r.getD j.val 0).natAbs ≤ P) (hP : P ≤ 32768) :
     biasConstOf m + packState s - negPackedList r =
       ((List.range m).map fun i =>
@@ -1925,7 +1917,7 @@ lemma packed_applicable_iff {m P : ℕ} {r : List ℤ} {s : List ℕ}
             natAbs_cast_of_neg (by omega)
           omega
       have hbit := (hiffj ⟨j, hj⟩).mpr htNge
-      simp [show ∃ j' < m, 15 + 16 * j = 15 + 16 * j' from ⟨j, hj, rfl⟩,
+      simp [
         show (15 + 16 * j) = 16 * j + 15 by ring, hbit]
     · simp [hex]
 
@@ -1979,7 +1971,7 @@ lemma stepPacked_correct {m P : ℕ} :
           rw [posPackedList_eq_sum_range, hrlen]
           congr 1
         have happlylen : (applyList s r).length = m := by
-          have hlen2 := applyList_length (m := m) s r (by rw [hrlen, hs])
+          have hlen2 := applyList_length s r (by rw [hrlen, hs])
           rw [hlen2]
           exact hs
         calc (biasConstOf m + packState s - negPackedList r) +
@@ -2027,7 +2019,6 @@ lemma stepPacked_correct {m P : ℕ} :
                     ((s.getD i 0 - (r.getD i 0).natAbs : ℕ) : ℤ) := by
                   have hcast2 : ((r.getD i 0).natAbs : ℤ) =
                       -(r.getD i 0) := natAbs_cast_of_neg (by omega)
-                  push_cast
                   omega
                 rw [hcast, Int.toNat_natCast]
                 have hle : (r.getD i 0).natAbs ≤ s.getD i 0 := by
@@ -2049,7 +2040,7 @@ lemma stepPacked_correct {m P : ℕ} :
       have happlist : ¬applList s r = true :=
         fun hh => happ ((applList_getD_iff s r hs hrlen).mp hh)
       simp only [stepPacked, stepIdxList, List.map_cons, happlist, hbeq,
-        ↓reduceIte, Bool.false_eq_true, if_false, ihr]
+        ↓reduceIte, Bool.false_eq_true, ihr]
 
 lemma and_65535_eq_mod (x : ℕ) : x &&& 65535 = x % 65536 := by
   apply Nat.eq_of_testBit_eq
@@ -2094,8 +2085,7 @@ lemma stepPacked_eq_none_iff {m P : ℕ} {rows : List (List ℤ)}
       have hbeq : ((biasConstOf m + packState s - negPackedList r) &&&
           biasConstOf m) == biasConstOf m := by
         simp [hpacked]
-      simp only [stepPacked, stepIdxList, List.map_cons, happ, hbeq,
-        ↓reduceIte]
+      simp only [stepPacked, stepIdxList, List.map_cons, happ, hbeq]
       constructor <;> intro h <;> simp at h
     · have hpacked : ¬((biasConstOf m + packState s - negPackedList r) &&&
           biasConstOf m = biasConstOf m) := by
@@ -2106,8 +2096,7 @@ lemma stepPacked_eq_none_iff {m P : ℕ} {rows : List (List ℤ)}
       have hbeq : ¬(((biasConstOf m + packState s - negPackedList r) &&&
           biasConstOf m) == biasConstOf m) = true := by
         simpa using hpacked
-      simp only [stepPacked, stepIdxList, List.map_cons, happ, hbeq,
-        ↓reduceIte]
+      simp only [stepPacked, stepIdxList, List.map_cons, happ, hbeq]
       exact ihr (acc + 1)
 
 lemma packState_inj {m : ℕ} {a b : List ℕ} (ha : a.length = m)
@@ -2184,10 +2173,10 @@ lemma findAffineAuxPacked_eq {m : ℕ} {rows : List (List ℤ)}
       · rw [hpref, decodePacked_packState hs hb]
         simp only [hcert, ↓reduceIte]
       · rw [hpref, decodePacked_packState hs hb]
-        simp only [hcert, ↓reduceIte, Bool.false_eq_true, if_false]
+        simp only [hcert, ↓reduceIte, Bool.false_eq_true]
         exact ih (L + 1)
     · simp only [findAffineAuxPacked, findAffineAuxList, heq, ↓reduceIte,
-        Bool.false_eq_true, if_false]
+        Bool.false_eq_true]
       exact ih (L + 1)
 
 lemma exists_applyList_of_stepIdxList_some {rows : List (List ℤ)}
@@ -2204,7 +2193,7 @@ lemma exists_applyList_of_stepIdxList_some {rows : List (List ℤ)}
     · simp only [stepIdxList, happ, ↓reduceIte] at h
       simp only [Option.some.injEq, Prod.mk.injEq] at h
       exact ⟨r, by simp, h.2.symm⟩
-    · simp only [stepIdxList, happ, ↓reduceIte] at h
+    · simp only [stepIdxList, happ] at h
       obtain ⟨r', hr', hs'⟩ := ih h
       exact ⟨r', List.mem_cons_of_mem r hr', hs'⟩
 
@@ -2270,7 +2259,7 @@ lemma runSearchPacked_eq_runSearchList {m P : ℕ} {rows : List (List ℤ)}
           (rows.map fun r => (posPackedList r, negPackedList r))
           (biasConstOf m + packState s) 0 = none :=
         (stepPacked_eq_none_iff hrowslen hs hsb' hrb hP 0).mpr hstep
-      simp only [runSearchPacked, runSearchList, hpnone, hstep, ↓reduceIte]
+      simp only [runSearchPacked, runSearchList, hpnone, hstep]
     · obtain ⟨⟨i, s'⟩, hstep⟩ := Option.ne_none_iff_exists.mp hstep
       have hcorr := stepPacked_correct rows hrowslen s hs hsbP hrb hP 0
       have hstepP : stepPacked (biasConstOf m)
@@ -2281,7 +2270,7 @@ lemma runSearchPacked_eq_runSearchList {m P : ℕ} {rows : List (List ℤ)}
         rfl
       obtain ⟨r', hr'mem, rfl⟩ := exists_applyList_of_stepIdxList_some hstep.symm
       have hs'len : (applyList s r').length = m := by
-        have h1 := applyList_length (m := m) s r' (by
+        have h1 := applyList_length s r' (by
           rw [hrowslen r' hr'mem, hs])
         rwa [hs] at h1
       have hsbs' : ∀ j : Fin m,
@@ -2394,7 +2383,7 @@ lemma packState_ofFn_matInit {c : ℕ} :
     have hi' : i < c + 1 := List.mem_range.mp hi
     by_cases hi0 : i = 0
     · subst hi0
-      simp [getD_ofFn, matInit]
+      simp [matInit]
     · have hne : (⟨i, hi'⟩ : Fin (c + 1)) ≠ 0 := by
         intro hbad
         apply hi0
@@ -2554,7 +2543,7 @@ lemma foldl_zipIdx_max_ge_entry {θ : ℕ} :
       have hstep : (if θ ≤ k ∧ a ≠ 0 then max init (k + 1) else init) ≥
           k + 1 := by
         by_cases hcond : θ ≤ k ∧ a ≠ 0
-        · rw [if_pos hcond]
+        · rw [ite_eq_left hcond]
           exact le_max_right _ _
         · exfalso
           simp only [List.getD_cons_zero] at hne
@@ -2595,9 +2584,9 @@ lemma nextNxtList_le_iff {θ t : ℕ} :
     · rintro ⟨hmax, hrest⟩
       refine ⟨le_trans ?_ hmax, ?_⟩
       · by_cases hcond : θ ≤ k ∧ a ≠ 0
-        · rw [if_pos hcond]
+        · rw [ite_eq_left hcond]
           exact le_max_left _ _
-        · rw [if_neg hcond]
+        · rw [ite_eq_right hcond]
       · intro i hi ht hθ
         cases i with
         | zero =>
@@ -2606,7 +2595,7 @@ lemma nextNxtList_le_iff {θ t : ℕ} :
           have hle : k + 1 ≤ max init (k + 1) := le_max_right _ _
           have hle2 : max init (k + 1) ≤ t := by
             have hmax' := hmax
-            rw [if_pos ⟨hθ, hne⟩] at hmax'
+            rw [ite_eq_left ⟨hθ, hne⟩] at hmax'
             exact hmax'
           omega
         | succ i =>
@@ -2616,7 +2605,7 @@ lemma nextNxtList_le_iff {θ t : ℕ} :
     · rintro ⟨hinit, hall⟩
       have hstep : (if θ ≤ k ∧ a ≠ 0 then max init (k + 1) else init) ≤ t := by
         by_cases hcond : θ ≤ k ∧ a ≠ 0
-        · rw [if_pos hcond]
+        · rw [ite_eq_left hcond]
           apply max_le_iff.mpr
           refine ⟨hinit, ?_⟩
           by_contra hgt
@@ -2624,7 +2613,7 @@ lemma nextNxtList_le_iff {θ t : ℕ} :
           have h0 := hall 0 (by simp) (by omega) hcond.1
           simp only [List.getD_cons_zero] at h0
           exact hcond.2 h0
-        · rw [if_neg hcond]
+        · rw [ite_eq_right hcond]
           exact hinit
       refine ⟨hstep, ?_⟩
       intro i hi ht hθ
@@ -2760,7 +2749,7 @@ lemma take_succ_getD {α : Type*} (l : List α) (j : ℕ) (hj : j < l.length)
   · simp [hj]
   · intro i hi1 hi2
     by_cases hij : i < j
-    · simp [List.getElem_take, List.getElem_append, hij, hj]
+    · simp [List.getElem_take, hj]
     · have heq : i = j := by
         have h1 : i < j + 1 := by
           have := hi1
@@ -2768,7 +2757,7 @@ lemma take_succ_getD {α : Type*} (l : List α) (j : ℕ) (hj : j < l.length)
           omega
         omega
       subst heq
-      simp [List.getElem_append_right, List.getD_eq_getElem?_getD, hj]
+      simp [List.getD_eq_getElem?_getD, hj]
 
 lemma expectedAt_eq_nextNxtList_take (row : List ℤ) (nxt j : ℕ) :
     expectedAt row nxt j =
@@ -2928,7 +2917,7 @@ lemma expectedAt_entry_le {row : List ℤ} {nxt : ℕ} :
     intro t ht hnt hne
     by_cases hteq : t = j
     · subst hteq
-      rw [expectedAt_succ, if_pos ⟨hnt, hne⟩]
+      rw [expectedAt_succ, ite_eq_left ⟨hnt, hne⟩]
       exact le_max_right _ _
     · have hlt : t < j := by omega
       exact le_trans (ih hlt hnt hne) (expectedAt_succ_ge row nxt j)
@@ -2965,11 +2954,11 @@ lemma mem_intRangeShared_of_natAbs_le {b : ℕ} {e : ℤ}
     (h : e.natAbs ≤ b) : e ∈ intRangeShared b := by
   unfold intRangeShared
   by_cases hb : b < 19
-  · rw [if_pos hb]
+  · rw [ite_eq_left hb]
     have hget : intRangeTable.getD b [] = intRange b := getD_map_range hb []
     rw [hget]
     exact mem_intRange.mpr h
-  · rw [if_neg hb]
+  · rw [ite_eq_right hb]
     exact mem_intRange.mpr h
 
 lemma mem_negExplicit {b : ℕ} {e : ℤ} (he0 : e ≤ 0)
@@ -3000,13 +2989,13 @@ lemma mem_negIntRangeShared_of_le {b : ℕ} {e : ℤ} (he0 : e ≤ 0)
     (habs : e.natAbs ≤ b) : e ∈ negIntRangeShared b := by
   unfold negIntRangeShared
   by_cases hb : b < 19
-  · rw [if_pos hb]
+  · rw [ite_eq_left hb]
     have hget : negIntRangeTable.getD b [] =
         (List.range (b + 1)).map (fun i => (i : ℤ) - (b : ℤ)) :=
       getD_map_range hb []
     rw [hget]
     exact mem_negExplicit he0 habs
-  · rw [if_neg hb]
+  · rw [ite_eq_right hb]
     exact mem_negExplicit he0 habs
 
 lemma nextExpPhase_eq_of_canRowPropList {m nxt j : ℕ} {row : List ℤ}
@@ -3021,9 +3010,9 @@ lemma nextExpPhase_eq_of_canRowPropList {m nxt j : ℕ} {row : List ℤ}
     have hexp'eq : expectedAt row nxt (j + 1) = expectedAt row nxt j := by
       rw [expectedAt_succ]
       by_cases hc : nxt ≤ j ∧ row.getD j 0 ≠ 0
-      · rw [if_pos hc]
+      · rw [ite_eq_left hc]
         exact max_eq_left (by omega)
-      · rw [if_neg hc]
+      · rw [ite_eq_right hc]
     have hnxtj : j < nxt := by
       have hle := expectedAt_le_max row nxt j
       omega
@@ -3038,37 +3027,37 @@ lemma nextExpPhase_eq_of_canRowPropList {m nxt j : ℕ} {row : List ℤ}
         refine ⟨t, ht1, by omega, by rwa [hexp'eq], ht4⟩
     have hph' : phaseAt row nxt m (j + 1) = phaseAt row nxt m j := by
       rw [phaseAt_eq, phaseAt_eq, hexp'eq, hneg]
-      rw [if_neg (by omega : ¬ expectedAt row nxt j < j + 1),
-        if_neg (by omega : ¬ expectedAt row nxt j < j)]
+      rw [ite_eq_right (by omega : ¬ expectedAt row nxt j < j + 1),
+        ite_eq_right (by omega : ¬ expectedAt row nxt j < j)]
     rw [hexp'eq, hph']
     unfold nextExpPhase
-    rw [if_pos hjexp]
+    rw [ite_eq_left hjexp]
   · -- j = expected
     have hnxtj : nxt ≤ j := by omega
     have hexp1 : expectedAt row nxt j + 1 = j + 1 := by omega
     by_cases he0 : row.getD j 0 = 0
     · have hexp'eq : expectedAt row nxt (j + 1) = expectedAt row nxt j := by
         rw [expectedAt_succ]
-        rw [if_neg (by rintro ⟨-, h2⟩; exact h2 he0)]
+        rw [ite_eq_right (by rintro ⟨-, h2⟩; exact h2 he0)]
       have hph'2 : phaseAt row nxt m (j + 1) = 2 := by
         rw [phaseAt_eq_two_iff, hexp'eq]
         omega
       rw [hexp'eq, hph'2]
       unfold nextExpPhase
-      rw [if_neg (by omega : ¬ j < expectedAt row nxt j), if_pos hjeq,
-        if_pos he0]
+      rw [ite_eq_right (by omega : ¬ j < expectedAt row nxt j), ite_eq_left hjeq,
+        ite_eq_left he0]
     · by_cases hepos : 0 < row.getD j 0
       · -- positive at expected slot: phase 0 -> 0
         have hexp'eq : expectedAt row nxt (j + 1) = j + 1 := by
-          rw [expectedAt_succ, if_pos ⟨hnxtj, he0⟩]
+          rw [expectedAt_succ, ite_eq_left ⟨hnxtj, he0⟩]
           exact max_eq_right (by omega)
         have hnegf : negBefore row nxt m j ≠ true := by
           intro ht
           obtain ⟨t, ht1, ht2, -, ht4⟩ := negBefore_true_iff.mp ht
           exact hcan.2 t.val j ht1 ht2 hj ht4 hepos
         have hph0 : phaseAt row nxt m j = 0 := by
-          rw [phaseAt_eq, if_neg (by omega : ¬ expectedAt row nxt j < j),
-            if_neg hnegf]
+          rw [phaseAt_eq, ite_eq_right (by omega : ¬ expectedAt row nxt j < j),
+            ite_eq_right hnegf]
         have hnegf' : negBefore row nxt m (j + 1) ≠ true := by
           intro ht
           obtain ⟨t, ht1, ht2, ht3, ht4⟩ := negBefore_true_iff.mp ht
@@ -3079,15 +3068,15 @@ lemma nextExpPhase_eq_of_canRowPropList {m nxt j : ℕ} {row : List ℤ}
             exact hcan.2 t.val j ht1 ht2' hj ht4 hepos
         have hph'0 : phaseAt row nxt m (j + 1) = 0 := by
           rw [phaseAt_eq, hexp'eq,
-            if_neg (by omega : ¬ j + 1 < j + 1), if_neg hnegf']
+            ite_eq_right (by omega : ¬ j + 1 < j + 1), ite_eq_right hnegf']
         rw [hexp'eq, hph'0, hph0]
         unfold nextExpPhase
-        rw [if_neg (by omega : ¬ j < expectedAt row nxt j), if_pos hjeq,
-          if_neg he0, if_pos ⟨rfl, hepos⟩, hexp1]
+        rw [ite_eq_right (by omega : ¬ j < expectedAt row nxt j), ite_eq_left hjeq,
+          ite_eq_right he0, ite_eq_left ⟨rfl, hepos⟩, hexp1]
       · -- negative at expected slot: phase -> 1
         have heneg : row.getD j 0 < 0 := by omega
         have hexp'eq : expectedAt row nxt (j + 1) = j + 1 := by
-          rw [expectedAt_succ, if_pos ⟨hnxtj, he0⟩]
+          rw [expectedAt_succ, ite_eq_left ⟨hnxtj, he0⟩]
           exact max_eq_right (by omega)
         have hjlt : j < m := by
           rw [← hlen]
@@ -3098,16 +3087,16 @@ lemma nextExpPhase_eq_of_canRowPropList {m nxt j : ℕ} {row : List ℤ}
             by rw [hexp'eq]; exact Nat.lt_succ_self j, heneg⟩
         have hph'1 : phaseAt row nxt m (j + 1) = 1 := by
           rw [phaseAt_eq, hexp'eq,
-            if_neg (by omega : ¬ j + 1 < j + 1), if_pos hnegb']
+            ite_eq_right (by omega : ¬ j + 1 < j + 1), ite_eq_left hnegb']
         have hphne2 : phaseAt row nxt m j ≠ 2 :=
           phaseAt_ne_two_of_ge (by omega)
         rw [hexp'eq, hph'1]
         unfold nextExpPhase
-        rw [if_neg (by omega : ¬ j < expectedAt row nxt j), if_pos hjeq,
-          if_neg he0,
-          if_neg (by rintro ⟨-, h2⟩; omega : ¬ (phaseAt row nxt m j = 0 ∧
+        rw [ite_eq_right (by omega : ¬ j < expectedAt row nxt j), ite_eq_left hjeq,
+          ite_eq_right he0,
+          ite_eq_right (by rintro ⟨-, h2⟩; omega : ¬ (phaseAt row nxt m j = 0 ∧
             0 < row.getD j 0)),
-          if_pos ⟨hphne2, heneg⟩, hexp1]
+          ite_eq_left ⟨hphne2, heneg⟩, hexp1]
   · -- expected < j: entry at j must be 0, phase stays 2
     have he0 : row.getD j 0 = 0 := by
       by_contra hne
@@ -3118,7 +3107,7 @@ lemma nextExpPhase_eq_of_canRowPropList {m nxt j : ℕ} {row : List ℤ}
       omega
     have hexp'eq : expectedAt row nxt (j + 1) = expectedAt row nxt j := by
       rw [expectedAt_succ]
-      rw [if_neg (by rintro ⟨-, h2⟩; exact h2 he0)]
+      rw [ite_eq_right (by rintro ⟨-, h2⟩; exact h2 he0)]
     have hph2 : phaseAt row nxt m j = 2 :=
       (phaseAt_eq_two_iff row nxt m j).mpr hexplt
     have hph'2 : phaseAt row nxt m (j + 1) = 2 := by
@@ -3126,9 +3115,9 @@ lemma nextExpPhase_eq_of_canRowPropList {m nxt j : ℕ} {row : List ℤ}
       omega
     rw [hexp'eq, hph'2, hph2]
     unfold nextExpPhase
-    rw [if_neg (by omega : ¬ j < expectedAt row nxt j),
-      if_neg (by omega : ¬ j = expectedAt row nxt j),
-      if_pos ⟨rfl, he0⟩]
+    rw [ite_eq_right (by omega : ¬ j < expectedAt row nxt j),
+      ite_eq_right (by omega : ¬ j = expectedAt row nxt j),
+      ite_eq_left ⟨rfl, he0⟩]
 
 lemma mem_genCanRowAux {m nxt : ℕ} {row : List ℤ} (hlen : row.length = m)
     (hcan : canRowPropList nxt row) :
@@ -3155,7 +3144,7 @@ lemma mem_genCanRowAux {m nxt : ℕ} {row : List ℤ} (hlen : row.length = m)
       rfl
     simp only [genCanRowAux]
     by_cases h1 : phaseAt row nxt m j = 2 ∧ expectedAt row nxt j < j
-    · rw [if_pos h1]
+    · rw [ite_eq_left h1]
       obtain ⟨-, hexplt⟩ := h1
       have hzero : ∀ t, j ≤ t → t < row.length → row.getD t 0 = 0 := by
         intro t htj ht
@@ -3171,12 +3160,12 @@ lemma mem_genCanRowAux {m nxt : ℕ} {row : List ℤ} (hlen : row.length = m)
       have hbud0 : listL1 (row.drop j) = 0 := by
         rw [hrep]
         simp [listL1]
-      rw [if_pos hbud0, hrep]
+      rw [ite_eq_left hbud0, hrep]
       simp
-    · rw [if_neg h1]
+    · rw [ite_eq_right h1]
       by_cases h2 : listL1 (row.drop j) = 0 ∧
           (j ≤ expectedAt row nxt j ∨ phaseAt row nxt m j = 2)
-      · rw [if_pos h2]
+      · rw [ite_eq_left h2]
         have hzero : ∀ t, j ≤ t → t < row.length → row.getD t 0 = 0 := by
           intro t htj ht
           exact (listL1_eq_zero_iff _).mp h2.1 _ (getD_mem_drop htj ht)
@@ -3184,25 +3173,25 @@ lemma mem_genCanRowAux {m nxt : ℕ} {row : List ℤ} (hlen : row.length = m)
           drop_eq_replicate_of_getD_zero (by omega) hzero
         rw [hrep]
         simp
-      · rw [if_neg h2, List.mem_flatMap]
+      · rw [ite_eq_right h2, List.mem_flatMap]
         refine ⟨row.getD j 0, ?_, ?_⟩
         · by_cases hph1 : j = expectedAt row nxt j ∧
               phaseAt row nxt m j = 1
-          · rw [if_pos hph1]
+          · rw [ite_eq_left hph1]
             apply mem_negIntRangeShared_of_le
             · by_contra hgt
-              push_neg at hgt
+              push Not at hgt
               have hnegtrue : negBefore row nxt m j = true := by
                 have hph := hph1.2
                 rw [phaseAt_eq,
-                  if_neg (by omega : ¬ expectedAt row nxt j < j)] at hph
+                  ite_eq_right (by omega : ¬ expectedAt row nxt j < j)] at hph
                 by_cases hb : negBefore row nxt m j
                 · exact hb
                 · simp [hb] at hph
               obtain ⟨t, ht1, ht2, -, ht4⟩ := negBefore_true_iff.mp hnegtrue
               exact hcan.2 t.val j ht1 ht2 hjlt ht4 hgt
             · omega
-          · rw [if_neg hph1]
+          · rw [ite_eq_right hph1]
             exact mem_intRangeShared_of_natAbs_le (by omega)
         · rw [nextExpPhase_eq_of_canRowPropList hlen hcan hjlt]
           dsimp only
@@ -3223,7 +3212,7 @@ lemma mem_canRowsList_of_canRowProp {m nxt : ℕ} {r : Fin m → ℤ}
       obtain ⟨t, -, ht2, -, -⟩ := negBefore_true_iff.mp ht
       omega
     have hexp0 : expectedAt (List.ofFn r) nxt 0 = nxt := rfl
-    rw [phaseAt_eq, hexp0, if_neg (by simp), if_neg hneg0]
+    rw [phaseAt_eq, hexp0, ite_eq_right (by simp), ite_eq_right hneg0]
   have hmem := mem_genCanRowAux (m := m) (row := List.ofFn r) (by simp)
     (canRowPropList_ofFn hcan) m 0 (by simp)
   rw [List.drop_zero] at hmem
@@ -3446,11 +3435,11 @@ lemma getD_canRowTablePacked {m p nxt k : ℕ} (hnxt : nxt ≤ m) (hk : k ≤ p)
   unfold canRowTablePacked
   rw [getD_map_range (by omega : nxt < m + 1)]
   by_cases hn0 : nxt = 0
-  · rw [if_pos hn0, if_pos hn0, getD_map_range (by omega : k < p + 1)]
-  · rw [if_neg hn0, if_neg hn0, getD_map_range (by omega : k < p + 1)]
+  · rw [ite_eq_left hn0, ite_eq_left hn0, getD_map_range (by omega : k < p + 1)]
+  · rw [ite_eq_right hn0, ite_eq_right hn0, getD_map_range (by omega : k < p + 1)]
 
-lemma getD_canRowTablePackedGrouped {m p nxt k : ℕ} (hnxt : nxt ≤ m)
-    (hk : k ≤ p) :
+lemma getD_canRowTablePackedGrouped {m p nxt k : ℕ} (_hnxt : nxt ≤ m)
+    (_hk : k ≤ p) :
     ((canRowTablePackedGrouped m p).getD nxt []).getD k [] =
       groupRows (((canRowTablePacked m p).getD nxt []).getD k []) := by
   unfold canRowTablePackedGrouped
@@ -3711,9 +3700,8 @@ lemma findAffineAuxPacked_congr {pref1 pref2 : List CanRow}
       rw [h]
       by_cases hcert : affineCertOKList (pref2.reverse.map (fun pr => pr.row))
           (decodePacked m b') ((seq.take L).reverse) = true <;>
-        simp [hcert, ih]
-    · simp only [findAffineAuxPacked, heq, ↓reduceIte, Bool.false_eq_true,
-        if_false]
+        simp [ih]
+    · simp only [findAffineAuxPacked, heq, ↓reduceIte, Bool.false_eq_true]
       exact ih (L + 1)
 
 lemma runSearchPacked_congr {packed : List (ℕ × ℕ)}
@@ -3731,7 +3719,7 @@ lemma runSearchPacked_congr {packed : List (ℕ × ℕ)}
   | succ fuel ih =>
     intro bias m b hist steps seq
     by_cases hstep : stepPacked bias packed b 0 = none
-    · simp only [runSearchPacked, hstep, ↓reduceIte]
+    · simp only [runSearchPacked, hstep]
     · obtain ⟨⟨i, b'⟩, hstep⟩ := Option.ne_none_iff_exists.mp hstep
       have hstep' : stepPacked bias packed b 0 = some (i, b') := hstep.symm
       simp only [runSearchPacked, hstep']
@@ -3975,8 +3963,8 @@ lemma mem_genPackedCompletions {p : ℕ} :
       have hpr0memBlock : canRowOfList nxt (List.ofFn r) ∈
           ((canRowTablePacked (p + 1) p).getD nxt []).getD (rowL1 r) [] := by
         rw [getD_canRowTablePacked hnxt hkle_p,
-          if_neg (by omega : ¬ nxt = 0),
-          if_pos (by omega : rowL1 r ≤ p + 1 - nxt)]
+          ite_eq_right (by omega : ¬ nxt = 0),
+          ite_eq_left (by omega : rowL1 r ≤ p + 1 - nxt)]
         exact List.mem_filter.mpr ⟨List.mem_map.mpr ⟨List.ofFn r,
           mem_canRowsList_of_canRowProp hcanr, rfl⟩, by
             simp only [hden1, Bool.not_false]⟩
@@ -4079,7 +4067,7 @@ lemma mem_genPackedCompletions {p : ℕ} :
           simp only [List.getElem_zipIdx, Nat.zero_add]
           exact Prod.ext hge rfl
         · dsimp only
-          simp only [hkcond, ↓reduceIte]
+          simp only [hkcond]
           apply List.mem_flatMap.mpr
           refine ⟨(sig0, rs0), hgrp0mem, ?_⟩
           dsimp only
@@ -4233,7 +4221,7 @@ lemma fold_bound_of_complete {fuel p f n : ℕ}
     rfl
   cases hdec : decidePackedNoDen1 fuel (mat.map List.ofFn) with
   | halt n' =>
-    refine ⟨fun m hm => ?_, fun hu => by simp [hdec] at hu⟩
+    refine ⟨fun m hm => ?_, fun hu => by simp at hu⟩
     injection hm with hm2
     subst hm2
     rw [hfold]
@@ -4252,7 +4240,7 @@ lemma fold_bound_of_complete {fuel p f n : ℕ}
     exfalso
     exact loop_of_decidePackedNoDen1 hP hfuel hent hdec ⟨n, hhalt⟩
   | unknown =>
-    refine ⟨fun m hm => by simp [hdec] at hm, fun _ => ?_⟩
+    refine ⟨fun m hm => by simp at hm, fun _ => ?_⟩
     rw [hfold]
     have hstepundec : ((fun (acc : FastResult) (mat : List CanRow) =>
         match runSearchPacked (mat.map fun (pr : CanRow) => (pr.posPacked, pr.negPacked))
@@ -4490,9 +4478,9 @@ lemma find?_erase_of_false {α : Type*} [DecidableEq α] (p : α → Bool) :
     intro a hpa
     by_cases hx : x = a
     · subst hx
-      simp [List.erase_cons, List.find?_cons, hpa]
+      simp [hpa]
     · by_cases hpx : p x = true <;>
-        simp [List.erase_cons, hx, List.find?_cons, hpx, ih a hpa]
+        simp [hx, hpx, ih a hpa]
 
 lemma step_erase {prog : List ℚ} {q₀ : ℚ} {s : ℕ}
     (h : ¬ q₀.den ∣ s) :

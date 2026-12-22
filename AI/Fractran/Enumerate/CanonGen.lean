@@ -23,7 +23,7 @@ def eOfRow {m : ℕ} (r : Fin m → ℤ) (j : ℕ) : ℤ :=
 
 lemma eOfRow_of_lt {m : ℕ} (r : Fin m → ℤ) (j : ℕ) (h : j < m) :
     eOfRow r j = r ⟨j, h⟩ :=
-  dif_pos h
+  dite_eq_left h
 
 /-- The next expected new slot after row `r` with threshold `nxt`:
 one past the largest occurring slot `≥ nxt` (or `nxt` if none). -/
@@ -142,7 +142,7 @@ lemma threshGap_iff {m nxt : ℕ} {r : Fin m → ℤ} :
       obtain ⟨j, -, hj⟩ := h1
       by_cases hjc : r j = 0 ∧ (List.finRange m).any
           (fun k => decide (j.val < k.val ∧ r k ≠ 0)) = true
-      · rw [if_pos hjc] at hj
+      · rw [ite_eq_left hjc] at hj
         injection hj with hjval
         obtain ⟨hj0, hjany⟩ := hjc
         rw [List.any_eq_true] at hjany
@@ -153,7 +153,7 @@ lemma threshGap_iff {m nxt : ℕ} {r : Fin m → ℤ} :
           have : (nxt : ℤ) ≤ (j.val : ℤ) := by rw [hjval]; exact hge
           exact_mod_cast this
         exact h j k hcast hkj hk.2 hj0
-      · rw [if_neg (by simpa using hjc)] at hj
+      · rw [ite_eq_right (by simpa using hjc)] at hj
         simp at hj
 
 lemma threshPhase_iff {m nxt : ℕ} {r : Fin m → ℤ} :
@@ -185,7 +185,7 @@ lemma threshPhase_iff {m nxt : ℕ} {r : Fin m → ℤ} :
     · rw [List.mem_filterMap] at h1
       obtain ⟨b, -, hb⟩ := h1
       by_cases hbpos : 0 < r b
-      · rw [if_pos hbpos] at hb
+      · rw [ite_eq_left hbpos] at hb
         injection hb with hbval
         have hprev : (nxt : ℤ) ≤ prevNegMax r b := by rw [hbval]; exact hge
         have hprevne : prevNegMax r b ≠ -1 := by
@@ -202,15 +202,15 @@ lemma threshPhase_iff {m nxt : ℕ} {r : Fin m → ℤ} :
         · rw [List.mem_filterMap] at hm
           obtain ⟨a, -, ha⟩ := hm
           by_cases hac : a.val < b.val ∧ r a < 0
-          · rw [if_pos hac] at ha
+          · rw [ite_eq_left hac] at ha
             injection ha with haval
             have ha2 : nxt ≤ a.val := by
               have : (nxt : ℤ) ≤ (a.val : ℤ) := by rw [haval]; exact hprev
               exact_mod_cast this
             exact h a b ha2 hac.1 hac.2 hbpos
-          · rw [if_neg hac] at ha
+          · rw [ite_eq_right hac] at ha
             simp at ha
-      · rw [if_neg hbpos] at hb
+      · rw [ite_eq_right hbpos] at hb
         simp at hb
 
 lemma canRowProp_iff_thresh {m nxt : ℕ} {r : Fin m → ℤ} :
@@ -258,25 +258,25 @@ lemma firstKey_cons_pos {m : ℕ} {r : Fin m → ℤ} {rest : List (Fin m → �
     {j : Fin m} (h : 0 < r j) : firstKey (r :: rest) j = j.val := by
   have h0 : firstIdx (r :: rest) j = 0 := by
     rw [firstIdx_cons]
-    exact if_pos (ne_of_gt h)
+    exact ite_eq_left (ne_of_gt h)
   unfold firstKey blockKey
-  rw [h0, List.getD_cons_zero, if_neg (by omega : ¬r j < 0)]
+  rw [h0, List.getD_cons_zero, ite_eq_right (by omega : ¬r j < 0)]
   simp
 
 lemma firstKey_cons_neg {m : ℕ} {r : Fin m → ℤ} {rest : List (Fin m → ℤ)}
     {j : Fin m} (h : r j < 0) : firstKey (r :: rest) j = m + j.val := by
   have h0 : firstIdx (r :: rest) j = 0 := by
     rw [firstIdx_cons]
-    exact if_pos (ne_of_lt h)
+    exact ite_eq_left (ne_of_lt h)
   unfold firstKey blockKey
-  rw [h0, List.getD_cons_zero, if_pos h]
+  rw [h0, List.getD_cons_zero, ite_eq_left h]
   simp
 
 lemma firstKey_cons_eq_zero_ge {m : ℕ} {r : Fin m → ℤ}
     {rest : List (Fin m → ℤ)} {j : Fin m} (h : r j = 0) :
     2 * m ≤ firstKey (r :: rest) j := by
   have hfi : 1 ≤ firstIdx (r :: rest) j := by
-    rw [firstIdx_cons, if_neg (by simp [h])]
+    rw [firstIdx_cons, ite_eq_right (by simp [h])]
     omega
   have hblock : 2 ≤ blockKey (r :: rest) j := by
     unfold blockKey
@@ -289,7 +289,7 @@ lemma firstKey_cons_eq_zero {m : ℕ} {r : Fin m → ℤ}
     {rest : List (Fin m → ℤ)} {j : Fin m} (h : r j = 0) :
     firstKey (r :: rest) j = firstKey rest j + 2 * m := by
   have hfi : firstIdx (r :: rest) j = firstIdx rest j + 1 := by
-    rw [firstIdx_cons, if_neg (by simp [h])]
+    rw [firstIdx_cons, ite_eq_right (by simp [h])]
   unfold firstKey blockKey
   rw [hfi, List.getD_cons_succ]
   by_cases hlt : firstIdx rest j < rest.length <;> simp [hlt] <;> ring
@@ -431,7 +431,7 @@ lemma nextNxt_le_of_canRow {m nxt : ℕ} (hnxt : 1 ≤ nxt) {r : Fin m → ℤ}
             have hfgz : Nat.findGreatest (fun j => nxt ≤ j ∧ eOfRow r j ≠ 0) (0 - 1) = 0 := by
               omega
             rw [hfgz] at hspec
-            exact hspec.2 (dif_neg (Nat.not_lt_zero 0))
+            exact hspec.2 (dite_eq_right (Nat.not_lt_zero 0))
           · omega
         exact hocc ⟨⟨_, hfglt⟩, hspec.1, by
           have h2 := hspec.2

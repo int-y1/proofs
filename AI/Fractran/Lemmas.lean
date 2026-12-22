@@ -866,14 +866,14 @@ lemma factorization_stripPrime {ℓ n p : ℕ} :
   have h := Nat.factorization_ordCompl n ℓ
   rw [show stripPrime ℓ n = ordCompl[ℓ] n from rfl, h]
   by_cases hp : p = ℓ
-  · rw [if_pos hp, hp]
+  · rw [ite_eq_left hp, hp]
     exact Finsupp.erase_same
-  · rw [if_neg hp]
+  · rw [ite_eq_right hp]
     exact Finsupp.erase_ne hp
 
 lemma factorization_stripPrime_self {ℓ n : ℕ} :
     (stripPrime ℓ n).factorization ℓ = 0 := by
-  rw [factorization_stripPrime, if_pos rfl]
+  rw [factorization_stripPrime, ite_eq_left rfl]
 
 lemma stripPrime_mul_pow {ℓ n : ℕ} :
     stripPrime ℓ n * ℓ ^ n.factorization ℓ = n := by
@@ -915,7 +915,7 @@ lemma coprime_stripPrime_den {ℓ : ℕ} {q : ℚ} :
   have hcop : Nat.Coprime q.num.natAbs q.den := q.reduced
   exact hcop.coprime_dvd_left stripPrime_dvd
 
-lemma deletePrimeNum_den {ℓ : ℕ} {q : ℚ} (hq : 0 < q) :
+lemma deletePrimeNum_den {ℓ : ℕ} {q : ℚ} (_hq : 0 < q) :
     (deletePrimeNum ℓ q).den = q.den := by
   have hcop : Nat.Coprime (stripPrime ℓ q.num.natAbs) q.den :=
     coprime_stripPrime_den
@@ -930,7 +930,7 @@ lemma deletePrimeNum_den {ℓ : ℕ} {q : ℚ} (hq : 0 < q) :
   rw [hcast]
   exact_mod_cast h
 
-lemma deletePrimeNum_num_natAbs {ℓ : ℕ} {q : ℚ} (hq : 0 < q) :
+lemma deletePrimeNum_num_natAbs {ℓ : ℕ} {q : ℚ} (_hq : 0 < q) :
     (deletePrimeNum ℓ q).num.natAbs = stripPrime ℓ q.num.natAbs := by
   have hcop : Nat.Coprime (stripPrime ℓ q.num.natAbs) q.den :=
     coprime_stripPrime_den
@@ -978,9 +978,9 @@ lemma dvd_iff_dvd_stripPrime {ℓ d s : ℕ} (hdℓ : d.factorization ℓ = 0)
     rw [factorization_stripPrime]
     by_cases hp : p = ℓ
     · subst hp
-      rw [if_pos rfl]
+      rw [ite_eq_left rfl]
       exact hdℓ.le
-    · rw [if_neg hp]
+    · rw [ite_eq_right hp]
       exact h p
   · intro h p
     by_cases hp : p = ℓ
@@ -988,7 +988,7 @@ lemma dvd_iff_dvd_stripPrime {ℓ d s : ℕ} (hdℓ : d.factorization ℓ = 0)
       rw [hdℓ]
       exact Nat.zero_le _
     · have h2 := h p
-      rw [factorization_stripPrime, if_neg hp] at h2
+      rw [factorization_stripPrime, ite_eq_right hp] at h2
       exact h2
 
 lemma appliedFrac_deletePrimeNum {ℓ : ℕ} {prog : List ℚ}
@@ -1012,7 +1012,7 @@ lemma appliedFrac_deletePrimeNum {ℓ : ℕ} {prog : List ℚ}
     · have hdvd' : (deletePrimeNum ℓ q).den ∣ stripPrime ℓ s := by
         rw [deletePrimeNum_den hposq]
         exact hdvdiff.mp hdvd
-      simp [appliedFrac, hdvd, hdvd', ih']
+      simp [appliedFrac, hdvd, hdvd']
     · have hdvd' : ¬(deletePrimeNum ℓ q).den ∣ stripPrime ℓ s := by
         rw [deletePrimeNum_den hposq]
         exact fun h => hdvd (hdvdiff.mpr h)
@@ -1020,7 +1020,7 @@ lemma appliedFrac_deletePrimeNum {ℓ : ℕ} {prog : List ℚ}
           stripPrime ℓ s) = false := decide_eq_false hdvd'
       have hdvddec0 : decide (q.den ∣ s) = false := decide_eq_false hdvd
       simp only [appliedFrac, List.map_cons, List.find?_cons, hdvddec,
-        hdvddec0, Bool.false_eq_true, ↓reduceIte]
+        hdvddec0]
       exact ih'
 
 lemma step_deletePrimeNum_eq_none_iff {ℓ : ℕ} {prog : List ℚ} {s : ℕ}
@@ -1095,11 +1095,11 @@ lemma stripPrime_mul_div {ℓ : ℕ} {q : ℚ} {s : ℕ}
   rw [factorization_stripPrime]
   by_cases hp : p = ℓ
   · subst hp
-    rw [if_pos rfl, if_pos rfl] at hfact_t'
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl, ite_eq_left rfl] at hfact_t'
+    rw [ite_eq_left rfl]
     omega
-  · rw [if_neg hp, if_neg hp] at hfact_t'
-    rw [if_neg hp]
+  · rw [ite_eq_right hp, ite_eq_right hp] at hfact_t'
+    rw [ite_eq_right hp]
     omega
 
 lemma step_deletePrimeNum {ℓ : ℕ} {prog : List ℚ} {s t : ℕ}
@@ -1376,7 +1376,7 @@ def IsCompleteProg (prog : List ℚ) : Prop :=
 /-- A halting program running at least one step applies a fraction at
 state `2`, whose denominator divides `2` and is not `1`. -/
 lemma exists_den_eq_two_of_haltsIn {prog : List ℚ} {n : ℕ}
-    (hpos : ∀ q ∈ prog, 0 < q) (hhalt : HaltsIn prog n) (hn : 0 < n) :
+    (_hpos : ∀ q ∈ prog, 0 < q) (hhalt : HaltsIn prog n) (hn : 0 < n) :
     ∃ q ∈ prog, q.den = 2 := by
   have hhalt' := hhalt
   obtain ⟨t, hrun, -⟩ := hhalt

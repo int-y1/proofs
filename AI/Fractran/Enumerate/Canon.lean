@@ -81,7 +81,7 @@ lemma matInit_comp_perm {c : ℕ} {σ : Equiv.Perm (Fin (c + 1))}
       rw [hj, hσ]
     · intro hj
       rw [hj, hσ]
-  simp [matInit, hiff, Function.comp_def]
+  simp [matInit, hiff]
 
 lemma HaltsInMat_perm {c : ℕ} {σ : Equiv.Perm (Fin (c + 1))} (hσ : σ 0 = 0)
     {mat : List (Fin (c + 1) → ℤ)} {k : ℕ} (h : HaltsInMat mat k) :
@@ -159,7 +159,7 @@ lemma firstIdx_eq_length_of_not_occurs {m : ℕ} {mat : List (Fin m → ℤ)}
     have h1 : r j = 0 := h r (by simp)
     have h2 : slotOccurs rest j = false :=
       slotOccurs_eq_false_iff.mpr (fun x hx => h x (List.mem_cons_of_mem r hx))
-    rw [firstIdx_cons, if_neg (by simp [h1]), ih h2]
+    rw [firstIdx_cons, ite_eq_right (by simp [h1]), ih h2]
     simp
 
 lemma firstIdx_lt_length_of_occurs {m : ℕ} {mat : List (Fin m → ℤ)}
@@ -169,7 +169,7 @@ lemma firstIdx_lt_length_of_occurs {m : ℕ} {mat : List (Fin m → ℤ)}
   | nil => simp [slotOccurs] at h
   | cons r rest ih =>
     by_cases hr : r j ≠ 0
-    · rw [firstIdx_cons, if_pos hr]
+    · rw [firstIdx_cons, ite_eq_left hr]
       simp
     · have h2 : slotOccurs rest j = true := by
         rw [slotOccurs_eq_true_iff] at h
@@ -177,7 +177,7 @@ lemma firstIdx_lt_length_of_occurs {m : ℕ} {mat : List (Fin m → ℤ)}
         rcases List.mem_cons.mp hx with rfl | hx
         · exact absurd hxne hr
         · exact slotOccurs_eq_true_iff.mpr ⟨x, hx, hxne⟩
-      rw [firstIdx_cons, if_neg hr]
+      rw [firstIdx_cons, ite_eq_right hr]
       have := ih h2
       simp at this ⊢
       omega
@@ -205,7 +205,7 @@ lemma slotOccurs_iff_firstIdx_lt {m : ℕ} {mat : List (Fin m → ℤ)} {j : Fin
       rw [firstIdx_cons] at h
       by_cases hr : r j ≠ 0
       · exact ⟨r, by simp, hr⟩
-      · rw [if_neg hr] at h
+      · rw [ite_eq_right hr] at h
         have hlt : firstIdx rest j < rest.length := by
           simp at h
           omega
@@ -243,7 +243,7 @@ lemma firstKey_lt_of_occurs {m : ℕ} {mat : List (Fin m → ℤ)} {j : Fin m}
   have hblock := blockKey_lt_of_occurs h
   have hj : j.val < m := j.isLt
   unfold firstKey
-  rw [if_pos (firstIdx_lt_length_of_occurs h)]
+  rw [ite_eq_left (firstIdx_lt_length_of_occurs h)]
   have hid : (blockKey mat j + 1) * m = blockKey mat j * m + m := by ring
   have hle : (blockKey mat j + 1) * m ≤ 2 * mat.length * m :=
     Nat.mul_le_mul_right m hblock
@@ -342,7 +342,7 @@ lemma isCanonBool_eq_true_iff {p : ℕ} {mat : List (Fin (p + 1) → ℤ)} :
     set F : ℕ → ℕ := fun i => if hi : i < p then
       firstKey mat (Fin.succ ⟨i, hi⟩) else 0 with hFdef
     have hF : ∀ i (hi : i < p), F i = firstKey mat (Fin.succ ⟨i, hi⟩) :=
-      fun i hi => dif_pos hi
+      fun i hi => dite_eq_left hi
     have hadjF : ∀ i (hi : i + 1 < p), F i ≤ F (i + 1) := by
       intro i hi
       rw [hF i (by omega), hF (i + 1) hi]
@@ -416,7 +416,7 @@ lemma exists_canon {p f : ℕ} {mat : List (Fin (p + 1) → ℤ)}
   by_cases hocc_a : firstIdx mat (Fin.succ (τ a)) < mat.length
   · by_cases hocc_b : firstIdx mat (Fin.succ (τ b)) < mat.length
     · -- Both occur: compare blocks.
-      rw [if_pos hocc_a, if_pos hocc_b]
+      rw [ite_eq_left hocc_a, ite_eq_left hocc_b]
       have hblockle : blockKey mat (Fin.succ (τ a)) ≤
           blockKey mat (Fin.succ (τ b)) := by
         by_contra hgt
@@ -429,11 +429,11 @@ lemma exists_canon {p f : ℕ} {mat : List (Fin (p + 1) → ℤ)}
         have hfa : firstKey mat (Fin.succ (τ a)) =
             blockKey mat (Fin.succ (τ a)) * (p + 1) + (Fin.succ (τ a)).val := by
           unfold firstKey
-          rw [if_pos hocc_a]
+          rw [ite_eq_left hocc_a]
         have hfb : firstKey mat (Fin.succ (τ b)) =
             blockKey mat (Fin.succ (τ b)) * (p + 1) + (Fin.succ (τ b)).val := by
           unfold firstKey
-          rw [if_pos hocc_b]
+          rw [ite_eq_left hocc_b]
         omega
       rcases eq_or_lt_of_le hblockle with hbeq | hblt
       · rw [hbeq]
@@ -447,7 +447,7 @@ lemma exists_canon {p f : ℕ} {mat : List (Fin (p + 1) → ℤ)}
     · -- `a` occurs, `b` does not: `a`'s block is below the sentinel.
       have hocc_b' : slotOccurs mat (Fin.succ (τ b)) = false :=
         Bool.eq_false_iff.mpr (fun ht => hocc_b (slotOccurs_iff_firstIdx_lt.mp ht))
-      rw [if_pos hocc_a, if_neg hocc_b]
+      rw [ite_eq_left hocc_a, ite_eq_right hocc_b]
       have hblock_a := blockKey_lt_of_occurs (slotOccurs_iff_firstIdx_lt.mpr hocc_a)
       have hblock_b : blockKey mat (Fin.succ (τ b)) = 2 * mat.length :=
         blockKey_of_not_occurs hocc_b'
@@ -469,7 +469,7 @@ lemma exists_canon {p f : ℕ} {mat : List (Fin (p + 1) → ℤ)}
       omega
     have hocc_b' : slotOccurs mat (Fin.succ (τ b)) = false :=
       Bool.eq_false_iff.mpr (fun ht => hocc_b (slotOccurs_iff_firstIdx_lt.mp ht))
-    rw [if_neg hocc_a, if_neg hocc_b, blockKey_of_not_occurs hocc_a',
+    rw [ite_eq_right hocc_a, ite_eq_right hocc_b, blockKey_of_not_occurs hocc_a',
       blockKey_of_not_occurs hocc_b']
 
 end Fractran

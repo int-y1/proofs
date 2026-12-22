@@ -54,7 +54,6 @@ lemma mem_intRange {b : ℕ} {e : ℤ} : e ∈ intRange b ↔ e.natAbs ≤ b := 
     · rw [List.mem_range]
       omega
     · rw [hcast]
-      push_cast
       ring
 
 /-- All lists of integers of length `m` with `L1` norm exactly `b`,
@@ -76,7 +75,7 @@ lemma mem_genRows {m b : ℕ} {l : List ℤ} :
     | cons e rest =>
       constructor
       · intro h
-        simp only [genRows, List.mem_flatMap, List.mem_map, List.length_cons] at h
+        simp only [genRows, List.mem_flatMap, List.mem_map] at h
         obtain ⟨e', he', rest', hrest', hcons⟩ := h
         injection hcons with he1 hrest1
         rw [mem_intRange, he1] at he'
@@ -91,7 +90,7 @@ lemma mem_genRows {m b : ℕ} {l : List ℤ} :
         have hconsL1 : listL1 (e :: rest) = e.natAbs + listL1 rest := rfl
         have hele : e.natAbs ≤ b := by omega
         have hrestL1 : listL1 rest = b - e.natAbs := by omega
-        simp only [genRows, List.mem_flatMap, List.mem_map, List.length_cons]
+        simp only [genRows, List.mem_flatMap, List.mem_map]
         exact ⟨e, mem_intRange.mpr hele, rest, (ih).mpr ⟨hlen, hrestL1⟩, rfl⟩
 
 /-- The row function determined by a list (padded with `0` beyond its length). -/
@@ -153,7 +152,7 @@ lemma mem_genMats {m f b : ℕ} {mat : List (Fin m → ℤ)} :
     | cons r rest =>
       constructor
       · intro h
-        simp only [genMats, List.mem_flatMap, List.mem_map, List.length_cons,
+        simp only [genMats, List.mem_flatMap, List.mem_map, 
           List.mem_range] at h
         obtain ⟨k, hk, r', hr', rest', hrest', hcons⟩ := h
         injection hcons with hr1 hrest1
@@ -169,7 +168,7 @@ lemma mem_genMats {m f b : ℕ} {mat : List (Fin m → ℤ)} :
         have hconsTot : totalL1 (r :: rest) = rowL1 r + totalL1 rest := rfl
         have hkle : rowL1 r ≤ b := by omega
         have hrestTot : totalL1 rest = b - rowL1 r := by omega
-        simp only [genMats, List.mem_flatMap, List.mem_map, List.length_cons,
+        simp only [genMats, List.mem_flatMap, List.mem_map, 
           List.mem_range]
         exact ⟨rowL1 r, by omega, r, mem_rowsEnum.mpr rfl, rest,
           ih.mpr ⟨hlen, hrestTot⟩, rfl⟩
@@ -222,7 +221,7 @@ lemma mem_genMatsFast {p : ℕ} :
     | cons r rest =>
       constructor
       · intro h
-        simp only [genMatsFast, List.mem_flatMap, List.mem_map, List.length_cons,
+        simp only [genMatsFast, List.mem_flatMap, List.mem_map, 
           List.mem_range] at h
         obtain ⟨k, hk, r', hr', rest', hrest', hcons⟩ := h
         injection hcons with hr1 hrest1
@@ -239,7 +238,7 @@ lemma mem_genMatsFast {p : ℕ} :
         have hconsTot : totalL1 (r :: rest) = rowL1 r + totalL1 rest := rfl
         have hkle : rowL1 r ≤ b := by omega
         have hrestTot : totalL1 rest = b - rowL1 r := by omega
-        simp only [genMatsFast, List.mem_flatMap, List.mem_map, List.length_cons,
+        simp only [genMatsFast, List.mem_flatMap, List.mem_map, 
           List.mem_range]
         refine ⟨rowL1 r, by omega, r, ?_, rest,
           (ih (by omega)).mpr ⟨hlen, hrestTot⟩, rfl⟩

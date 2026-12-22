@@ -222,12 +222,12 @@ lemma countP_or_of_disjoint {α : Type*} {l : List α} {P Q : α → Bool}
     by_cases hPa : P a = true
     · have hQa : Q a = false := Bool.eq_false_iff.mpr
         (fun hQ => hdisja ⟨hPa, hQ⟩)
-      simp only [List.countP_cons, hPa, hQa, Bool.or_true, Bool.true_or,
+      simp only [List.countP_cons, hPa, hQa, Bool.true_or,
         Bool.false_eq_true, ↓reduceIte] at ih' ⊢
       omega
     · have hPa' : P a = false := Bool.eq_false_iff.mpr hPa
       by_cases hQa : Q a = true
-      · simp only [List.countP_cons, hPa', hQa, Bool.false_or, Bool.or_true,
+      · simp only [List.countP_cons, hPa', hQa, Bool.or_true,
           Bool.false_eq_true, ↓reduceIte] at ih' ⊢
         omega
       · have hQa' : Q a = false := Bool.eq_false_iff.mpr hQa
@@ -266,9 +266,9 @@ lemma neededNat_le_of_complete_append {c : ℕ}
     needCount_le_totalL1_of_complete hcomp
   rw [neededNat_eq]
   by_cases hx2pre : hasX2B pre = true
-  · rw [if_pos hx2pre]
+  · rw [ite_eq_left hx2pre]
     by_cases hneedpos : 0 < needCount pre
-    · rw [if_pos hneedpos]
+    · rw [ite_eq_left hneedpos]
       have hlen : 1 ≤ suffix.length := by
         have hpos' : 0 < (List.finRange (c + 1)).countP
             (imperfectB pre) := hneedpos
@@ -276,9 +276,9 @@ lemma neededNat_le_of_complete_append {c : ℕ}
         obtain ⟨r, hr, -⟩ := exists_suffix_ne_of_imperfect hcomp hj
         exact List.length_pos_of_mem hr
       omega
-    · rw [if_neg hneedpos]
+    · rw [ite_eq_right hneedpos]
       omega
-  · rw [if_neg hx2pre]
+  · rw [ite_eq_right hx2pre]
     obtain ⟨r, hrfull, hr0⟩ := hx2
     have hrpre : r ∉ pre := fun hrpre =>
       hx2pre (hasX2B_eq_true_iff.mpr ⟨r, hrpre, hr0⟩)
@@ -590,7 +590,7 @@ lemma exists_canon_perm {p f : ℕ} {mat : List (Fin (p + 1) → ℤ)}
   have hlt_τb : (Fin.succ (τ b)).val < p + 1 := (Fin.succ (τ b)).isLt
   by_cases hocc_a : firstIdx mat (Fin.succ (τ a)) < mat.length
   · by_cases hocc_b : firstIdx mat (Fin.succ (τ b)) < mat.length
-    · rw [if_pos hocc_a, if_pos hocc_b]
+    · rw [ite_eq_left hocc_a, ite_eq_left hocc_b]
       have hblockle : blockKey mat (Fin.succ (τ a)) ≤
           blockKey mat (Fin.succ (τ b)) := by
         by_contra hgt
@@ -603,11 +603,11 @@ lemma exists_canon_perm {p f : ℕ} {mat : List (Fin (p + 1) → ℤ)}
         have hfa : firstKey mat (Fin.succ (τ a)) =
             blockKey mat (Fin.succ (τ a)) * (p + 1) + (Fin.succ (τ a)).val := by
           unfold firstKey
-          rw [if_pos hocc_a]
+          rw [ite_eq_left hocc_a]
         have hfb : firstKey mat (Fin.succ (τ b)) =
             blockKey mat (Fin.succ (τ b)) * (p + 1) + (Fin.succ (τ b)).val := by
           unfold firstKey
-          rw [if_pos hocc_b]
+          rw [ite_eq_left hocc_b]
         omega
       rcases eq_or_lt_of_le hblockle with hbeq | hblt
       · rw [hbeq]
@@ -620,7 +620,7 @@ lemma exists_canon_perm {p f : ℕ} {mat : List (Fin (p + 1) → ℤ)}
         omega
     · have hocc_b' : slotOccurs mat (Fin.succ (τ b)) = false :=
         Bool.eq_false_iff.mpr (fun ht => hocc_b (slotOccurs_iff_firstIdx_lt.mp ht))
-      rw [if_pos hocc_a, if_neg hocc_b]
+      rw [ite_eq_left hocc_a, ite_eq_right hocc_b]
       have hblock_a := blockKey_lt_of_occurs (slotOccurs_iff_firstIdx_lt.mpr hocc_a)
       have hblock_b : blockKey mat (Fin.succ (τ b)) = 2 * mat.length :=
         blockKey_of_not_occurs hocc_b'
@@ -641,7 +641,7 @@ lemma exists_canon_perm {p f : ℕ} {mat : List (Fin (p + 1) → ℤ)}
       omega
     have hocc_b' : slotOccurs mat (Fin.succ (τ b)) = false :=
       Bool.eq_false_iff.mpr (fun ht => hocc_b (slotOccurs_iff_firstIdx_lt.mp ht))
-    rw [if_neg hocc_a, if_neg hocc_b, blockKey_of_not_occurs hocc_a',
+    rw [ite_eq_right hocc_a, ite_eq_right hocc_b, blockKey_of_not_occurs hocc_a',
       blockKey_of_not_occurs hocc_b']
 
 lemma hasX2B_append_singleton {c : ℕ} (pre : List (Fin (c + 1) → ℤ))
@@ -688,7 +688,7 @@ lemma BBFractran_le_of_lt_length {p f v : ℕ} (h : p < f) :
   omega
 
 /-- Offset-`0` bound: `BBFractran n n ≤ 1` for `n ≥ 1`. -/
-lemma BBFractran_self_le_one {n : ℕ} (hn : 1 ≤ n) :
+lemma BBFractran_self_le_one {n : ℕ} (_hn : 1 ≤ n) :
     BBFractran n n ≤ ((1 : ℕ) : ℕ∞) := by
   apply BBFractran_le
   intro k hk

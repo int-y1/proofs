@@ -36,7 +36,8 @@ slot matrices + certificate-carrying decider + fold correctness.
 | `Enumerate/Fast.lean` | Fast packed enumerator (`computeFastPackedPruned`): SWAR simulator, on-demand canonical rows, completeness-cost pruning |
 | `Enumerate/FastProof.lean` | Soundness of the fast enumerator; `BBFractran_eq_of_computeFastPackedPruned` |
 | `Diagonal/Values.lean` | Computed values `BBFractran p f` not in the offset files below (pruned fast enumerator checks + explicit champions via `BBFractran_eq_of_computeFastPackedPruned_of_le_refined`) |
-| `Diagonal/C0.lean`–`C4.lean` | Values of `BBFractran (n + c) n` by offset `c = 0, 1, 2, 3, 4` (small cases + computed entries; constancy for `c = 0, 1, 2, 3` with values `1, 2, 3, 5` from `n ≥ 1, 2, 2, 3` respectively) |
+| `Diagonal/Diag0.lean`–`Diag4.lean` | Values of `BBFractran (n + c) n` by offset `c = 0, 1, 2, 3, 4` (small cases + computed entries; constancy for `c = 0, 1, 2, 3` with values `1, 2, 3, 5` from `n ≥ 1, 2, 2, 3` respectively) |
+| `Diagonal/F0.lean`–`F1.lean` | Slices by fixed fraction count `f = 0, 1` (`F0`: all `p`; `F1`: all `p`) |
 
 Proved entries: `BBFractran 3 2 = 2` (also the hand proof in `Small.lean`),
 `BBFractran 4 2 = 3`, `BBFractran 4 3 = 2`, `BBFractran 5 3 = 3`,

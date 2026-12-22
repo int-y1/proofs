@@ -131,7 +131,7 @@ lemma stepIdx_snd {c : ℕ} (mat : List (Fin (c + 1) → ℤ)) (s : MatState c)
     by_cases happ : applicableRow s r = true
     · have happ' : ∀ j, 0 ≤ (s j : ℤ) + r j :=
         applicableRow_eq_true_iff.mp happ
-      simp [stepIdx, matStep, happ, happ', applyRow]
+      simp [stepIdx, matStep, happ, happ']
       rfl
     · have happ' : ¬∀ j, 0 ≤ (s j : ℤ) + r j := by
         intro hh
@@ -160,12 +160,12 @@ lemma stepIdx_of_first {m : ℕ} :
     | zero =>
       have happ' : applicableRow s r = true :=
         applicableRow_eq_true_iff.mpr happ
-      simp [stepIdx, happ', rowAt, applyRow]
+      simp [stepIdx, happ', rowAt]
     | succ i =>
       have hhead : ¬∀ j, 0 ≤ (s j : ℤ) + r j := by
         have h0 := hblock 0 (by omega)
         have e0 : rowAt (r :: rest) 0 = r := by
-          simp [rowAt, List.getD_cons_zero]
+          simp [rowAt]
         rwa [e0] at h0
       have hheadapp : applicableRow s r = false :=
         Bool.eq_false_iff.mpr (fun ht => hhead (applicableRow_eq_true_iff.mp ht))
@@ -178,13 +178,13 @@ lemma stepIdx_of_first {m : ℕ} :
         omega
       have happ' : ∀ j, 0 ≤ (s j : ℤ) + rowAt rest i j := by
         have e1 : rowAt (r :: rest) (i + 1) = rowAt rest i := by
-          simp [rowAt, List.getD_cons_succ]
+          simp [rowAt]
         rwa [e1] at happ
       have hblock' : ∀ h : ℕ, h < i →
           ¬∀ j, 0 ≤ (s j : ℤ) + rowAt rest h j := by
         intro h hh
         have e2 : rowAt (r :: rest) (h + 1) = rowAt rest h := by
-          simp [rowAt, List.getD_cons_succ]
+          simp [rowAt]
         have := hblock (h + 1) (by omega)
         rwa [e2] at this
       have := ih s (acc + 1) i hlen happ' hblock'
@@ -380,7 +380,7 @@ lemma block_run {c : ℕ} {mat : List (Fin (c + 1) → ℤ)}
   induction B with
   | nil =>
     intro s0 pref r _
-    simp [matRun, shiftState, sumRows]
+    simp [matRun, sumRows]
   | cons i B' ih =>
     intro s0 pref r hOK
     have hOK2 : i < mat.length ∧ (∀ j, 0 ≤ (s0 j : ℤ) + pref j) ∧
@@ -491,14 +491,14 @@ lemma runSearch_halt_sound {c : ℕ} {mat : List (Fin (c + 1) → ℤ)}
     intro s hist a steps n seq ha hsteps h
     simp only [runSearch] at h
     by_cases hstep : stepIdx mat s 0 = none
-    · rw [if_pos hstep] at h
+    · rw [ite_eq_left hstep] at h
       injection h with hn
       have hmat : matStep mat s = none := by
         have h2 := stepIdx_snd mat s 0
         rw [hstep] at h2
         simpa using h2.symm
       exact ⟨s, by rw [← hn, hsteps]; exact ha, hmat⟩
-    · rw [if_neg hstep] at h
+    · rw [ite_eq_right hstep] at h
       exact absurd h (by simp)
   | succ fuel ih =>
     intro s hist a steps n seq ha hsteps h
@@ -521,17 +521,17 @@ lemma runSearch_halt_sound {c : ℕ} {mat : List (Fin (c + 1) → ℤ)}
       simp only [runSearch] at h
       rw [← hstep] at h
       by_cases hmem : List.ofFn s' ∈ hist
-      · simp only [hmem, if_true] at h
+      · simp only [hmem, ite_true] at h
         exact absurd h (by simp)
       · by_cases hgate : (steps + 1) % 8 = 0
         · by_cases haff : findAffine mat s' (i :: seq) = none
-          · simp only [hmem, if_false, hgate, haff] at h
+          · simp only [hmem, ite_false, hgate, haff] at h
             exact ih (a := a + 1) (steps := steps + 1) (n := n) hreach'
               (by omega) h
           · obtain ⟨B, hB⟩ := Option.ne_none_iff_exists.mp haff
-            simp only [hmem, if_false, hgate, ← hB] at h
+            simp only [hmem, ite_false, hgate, ← hB] at h
             exact absurd h (by simp)
-        · simp only [hmem, if_false, hgate] at h
+        · simp only [hmem, ite_false, hgate] at h
           exact ih (a := a + 1) (steps := steps + 1) (n := n) hreach'
             (by omega) h
 
@@ -583,7 +583,7 @@ lemma runSearch_loop_sound {c : ℕ} {mat : List (Fin (c + 1) → ℤ)}
             exact ⟨u, a', by omega, hrun, hofFn⟩
         by_cases hgate : (steps + 1) % 8 = 0
         · by_cases haff : findAffine mat s' (i :: seq) = none
-          · simp only [hmem, if_false, hgate, haff] at h
+          · simp only [hmem, ite_false, hgate, haff] at h
             exact ih (a := a + 1) (steps := steps + 1) (seq := i :: seq)
               hreach' hhist' h
           · obtain ⟨B, hB⟩ := Option.ne_none_iff_exists.mp haff
@@ -627,7 +627,7 @@ lemma runSearch_loop_sound {c : ℕ} {mat : List (Fin (c + 1) → ℤ)}
                 simp only [Option.bind_some]
                 exact hstepblock r
             exact exists_matRun_all_of_affine hL hreach' hblockall hstepblock
-        · simp only [hmem, if_false, hgate] at h
+        · simp only [hmem, ite_false, hgate] at h
           exact ih (a := a + 1) (steps := steps + 1) (seq := i :: seq)
             hreach' hhist' h
 
@@ -641,9 +641,9 @@ lemma halt_of_decideMat {c : ℕ} {fuel n : ℕ} {mat : List (Fin (c + 1) → �
     (h : decideMat fuel mat = .halt n) : HaltsInMat mat n := by
   unfold decideMat at h
   by_cases hden : hasDenOneRow mat = true
-  · rw [if_pos hden] at h
+  · rw [ite_eq_left hden] at h
     exact absurd h (by simp)
-  · rw [if_neg hden] at h
+  · rw [ite_eq_right hden] at h
     obtain ⟨t, hrun, hstep⟩ := runSearch_halt_sound fuel (init := matInit c)
       (s := matInit c) (a := 0) (steps := 0) rfl rfl h
     exact ⟨t, hrun, hstep⟩
@@ -652,10 +652,10 @@ lemma loop_of_decideMat {c : ℕ} {fuel : ℕ} {mat : List (Fin (c + 1) → ℤ)
     (h : decideMat fuel mat = .loop) : ¬∃ k, HaltsInMat mat k := by
   unfold decideMat at h
   by_cases hden : hasDenOneRow mat = true
-  · rw [if_pos hden] at h
+  · rw [ite_eq_left hden] at h
     obtain ⟨r, hr, hr0⟩ := hasDenOneRow_eq_true_iff.mp hden
     exact not_haltsInMat_of_denOne hr hr0
-  · rw [if_neg hden] at h
+  · rw [ite_eq_right hden] at h
     have hhist : HistInv mat (matInit c) 0 [List.ofFn (matInit c)] := by
       intro l hl
       have hl2 : l = List.ofFn (matInit c) := by simpa using hl
